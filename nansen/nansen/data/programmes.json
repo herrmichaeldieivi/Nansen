@@ -1,0 +1,221 @@
+[
+  {
+    "programme_id": "tu-berlin-bsc-cs",
+    "university": "TU Berlin",
+    "faculty": "Electrical Engineering and Computer Science",
+    "degree": "BACHELOR",
+    "field_of_study": "Computer Science",
+    "language": "GERMAN",
+    "hzb_requirement": "DIRECT_GENERAL",
+    "grade_requirement": 0.0,
+    "subject_requirements": [
+      "Maths"
+    ],
+    "language_cert_required": [
+      "TestDaF 4x4",
+      "DSH-2"
+    ],
+    "application_route": "UNI_ASSIST",
+    "vpd_required": true,
+    "conditional_language": false,
+    "certification": {
+      "digital_upload": true,
+      "certified_copy_at_application": false,
+      "original_at_enrolment": true,
+      "translation": "certified"
+    },
+    "deadline": "2026-07-15",
+    "international_deadline": "2026-07-15",
+    "tuition_fee": 0.0,
+    "semester_fee": 320.0,
+    "nc_required": false,
+    "special_tests": [],
+    "city": "Berlin",
+    "source_note": "Illustrative 2026/27 — the university's own admissions page is final authority.",
+    "semester_start": "2026-10-01"
+  },
+  {
+    "programme_id": "lmu-bsc-physics",
+    "university": "LMU Munich",
+    "faculty": "Physics",
+    "degree": "BACHELOR",
+    "field_of_study": "Physics",
+    "language": "GERMAN",
+    "hzb_requirement": "DIRECT_GENERAL",
+    "grade_requirement": 0.0,
+    "subject_requirements": [
+      "Maths",
+      "Physics"
+    ],
+    "language_cert_required": [
+      "TestDaF 4x4",
+      "DSH-2"
+    ],
+    "application_route": "DIRECT",
+    "vpd_required": false,
+    "conditional_language": false,
+    "certification": {
+      "digital_upload": true,
+      "certified_copy_at_application": false,
+      "original_at_enrolment": true,
+      "translation": "certified"
+    },
+    "deadline": "2026-07-15",
+    "international_deadline": "2026-07-15",
+    "tuition_fee": 0.0,
+    "semester_fee": 150.0,
+    "nc_required": false,
+    "special_tests": [],
+    "city": "Munich",
+    "source_note": "Illustrative 2026/27 — the university's own admissions page is final authority.",
+    "semester_start": "2026-10-01"
+  },
+  {
+    "programme_id": "tum-msc-cs-eng",
+    "university": "TU Munich",
+    "faculty": "Informatics",
+    "degree": "MASTER",
+    "field_of_study": "Computer Science",
+    "language": "ENGLISH",
+    "hzb_requirement": "DIRECT_GENERAL",
+    "grade_requirement": 75.0,
+    "subject_requirements": [
+      "Computer Science",
+      "Maths"
+    ],
+    "language_cert_required": [
+      "IELTS 6.5",
+      "TOEFL 88"
+    ],
+    "application_route": "DIRECT",
+    "vpd_required": false,
+    "conditional_language": true,
+    "certification": {
+      "digital_upload": true,
+      "certified_copy_at_application": false,
+      "original_at_enrolment": true,
+      "translation": "certified"
+    },
+    "deadline": "2026-01-15",
+    "international_deadline": "2026-01-15",
+    "tuition_fee": 4000.0,
+    "semester_fee": 300.0,
+    "nc_required": false,
+    "special_tests": [
+      "Aptitude assessment"
+    ],
+    "city": "Munich",
+    "source_note": "Illustrative 2026/27 — the university's own admissions page is final authority.",
+    "semester_start": "2026-10-01"
+  },
+  {
+    "programme_id": "heidelberg-med",
+    "university": "Heidelberg University",
+    "faculty": "Medicine",
+    "degree": "STATE_EXAM",
+    "field_of_study": "Medicine",
+    "language": "GERMAN",
+    "hzb_requirement": "DIRECT_GENERAL",
+    "grade_requirement": 90.0,
+    "subject_requirements": [
+      "Biology",
+      "Chemistry"
+    ],
+    "language_cert_required": [
+      "TestDaF 4x4",
+      "DSH-3"
+    ],
+    "application_route": "HOCHSCHULSTART",
+    "vpd_required": false,
+    "conditional_language": false,
+    "certification": {
+      "digital_upload": true,
+      "certified_copy_at_application": false,
+      "original_at_enrolment": true,
+      "translation": "certified"
+    },
+    "deadline": "2026-07-15",
+    "international_deadline": "2026-07-15",
+    "tuition_fee": 0.0,
+    "semester_fee": 180.0,
+    "nc_required": true,
+    "special_tests": [
+      "TMS (optional)"
+    ],
+    "city": "Heidelberg",
+    "source_note": "Illustrative 2026/27 — the university's own admissions page is final authority.",
+    "semester_start": "2026-10-01"
+  },
+  {
+    "programme_id": "daad-hamburg-ba-business-eng",
+    "university": "Hamburg University of Applied Sciences",
+    "faculty": "Business",
+    "degree": "BACHELOR",
+    "field_of_study": "Business",
+    "language": "ENGLISH",
+    "hzb_requirement": "DIRECT_GENERAL",
+    "grade_requirement": 65.0,
+    "subject_requirements": [
+      "English",
+      "Maths"
+    ],
+    "language_cert_required": [
+      "IELTS 6.0",
+      "TOEFL 80"
+    ],
+    "application_route": "UNI_ASSIST",
+    "vpd_required": true,
+    "conditional_language": true,
+    "certification": {
+      "digital_upload": true,
+      "certified_copy_at_application": false,
+      "original_at_enrolment": true,
+      "translation": "certified"
+    },
+    "deadline": "2026-07-15",
+    "international_deadline": "2026-06-01",
+    "tuition_fee": 0.0,
+    "semester_fee": 340.0,
+    "nc_required": true,
+    "special_tests": [],
+    "city": "Hamburg",
+    "source_note": "Illustrative 2026/27 — the university's own admissions page is final authority.",
+    "semester_start": "2026-10-01"
+  },
+  {
+    "programme_id": "rwth-bsc-me",
+    "university": "RWTH Aachen",
+    "faculty": "Mechanical Engineering",
+    "degree": "BACHELOR",
+    "field_of_study": "Mechanical Engineering",
+    "language": "GERMAN",
+    "hzb_requirement": "DIRECT_GENERAL",
+    "grade_requirement": 0.0,
+    "subject_requirements": [
+      "Maths",
+      "Physics"
+    ],
+    "language_cert_required": [
+      "TestDaF 4x4",
+      "DSH-2"
+    ],
+    "application_route": "UNI_ASSIST",
+    "vpd_required": true,
+    "conditional_language": false,
+    "certification": {
+      "digital_upload": true,
+      "certified_copy_at_application": false,
+      "original_at_enrolment": true,
+      "translation": "certified"
+    },
+    "deadline": "2026-07-15",
+    "international_deadline": "2026-07-15",
+    "tuition_fee": 0.0,
+    "semester_fee": 300.0,
+    "nc_required": false,
+    "special_tests": [],
+    "city": "Aachen",
+    "source_note": "Illustrative 2026/27 — the university's own admissions page is final authority.",
+    "semester_start": "2026-10-01"
+  }
+]

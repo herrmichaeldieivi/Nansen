@@ -1,0 +1,97 @@
+{
+ "version": "2026.09.0",
+ "source": "Programme catalogue + common CEFR mapping of accepted certificates; prep-time rows are illustrative planning defaults.",
+ "source_date": "2026-09",
+ "rules": {
+  "cefr.ladder": {
+   "id": "lang:cefr.ladder",
+   "value": {
+    "NONE": 0,
+    "A1": 1,
+    "A2": 2,
+    "B1": 3,
+    "B2": 4,
+    "C1": 5,
+    "C2": 6
+   },
+   "unit": "ordinal",
+   "source": "CEFR (Council of Europe)",
+   "text": "Ordinal ladder used to compute the gap between the student's level and the programme threshold.",
+   "illustrative": false
+  },
+  "threshold.GERMAN": {
+   "id": "lang:threshold.GERMAN",
+   "value": "B2",
+   "unit": "cefr",
+   "source": "Typical German-taught bachelor's admission (DSH-2 / TestDaF 4x4 ≈ B2/C1)",
+   "text": "Default level a German-taught programme expects when the catalogue row does not say otherwise.",
+   "illustrative": true
+  },
+  "threshold.ENGLISH": {
+   "id": "lang:threshold.ENGLISH",
+   "value": "B2",
+   "unit": "cefr",
+   "source": "Typical English-taught programme admission (IELTS 6.5 / TOEFL 88 ≈ B2)",
+   "text": "Default level an English-taught programme expects when the catalogue row does not say otherwise.",
+   "illustrative": true
+  },
+  "accepted.GERMAN": {
+   "id": "lang:accepted.GERMAN",
+   "value": [
+    "TestDaF 4x4",
+    "DSH-2"
+   ],
+   "unit": "list",
+   "source": "KMK/HRK framework agreement on German language proficiency for university access",
+   "text": "Default accepted German certificates when the catalogue row lists none.",
+   "illustrative": false
+  },
+  "accepted.ENGLISH": {
+   "id": "lang:accepted.ENGLISH",
+   "value": [
+    "IELTS 6.5",
+    "TOEFL 88"
+   ],
+   "unit": "list",
+   "source": "Common programme requirements",
+   "text": "Default accepted English certificates when the catalogue row lists none.",
+   "illustrative": true
+  },
+  "known_certificates": {
+   "id": "lang:known_certificates",
+   "value": [
+    "TestDaF",
+    "DSH",
+    "Goethe",
+    "telc",
+    "ÖSD",
+    "DSD",
+    "IELTS",
+    "TOEFL",
+    "Cambridge",
+    "PTE",
+    "Duolingo"
+   ],
+   "unit": "list",
+   "source": "—",
+   "text": "Certificate families the voice may name only when they are on the programme's accepted list.",
+   "illustrative": false
+  },
+  "prep_weeks_per_level": {
+   "id": "lang:prep_weeks_per_level",
+   "value": 12,
+   "unit": "weeks",
+   "source": "Planning default (intensive course ≈ one CEFR level per 12 weeks)",
+   "text": "Used only to size the preparation plan; not a promise.",
+   "illustrative": true
+  },
+  "booking_lead_weeks": {
+   "id": "lang:booking_lead_weeks",
+   "value": 12,
+   "unit": "weeks",
+   "source": "Planning default (test dates + result delivery)",
+   "text": "Book the test at least this long before the application deadline.",
+   "illustrative": true
+  }
+ }
+}

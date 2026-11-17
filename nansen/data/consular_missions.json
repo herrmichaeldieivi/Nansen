@@ -1,0 +1,21 @@
+{
+  "version": "2026.09",
+  "_comment": "Residence country -> responsible German mission. Dated; verify before booking — consular rules change.",
+  "default_route": "in-person",
+  "source": "auswaertiges-amt.de mission information",
+  "source_date": "2026-09",
+  "missions": {
+    "Jordan": {"mission": "German Embassy Amman", "city": "Amman", "route": "in-person", "booking": "https://amman.diplo.de (Visa4Germany)", "notes": "Syrian nationals resident in Jordan apply in Amman.", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "Syria": {"mission": "DAMASCUS CLOSED — apply via an accepting mission", "city": "Amman / Beirut / Riyadh / Cairo / Kuwait / Erbil / Istanbul", "route": "in-person at accepting mission", "booking": "booking system of the accepting mission", "notes": "As of Sept 2026, missions in Amman, Beirut, Riyadh, Cairo and Kuwait plus consulates in Erbil and Istanbul accept long-term visa applications from people habitually resident in Syria; Damascus cannot.", "accepts": ["German Embassy Amman", "German Embassy Beirut", "German Embassy Riyadh", "German Embassy Cairo", "German Embassy Kuwait", "German Consulate Erbil", "German Consulate Istanbul"], "source": "Federal Foreign Office — Germany and Syria bilateral relations", "source_date": "2026-09"},
+    "Lebanon": {"mission": "German Embassy Beirut", "city": "Beirut", "route": "in-person", "booking": "https://beirut.diplo.de", "notes": "", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "Egypt": {"mission": "German Embassy Cairo", "city": "Cairo", "route": "in-person", "booking": "https://cairo.diplo.de", "notes": "", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "Saudi Arabia": {"mission": "German Embassy Riyadh", "city": "Riyadh", "route": "in-person", "booking": "https://saudiarabien.diplo.de", "notes": "Accepts Syrian habitual residents per Sept 2026 AA advisory.", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "Kuwait": {"mission": "German Embassy Kuwait", "city": "Kuwait City", "route": "in-person", "booking": "https://kuwait.diplo.de", "notes": "Accepts Syrian habitual residents per Sept 2026 AA advisory.", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "India": {"mission": "German Consulate Mumbai / Embassy New Delhi (by jurisdiction)", "city": "VFS Global centres", "route": "VFS + in-person", "booking": "https://india.diplo.de", "notes": "APS certificate mandatory for student visa.", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "China": {"mission": "German Embassy Beijing / Consulates (by jurisdiction)", "city": "Beijing/Shanghai/Guangzhou/Chengdu/Shenyang", "route": "in-person", "booking": "https://china.diplo.de", "notes": "APS certificate mandatory.", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "Turkey": {"mission": "German Consulate Istanbul / Embassy Ankara (by jurisdiction)", "city": "Istanbul/Ankara/Izmir", "route": "iDATA + in-person", "booking": "https://tuerkei.diplo.de", "notes": "Istanbul consulate accepts Syrian habitual residents per Sept 2026 AA advisory.", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "Nigeria": {"mission": "German Embassy Abuja / Consulate Lagos", "city": "Abuja/Lagos", "route": "in-person", "booking": "https://nigeria.diplo.de", "notes": "", "source": "auswaertiges-amt.de", "source_date": "2026-09"},
+    "USA": {"mission": "German Consulate (by jurisdiction: New York/Chicago/LA/...)", "city": "varies", "route": "online + in-person", "booking": "https://germany.info", "notes": "US citizens may enter visa-free and apply for residence permit after arrival.", "source": "auswaertiges-amt.de", "source_date": "2026-09"}
+  },
+  "fallback": {"mission": "Responsible German mission per https://www.auswaertiges-amt.de", "route": "in-person", "notes": "Look up jurisdiction by residence; verify before booking.", "source": "auswaertiges-amt.de", "source_date": "2026-09"}
+}

@@ -1,0 +1,172 @@
+{
+ "version": "2026.09.0",
+ "source": "Nansen ops baseline — median step durations; ILLUSTRATIVE until calibrated on live cases (F-16)",
+ "source_date": "2026-09",
+ "stuck_multiplier": 3,
+ "notes": "expected_days = median time a healthy case spends in the state; a case is SLOW past expected_days and STUCK past expected_days x stuck_multiplier (or max_days when given). null = no clock (terminal or open-ended).",
+ "states": {
+  "PROSPECT": {
+   "expected_days": 7
+  },
+  "PROFILE_CREATED": {
+   "expected_days": 3
+  },
+  "QUALIFICATION_ASSESSED": {
+   "expected_days": 3
+  },
+  "ADMISSION_ROUTE_DETERMINED": {
+   "expected_days": 3
+  },
+  "PROGRAMMES_SELECTED": {
+   "expected_days": 7
+  },
+  "DOCUMENTS_REQUIRED": {
+   "expected_days": 14
+  },
+  "DOCUMENTS_COLLECTED": {
+   "expected_days": 3
+  },
+  "DOCUMENTS_VALIDATED": {
+   "expected_days": 7
+  },
+  "TRANSLATIONS_READY": {
+   "expected_days": 3
+  },
+  "APPLICATION_READY": {
+   "expected_days": 7
+  },
+  "VPD_REQUESTED": {
+   "expected_days": 35,
+   "note": "uni-assist VPD ~4-6 weeks"
+  },
+  "VPD_RECEIVED": {
+   "expected_days": 7
+  },
+  "APPLICATION_SUBMITTED": {
+   "expected_days": 2
+  },
+  "PAYMENT_CONFIRMED": {
+   "expected_days": 14
+  },
+  "UNDER_REVIEW": {
+   "expected_days": 42,
+   "note": "uni-assist processing SLA 6 weeks"
+  },
+  "REMEDIATION": {
+   "expected_days": 7
+  },
+  "FORWARDED": {
+   "expected_days": 42
+  },
+  "ADMISSION": {
+   "expected_days": 14
+  },
+  "FINANCING_READY": {
+   "expected_days": 7
+  },
+  "VISA_READY": {
+   "expected_days": 21
+  },
+  "VISA_SUBMITTED": {
+   "expected_days": 56,
+   "note": "visa processing SLA 8 weeks"
+  },
+  "VISA_GRANTED": {
+   "expected_days": 21
+  },
+  "HOUSING_SECURED": {
+   "expected_days": 14
+  },
+  "TRAVEL": {
+   "expected_days": 14
+  },
+  "ARRIVED": {
+   "expected_days": 14,
+   "note": "Anmeldung within 14 days of moving in"
+  },
+  "ANMELDUNG": {
+   "expected_days": 14
+  },
+  "INSURANCE_ACTIVE": {
+   "expected_days": 14
+  },
+  "RESIDENCE_PERMIT": {
+   "expected_days": 14
+  },
+  "ENROLMENT": {
+   "expected_days": 14
+  },
+  "SEMESTER_PAYMENT": {
+   "expected_days": 7
+  },
+  "COURSE_REGISTRATION": {
+   "expected_days": 14
+  },
+  "ORIENTATION": {
+   "expected_days": 14
+  },
+  "FIRST_DAY": {
+   "expected_days": 7
+  },
+  "ACTIVE_STUDENT": {
+   "expected_days": null
+  }
+ },
+ "clocks": {
+  "uni_assist_weeks": 6,
+  "visa_weeks": 8,
+  "payment_days": 2,
+  "approval_pending_days": 7,
+  "prepared_payment_days": 7
+ },
+ "severity": {
+  "DEADLINE_MISSED": "P1",
+  "SLA_VISA": "P1",
+  "CASE_STUCK": "P2",
+  "SLA_UNI_ASSIST": "P2",
+  "SLA_PAYMENT": "P2",
+  "APPROVAL_PENDING_STALE": "P2",
+  "PAYMENT_PREPARED_UNEXECUTED": "P2",
+  "AGENT_ERRORS": "P2",
+  "PATTERN_LOOP": "P2",
+  "PATTERN_REGRESSION": "P2",
+  "PATTERN_SILENT": "P3",
+  "ANOMALY_OTHER": "P3",
+  "CASE_SLOW": "P3"
+ },
+ "scopes": {
+  "SLA_PAYMENT": "money",
+  "PAYMENT_PREPARED_UNEXECUTED": "money",
+  "APPROVAL_PENDING_STALE": "approval"
+ },
+ "human_only_scopes": [
+  "money",
+  "submission"
+ ],
+ "recipients": {
+  "P0": [
+   "advisor",
+   "ops"
+  ],
+  "P1": [
+   "advisor"
+  ],
+  "P2": [
+   "queue"
+  ],
+  "P3": [
+   "queue"
+  ]
+ },
+ "recipients_allowed_for_ai": [
+  "advisor",
+  "ops",
+  "queue"
+ ],
+ "ai_codes": [
+  "PATTERN_LOOP",
+  "PATTERN_REGRESSION",
+  "PATTERN_SILENT",
+  "ANOMALY_OTHER"
+ ]
+}

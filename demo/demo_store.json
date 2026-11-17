@@ -1,0 +1,2490 @@
+{
+  "tables": {
+    "users": {
+      "demo-student-01": {
+        "full_name": "Layla Haddad",
+        "nationality": "Syrian",
+        "residence_country": "Jordan",
+        "birthdate": "2002-05-01",
+        "email": "layla@example.com",
+        "education_country": "Syria",
+        "gpa_percent": 82.0,
+        "german_level": "B2",
+        "english_level": "B2",
+        "field_of_interest": "Computer Science",
+        "degree_level": "BACHELOR"
+      },
+      "demo-student-01:hzb": {
+        "hzb_category": "SUBJECT_RESTRICTED",
+        "pathway": "Al-Shahada Al-Thanawiyya: subject-restricted HZB if \u226570% + subject match; otherwise Studienkolleg.",
+        "aps_required": false,
+        "date_checked": "2026-09-05T22:10:11.035385+00:00",
+        "notes": ""
+      },
+      "demo-student-01:programmes": [
+        {
+          "programme_id": "tu-berlin-bsc-cs",
+          "university": "TU Berlin",
+          "faculty": "Electrical Engineering and Computer Science",
+          "degree": "BACHELOR",
+          "field_of_study": "Computer Science",
+          "language": "GERMAN",
+          "hzb_requirement": "DIRECT_GENERAL",
+          "grade_requirement": 0.0,
+          "subject_requirements": [
+            "Maths"
+          ],
+          "language_cert_required": [
+            "TestDaF 4x4",
+            "DSH-2"
+          ],
+          "application_route": "UNI_ASSIST",
+          "vpd_required": true,
+          "conditional_language": false,
+          "certification": {
+            "digital_upload": true,
+            "certified_copy_at_application": false,
+            "original_at_enrolment": true,
+            "translation": "certified"
+          },
+          "deadline": "2026-07-15",
+          "international_deadline": "2026-07-15",
+          "tuition_fee": 0.0,
+          "semester_fee": 320.0,
+          "nc_required": false,
+          "special_tests": [],
+          "city": "Berlin",
+          "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+          "match_score": 85,
+          "match_notes": [
+            "subject-restricted HZB: verify subject match"
+          ]
+        },
+        {
+          "programme_id": "tum-msc-cs-eng",
+          "university": "TU Munich",
+          "faculty": "Informatics",
+          "degree": "MASTER",
+          "field_of_study": "Computer Science",
+          "language": "ENGLISH",
+          "hzb_requirement": "DIRECT_GENERAL",
+          "grade_requirement": 75.0,
+          "subject_requirements": [
+            "Computer Science",
+            "Maths"
+          ],
+          "language_cert_required": [
+            "IELTS 6.5",
+            "TOEFL 88"
+          ],
+          "application_route": "DIRECT",
+          "vpd_required": false,
+          "conditional_language": true,
+          "certification": {
+            "digital_upload": true,
+            "certified_copy_at_application": false,
+            "original_at_enrolment": true,
+            "translation": "certified"
+          },
+          "deadline": "2026-01-15",
+          "international_deadline": "2026-01-15",
+          "tuition_fee": 4000.0,
+          "semester_fee": 300.0,
+          "nc_required": false,
+          "special_tests": [
+            "Aptitude assessment"
+          ],
+          "city": "Munich",
+          "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+          "match_score": 35,
+          "match_notes": [
+            "degree MASTER\u2260BACHELOR",
+            "subject-restricted HZB: verify subject match"
+          ]
+        },
+        {
+          "programme_id": "lmu-bsc-physics",
+          "university": "LMU Munich",
+          "faculty": "Physics",
+          "degree": "BACHELOR",
+          "field_of_study": "Physics",
+          "language": "GERMAN",
+          "hzb_requirement": "DIRECT_GENERAL",
+          "grade_requirement": 0.0,
+          "subject_requirements": [
+            "Maths",
+            "Physics"
+          ],
+          "language_cert_required": [
+            "TestDaF 4x4",
+            "DSH-2"
+          ],
+          "application_route": "DIRECT",
+          "vpd_required": false,
+          "conditional_language": false,
+          "certification": {
+            "digital_upload": true,
+            "certified_copy_at_application": false,
+            "original_at_enrolment": true,
+            "translation": "certified"
+          },
+          "deadline": "2026-07-15",
+          "international_deadline": "2026-07-15",
+          "tuition_fee": 0.0,
+          "semester_fee": 150.0,
+          "nc_required": false,
+          "special_tests": [],
+          "city": "Munich",
+          "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+          "match_score": 25,
+          "match_notes": [
+            "field mismatch",
+            "subject-restricted HZB: verify subject match"
+          ]
+        },
+        {
+          "programme_id": "daad-hamburg-ba-business-eng",
+          "university": "Hamburg University of Applied Sciences",
+          "faculty": "Business",
+          "degree": "BACHELOR",
+          "field_of_study": "Business",
+          "language": "ENGLISH",
+          "hzb_requirement": "DIRECT_GENERAL",
+          "grade_requirement": 65.0,
+          "subject_requirements": [
+            "English",
+            "Maths"
+          ],
+          "language_cert_required": [
+            "IELTS 6.0",
+            "TOEFL 80"
+          ],
+          "application_route": "UNI_ASSIST",
+          "vpd_required": true,
+          "conditional_language": true,
+          "certification": {
+            "digital_upload": true,
+            "certified_copy_at_application": false,
+            "original_at_enrolment": true,
+            "translation": "certified"
+          },
+          "deadline": "2026-07-15",
+          "international_deadline": "2026-06-01",
+          "tuition_fee": 0.0,
+          "semester_fee": 340.0,
+          "nc_required": true,
+          "special_tests": [],
+          "city": "Hamburg",
+          "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+          "match_score": 25,
+          "match_notes": [
+            "field mismatch",
+            "subject-restricted HZB: verify subject match"
+          ]
+        },
+        {
+          "programme_id": "rwth-bsc-me",
+          "university": "RWTH Aachen",
+          "faculty": "Mechanical Engineering",
+          "degree": "BACHELOR",
+          "field_of_study": "Mechanical Engineering",
+          "language": "GERMAN",
+          "hzb_requirement": "DIRECT_GENERAL",
+          "grade_requirement": 0.0,
+          "subject_requirements": [
+            "Maths",
+            "Physics"
+          ],
+          "language_cert_required": [
+            "TestDaF 4x4",
+            "DSH-2"
+          ],
+          "application_route": "UNI_ASSIST",
+          "vpd_required": true,
+          "conditional_language": false,
+          "certification": {
+            "digital_upload": true,
+            "certified_copy_at_application": false,
+            "original_at_enrolment": true,
+            "translation": "certified"
+          },
+          "deadline": "2026-07-15",
+          "international_deadline": "2026-07-15",
+          "tuition_fee": 0.0,
+          "semester_fee": 300.0,
+          "nc_required": false,
+          "special_tests": [],
+          "city": "Aachen",
+          "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+          "match_score": 25,
+          "match_notes": [
+            "field mismatch",
+            "subject-restricted HZB: verify subject match"
+          ]
+        }
+      ],
+      "demo-student-01:selected": {
+        "programme_id": "tu-berlin-bsc-cs",
+        "university": "TU Berlin",
+        "faculty": "Electrical Engineering and Computer Science",
+        "degree": "BACHELOR",
+        "field_of_study": "Computer Science",
+        "language": "GERMAN",
+        "hzb_requirement": "DIRECT_GENERAL",
+        "grade_requirement": 0.0,
+        "subject_requirements": [
+          "Maths"
+        ],
+        "language_cert_required": [
+          "TestDaF 4x4",
+          "DSH-2"
+        ],
+        "application_route": "UNI_ASSIST",
+        "vpd_required": true,
+        "conditional_language": false,
+        "certification": {
+          "digital_upload": true,
+          "certified_copy_at_application": false,
+          "original_at_enrolment": true,
+          "translation": "certified"
+        },
+        "deadline": "2026-07-15",
+        "international_deadline": "2026-07-15",
+        "tuition_fee": 0.0,
+        "semester_fee": 320.0,
+        "nc_required": false,
+        "special_tests": [],
+        "city": "Berlin",
+        "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+        "match_score": 85,
+        "match_notes": [
+          "subject-restricted HZB: verify subject match"
+        ]
+      },
+      "demo-student-01:required_docs": [
+        "Passport",
+        "DegreeCertificate",
+        "Transcript",
+        "LanguageCertificate",
+        "CV",
+        "Baccalaur\u00e9at certificate (Arabic original + translation)",
+        "Grade transcript / subjects overview",
+        "School recognition evidence"
+      ]
+    },
+    "applications": {
+      "demo-app-001": {
+        "state": "ACTIVE_STUDENT",
+        "facts": {
+          "full_name": "Layla Haddad",
+          "nationality": "Syrian",
+          "residence_country": "Jordan",
+          "certificate": "MELDE-FB3A51",
+          "hzb_category": "SUBJECT_RESTRICTED",
+          "pathway": "Al-Shahada Al-Thanawiyya: subject-restricted HZB if \u226570% + subject match; otherwise Studienkolleg.",
+          "aps_required": false,
+          "date_checked": "2026-09-05T22:10:11.035385+00:00",
+          "notes": "Syrian nationals resident in Jordan apply in Amman.",
+          "profile": {
+            "full_name": "Layla Haddad",
+            "nationality": "Syrian",
+            "residence_country": "Jordan",
+            "birthdate": "2002-05-01",
+            "email": "layla@example.com",
+            "education_country": "Syria",
+            "gpa_percent": 82.0,
+            "german_level": "B2",
+            "english_level": "B2",
+            "field_of_interest": "Computer Science",
+            "degree_level": "BACHELOR"
+          },
+          "programmes": [
+            {
+              "programme_id": "tu-berlin-bsc-cs",
+              "university": "TU Berlin",
+              "faculty": "Electrical Engineering and Computer Science",
+              "degree": "BACHELOR",
+              "field_of_study": "Computer Science",
+              "language": "GERMAN",
+              "hzb_requirement": "DIRECT_GENERAL",
+              "grade_requirement": 0.0,
+              "subject_requirements": [
+                "Maths"
+              ],
+              "language_cert_required": [
+                "TestDaF 4x4",
+                "DSH-2"
+              ],
+              "application_route": "UNI_ASSIST",
+              "vpd_required": true,
+              "conditional_language": false,
+              "certification": {
+                "digital_upload": true,
+                "certified_copy_at_application": false,
+                "original_at_enrolment": true,
+                "translation": "certified"
+              },
+              "deadline": "2026-07-15",
+              "international_deadline": "2026-07-15",
+              "tuition_fee": 0.0,
+              "semester_fee": 320.0,
+              "nc_required": false,
+              "special_tests": [],
+              "city": "Berlin",
+              "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+              "match_score": 85,
+              "match_notes": [
+                "subject-restricted HZB: verify subject match"
+              ]
+            },
+            {
+              "programme_id": "tum-msc-cs-eng",
+              "university": "TU Munich",
+              "faculty": "Informatics",
+              "degree": "MASTER",
+              "field_of_study": "Computer Science",
+              "language": "ENGLISH",
+              "hzb_requirement": "DIRECT_GENERAL",
+              "grade_requirement": 75.0,
+              "subject_requirements": [
+                "Computer Science",
+                "Maths"
+              ],
+              "language_cert_required": [
+                "IELTS 6.5",
+                "TOEFL 88"
+              ],
+              "application_route": "DIRECT",
+              "vpd_required": false,
+              "conditional_language": true,
+              "certification": {
+                "digital_upload": true,
+                "certified_copy_at_application": false,
+                "original_at_enrolment": true,
+                "translation": "certified"
+              },
+              "deadline": "2026-01-15",
+              "international_deadline": "2026-01-15",
+              "tuition_fee": 4000.0,
+              "semester_fee": 300.0,
+              "nc_required": false,
+              "special_tests": [
+                "Aptitude assessment"
+              ],
+              "city": "Munich",
+              "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+              "match_score": 35,
+              "match_notes": [
+                "degree MASTER\u2260BACHELOR",
+                "subject-restricted HZB: verify subject match"
+              ]
+            },
+            {
+              "programme_id": "lmu-bsc-physics",
+              "university": "LMU Munich",
+              "faculty": "Physics",
+              "degree": "BACHELOR",
+              "field_of_study": "Physics",
+              "language": "GERMAN",
+              "hzb_requirement": "DIRECT_GENERAL",
+              "grade_requirement": 0.0,
+              "subject_requirements": [
+                "Maths",
+                "Physics"
+              ],
+              "language_cert_required": [
+                "TestDaF 4x4",
+                "DSH-2"
+              ],
+              "application_route": "DIRECT",
+              "vpd_required": false,
+              "conditional_language": false,
+              "certification": {
+                "digital_upload": true,
+                "certified_copy_at_application": false,
+                "original_at_enrolment": true,
+                "translation": "certified"
+              },
+              "deadline": "2026-07-15",
+              "international_deadline": "2026-07-15",
+              "tuition_fee": 0.0,
+              "semester_fee": 150.0,
+              "nc_required": false,
+              "special_tests": [],
+              "city": "Munich",
+              "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+              "match_score": 25,
+              "match_notes": [
+                "field mismatch",
+                "subject-restricted HZB: verify subject match"
+              ]
+            },
+            {
+              "programme_id": "daad-hamburg-ba-business-eng",
+              "university": "Hamburg University of Applied Sciences",
+              "faculty": "Business",
+              "degree": "BACHELOR",
+              "field_of_study": "Business",
+              "language": "ENGLISH",
+              "hzb_requirement": "DIRECT_GENERAL",
+              "grade_requirement": 65.0,
+              "subject_requirements": [
+                "English",
+                "Maths"
+              ],
+              "language_cert_required": [
+                "IELTS 6.0",
+                "TOEFL 80"
+              ],
+              "application_route": "UNI_ASSIST",
+              "vpd_required": true,
+              "conditional_language": true,
+              "certification": {
+                "digital_upload": true,
+                "certified_copy_at_application": false,
+                "original_at_enrolment": true,
+                "translation": "certified"
+              },
+              "deadline": "2026-07-15",
+              "international_deadline": "2026-06-01",
+              "tuition_fee": 0.0,
+              "semester_fee": 340.0,
+              "nc_required": true,
+              "special_tests": [],
+              "city": "Hamburg",
+              "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+              "match_score": 25,
+              "match_notes": [
+                "field mismatch",
+                "subject-restricted HZB: verify subject match"
+              ]
+            },
+            {
+              "programme_id": "rwth-bsc-me",
+              "university": "RWTH Aachen",
+              "faculty": "Mechanical Engineering",
+              "degree": "BACHELOR",
+              "field_of_study": "Mechanical Engineering",
+              "language": "GERMAN",
+              "hzb_requirement": "DIRECT_GENERAL",
+              "grade_requirement": 0.0,
+              "subject_requirements": [
+                "Maths",
+                "Physics"
+              ],
+              "language_cert_required": [
+                "TestDaF 4x4",
+                "DSH-2"
+              ],
+              "application_route": "UNI_ASSIST",
+              "vpd_required": true,
+              "conditional_language": false,
+              "certification": {
+                "digital_upload": true,
+                "certified_copy_at_application": false,
+                "original_at_enrolment": true,
+                "translation": "certified"
+              },
+              "deadline": "2026-07-15",
+              "international_deadline": "2026-07-15",
+              "tuition_fee": 0.0,
+              "semester_fee": 300.0,
+              "nc_required": false,
+              "special_tests": [],
+              "city": "Aachen",
+              "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+              "match_score": 25,
+              "match_notes": [
+                "field mismatch",
+                "subject-restricted HZB: verify subject match"
+              ]
+            }
+          ],
+          "total_catalog": 6,
+          "programme": {
+            "programme_id": "tu-berlin-bsc-cs",
+            "university": "TU Berlin",
+            "faculty": "Electrical Engineering and Computer Science",
+            "degree": "BACHELOR",
+            "field_of_study": "Computer Science",
+            "language": "GERMAN",
+            "hzb_requirement": "DIRECT_GENERAL",
+            "grade_requirement": 0.0,
+            "subject_requirements": [
+              "Maths"
+            ],
+            "language_cert_required": [
+              "TestDaF 4x4",
+              "DSH-2"
+            ],
+            "application_route": "UNI_ASSIST",
+            "vpd_required": true,
+            "conditional_language": false,
+            "certification": {
+              "digital_upload": true,
+              "certified_copy_at_application": false,
+              "original_at_enrolment": true,
+              "translation": "certified"
+            },
+            "deadline": "2026-07-15",
+            "international_deadline": "2026-07-15",
+            "tuition_fee": 0.0,
+            "semester_fee": 320.0,
+            "nc_required": false,
+            "special_tests": [],
+            "city": "Berlin",
+            "source_note": "Illustrative 2026/27 \u2014 the university's own admissions page is final authority.",
+            "match_score": 85,
+            "match_notes": [
+              "subject-restricted HZB: verify subject match"
+            ]
+          },
+          "route": "in-person",
+          "instructions": [
+            "Engine [medium confidence, prior QualificationAgent assessment 2026-09-05]: HZB SUBJECT_RESTRICTED assessed; programme route resolves to UNI_ASSIST.",
+            "Create MyAssist account; select programme.",
+            "Upload certified docs + translations; pay uni-assist fee.",
+            "Programme needs VPD: request VPD first (\u22484\u20136 weeks, valid 1 year), then apply to university before its deadline.",
+            "University doc rule \u2014 digital upload: True, certified copy at application: False, original at enrolment: True."
+          ],
+          "programme_id": "tu-berlin-bsc-cs",
+          "decision": {
+            "verdict": "DIRECT_SUBJECT_RESTRICTED",
+            "application_route": "UNI_ASSIST",
+            "procedure": null,
+            "confidence": "medium",
+            "reason": "HZB SUBJECT_RESTRICTED assessed; programme route resolves to UNI_ASSIST.",
+            "source": "prior QualificationAgent assessment",
+            "source_date": "2026-09-05",
+            "rule_id": "hzb:subject_restricted",
+            "supporting_documents": [
+              "Passport",
+              "School-leaving certificate (original + DE/EN translation)",
+              "Transcript / subjects & grades",
+              "Language certificate (one of: TestDaF 4x4, DSH-2)",
+              "VPD (uni-assist preliminary review documentation)"
+            ],
+            "conditions": [],
+            "alternatives": []
+          },
+          "alternatives": [],
+          "required_docs": [
+            "Passport",
+            "DegreeCertificate",
+            "Transcript",
+            "LanguageCertificate",
+            "CV",
+            "Baccalaur\u00e9at certificate (Arabic original + translation)",
+            "Grade transcript / subjects overview",
+            "School recognition evidence"
+          ],
+          "files": [
+            {
+              "type": "Passport",
+              "name": "Passport.pdf",
+              "language": "en",
+              "certified": true,
+              "content": "scan-of-Passport-layla-haddad"
+            },
+            {
+              "type": "DegreeCertificate",
+              "name": "DegreeCertificate.pdf",
+              "language": "ar",
+              "certified": false,
+              "content": "scan-of-DegreeCertificate-layla-haddad"
+            },
+            {
+              "type": "Transcript",
+              "name": "Transcript.pdf",
+              "language": "ar",
+              "certified": false,
+              "content": "scan-of-Transcript-layla-haddad"
+            },
+            {
+              "type": "LanguageCertificate",
+              "name": "LanguageCertificate.pdf",
+              "language": "en",
+              "certified": false,
+              "content": "scan-of-LanguageCertificate-layla-haddad"
+            },
+            {
+              "type": "CV",
+              "name": "CV.pdf",
+              "language": "en",
+              "certified": false,
+              "content": "scan-of-CV-layla-haddad"
+            },
+            {
+              "type": "School recognition evidence",
+              "name": "school-recognition.pdf",
+              "language": "ar",
+              "content": "scan-of-school-recognition-layla-haddad"
+            }
+          ],
+          "country": "Syria",
+          "documents": [
+            {
+              "document_id": "a9611650",
+              "application_id": "demo-app-001",
+              "type": "Passport",
+              "original_language": "en",
+              "file_url": "vault://demo-app-001/c9e0ec53b616ae0b.pdf",
+              "checksum": "c9e0ec53b616ae0b",
+              "certified": true,
+              "status": "VALIDATED",
+              "needs_translation": false,
+              "upload_date": "2026-09-05T22:10:11.038405+00:00",
+              "verification_notes": "QC pass"
+            },
+            {
+              "document_id": "3c5feab7",
+              "application_id": "demo-app-001",
+              "type": "DegreeCertificate",
+              "original_language": "ar",
+              "file_url": "vault://demo-app-001/3665a9973653d6bc.pdf",
+              "checksum": "3665a9973653d6bc",
+              "certified": false,
+              "status": "VALIDATED",
+              "needs_translation": true,
+              "upload_date": "2026-09-05T22:10:11.038419+00:00",
+              "translation_id": "c3e07eec",
+              "verification_notes": "QC pass"
+            },
+            {
+              "document_id": "fc890ccd",
+              "application_id": "demo-app-001",
+              "type": "Transcript",
+              "original_language": "ar",
+              "file_url": "vault://demo-app-001/a13ede8fa82f0a80.pdf",
+              "checksum": "a13ede8fa82f0a80",
+              "certified": false,
+              "status": "VALIDATED",
+              "needs_translation": true,
+              "upload_date": "2026-09-05T22:10:11.038427+00:00",
+              "translation_id": "a09a6a8f",
+              "verification_notes": "QC pass"
+            },
+            {
+              "document_id": "7d7d0a69",
+              "application_id": "demo-app-001",
+              "type": "LanguageCertificate",
+              "original_language": "en",
+              "file_url": "vault://demo-app-001/d95cbaa25aeb170c.pdf",
+              "checksum": "d95cbaa25aeb170c",
+              "certified": false,
+              "status": "VALIDATED",
+              "needs_translation": false,
+              "upload_date": "2026-09-05T22:10:11.038433+00:00",
+              "verification_notes": "QC pass"
+            },
+            {
+              "document_id": "40549077",
+              "application_id": "demo-app-001",
+              "type": "CV",
+              "original_language": "en",
+              "file_url": "vault://demo-app-001/b5126bc73e6b8086.pdf",
+              "checksum": "b5126bc73e6b8086",
+              "certified": false,
+              "status": "VALIDATED",
+              "needs_translation": false,
+              "upload_date": "2026-09-05T22:10:11.038438+00:00",
+              "verification_notes": "QC pass"
+            },
+            {
+              "document_id": "4801d255",
+              "application_id": "demo-app-001",
+              "type": "School recognition evidence",
+              "original_language": "ar",
+              "file_url": "vault://demo-app-001/ebe1dd5ed9b5a1b7.pdf",
+              "checksum": "ebe1dd5ed9b5a1b7",
+              "certified": false,
+              "status": "VALIDATED",
+              "needs_translation": true,
+              "upload_date": "2026-09-05T22:10:11.038444+00:00",
+              "translation_id": "6b129b17",
+              "verification_notes": "QC pass"
+            }
+          ],
+          "checklist": {
+            "required": [
+              "Passport",
+              "DegreeCertificate",
+              "Transcript",
+              "LanguageCertificate",
+              "CV",
+              "Baccalaur\u00e9at certificate (Arabic original + translation)",
+              "Grade transcript / subjects overview",
+              "School recognition evidence"
+            ],
+            "have": [
+              "CV",
+              "DegreeCertificate",
+              "LanguageCertificate",
+              "Passport",
+              "School recognition evidence",
+              "Transcript"
+            ],
+            "missing": [],
+            "advisory": []
+          },
+          "vault_count": 6,
+          "qc_status": "PASS",
+          "issues": [],
+          "checked": 6,
+          "translations": [
+            {
+              "translation_id": "c3e07eec",
+              "document_id": "3c5feab7",
+              "type": "DegreeCertificate",
+              "source_lang": "ar",
+              "target_lang": "de",
+              "translator": "Certified-DE-042 (vereidigt)",
+              "status": "CERTIFIED",
+              "certified": true,
+              "completed_at": "2026-09-05T22:10:11.038625+00:00"
+            },
+            {
+              "translation_id": "a09a6a8f",
+              "document_id": "fc890ccd",
+              "type": "Transcript",
+              "source_lang": "ar",
+              "target_lang": "de",
+              "translator": "Certified-DE-042 (vereidigt)",
+              "status": "CERTIFIED",
+              "certified": true,
+              "completed_at": "2026-09-05T22:10:11.038633+00:00"
+            },
+            {
+              "translation_id": "6b129b17",
+              "document_id": "4801d255",
+              "type": "School recognition evidence",
+              "source_lang": "ar",
+              "target_lang": "en",
+              "translator": "Certified-DE-042 (vereidigt)",
+              "status": "CERTIFIED",
+              "certified": true,
+              "completed_at": "2026-09-05T22:10:11.038642+00:00"
+            }
+          ],
+          "preflight_passed": true,
+          "needs_vpd": true,
+          "vpd_required": true,
+          "vpd_id": "VPD-3A74F7FE",
+          "vpd_status": "SUBMITTED",
+          "purpose": "SEMESTER_FEE",
+          "amount": 320.0,
+          "transaction_id": "d2fd6516",
+          "application_id": "demo-app-001",
+          "status": "CONFIRMED",
+          "receipt": "RCPT-D2FD6516",
+          "date": "2026-09-05T22:10:11.041903+00:00",
+          "fee_paid": true,
+          "uni_assist_id": "UA-9FD00B97",
+          "ua_status": "VPD_ISSUED",
+          "submitted_at": "2026-09-05T22:10:11.041265+00:00",
+          "expected_weeks": "4\u20136",
+          "ua_submitted_at": "2026-09-05T22:10:11.040328+00:00",
+          "simulate_ua_decision": "VPD_ISSUED",
+          "detail": "VPD issued \u2014 now apply directly to university.",
+          "programme_needs_vpd": true,
+          "simulate_portal_decision": "CONDITIONAL",
+          "submission_id": "TU -3CD694",
+          "portal": "TU Berlin",
+          "portal_status": "CONDITIONAL",
+          "vpd_used": "VPD-3A74F7FE",
+          "conditions": [
+            "Enrolment in person by 30 Sept"
+          ],
+          "qualified": true,
+          "route_decided": true,
+          "submitted": true,
+          "under_review": true,
+          "admitted": true,
+          "unified_status": "active_student",
+          "stage_index": 12,
+          "stages": [
+            "prospect",
+            "qualified",
+            "route_decided",
+            "docs_ready",
+            "submitted",
+            "under_review",
+            "admitted",
+            "financing",
+            "visa",
+            "arrived",
+            "registered",
+            "enrolled",
+            "active_student"
+          ],
+          "flags": {
+            "qualified": true,
+            "route_decided": true,
+            "submitted": true,
+            "admitted": true,
+            "visa_granted": true,
+            "arrived": true,
+            "registered": true,
+            "enrolled": true
+          },
+          "progress_pct": 100,
+          "attention": [],
+          "type": "DORM",
+          "amount_provided": 11904.0,
+          "finance_case_id": "FIN-9C6311",
+          "amount_required": 11904.0,
+          "monthly": 992.0,
+          "currency": "EUR",
+          "proof_docs": [],
+          "fact": {
+            "amount": 11904.0,
+            "effective": "2026-01-01",
+            "source": "Make it in Germany: Visa for studying (2026 listing)",
+            "note": "Source lists \u20ac11,904/yr alongside a \u20ac1,091/mo figure \u2014 inconsistent (1091\u00d712=13092). Annual stored as listed; monthly figure flagged VERIFY before use."
+          },
+          "provider": "Studierendenwerk Berlin",
+          "policy_number": "TK-123456",
+          "university": "TU Berlin",
+          "policy_start": "2026-10-01",
+          "m10_receipt": "M10-AFF57349",
+          "m10_sent_to": "TU Berlin",
+          "confirmed_at": "2026-09-05T22:10:11.040977+00:00",
+          "mission": "German Embassy Amman",
+          "booking": "https://amman.diplo.de (Visa4Germany)",
+          "source": "auswaertiges-amt.de",
+          "source_date": "2026-09",
+          "accepts": [],
+          "admission": true,
+          "finance_proof": true,
+          "appointment_date": "2026-08-20",
+          "action": "issue",
+          "visa_case_id": "VISA-F8597D",
+          "visa_status": "GRANTED",
+          "checklist_missing": [
+            "CV_Motivation"
+          ],
+          "checklist_version": "2026-09-AA",
+          "booking_notes": "Demand can exceed capacity \u2014 check the official system regularly for new slots; never use agencies claiming special access.",
+          "documents_submitted": [
+            "Passport",
+            "AdmissionLetter",
+            "BlockedAccountProof",
+            "HealthInsurance",
+            "BiometricPhotos",
+            "VisaForms",
+            "CV_Motivation"
+          ],
+          "simulate_decision": "GRANTED",
+          "decision_date": "2026-09-05T22:10:11.041349+00:00",
+          "city": "Berlin",
+          "budget": 500,
+          "options": [
+            {
+              "id": "DORM-1",
+              "type": "DORM",
+              "provider": "Studierendenwerk Berlin",
+              "rent": 350,
+              "waitlist": "lottery \u2014 apply early",
+              "anmeldung_ok": true
+            },
+            {
+              "id": "WG-1",
+              "type": "WG",
+              "provider": "WG-Gesucht",
+              "rent": 550,
+              "waitlist": "direct contact",
+              "anmeldung_ok": true
+            }
+          ],
+          "housing_case_id": "HS-B12132",
+          "contract_start": "2026-09-15",
+          "user_id": "demo-student-01",
+          "visa_granted": true,
+          "semester_start": "2026-10-01",
+          "origin": "AMM",
+          "destination": "BER",
+          "itinerary": {
+            "flights": [
+              "AMM \u2192 BER (arrive ~2\u20133 weeks before 2026-10-01)"
+            ],
+            "temp_stay": "Hostel/temp WG in Berlin for first 14 nights",
+            "notes": "Arrival buffer covers Anmeldung + enrolment + orientation."
+          },
+          "housing_secured": true,
+          "move_in_date": "2026-09-20",
+          "registration_date": "2026-09-20",
+          "office": "B\u00fcrgeramt Berlin",
+          "issued_at": "2026-09-05T22:10:11.041844+00:00",
+          "meldebescheinigung": "MELDE-FB3A51",
+          "permit_id": "ABH-FE417E",
+          "permit_status": "ISSUED",
+          "appointment": "2026-10-10",
+          "docs": [
+            "Passport",
+            "Meldebescheinigung",
+            "Admission/Enrolment cert",
+            "Funds proof",
+            "Insurance",
+            "Biometric photos"
+          ],
+          "valid_years": 2,
+          "renewal_due": "2028-09-30",
+          "admission_letter": true,
+          "semester_fee_paid": true,
+          "semester": "WiSe 2026/27",
+          "matriculation_number": "910570",
+          "student_id_issued": true,
+          "it_accounts": [
+            "uni-email",
+            "library",
+            "lms"
+          ],
+          "enrolled_at": "2026-09-05T22:10:11.041991+00:00",
+          "field": "Computer Science",
+          "registered_courses": [
+            {
+              "course": "Algorithms & Data Structures",
+              "exam_id": "EX-89FCB"
+            },
+            {
+              "course": "Linear Algebra",
+              "exam_id": "EX-14963"
+            },
+            {
+              "course": "Intro to Programming",
+              "exam_id": "EX-30263"
+            },
+            {
+              "course": "Computer Systems",
+              "exam_id": "EX-C208E"
+            }
+          ],
+          "orientation_schedule": [
+            {
+              "event": "TU Berlin welcome week",
+              "when": "last week of Sept",
+              "where": "main campus"
+            },
+            {
+              "event": "Faculty buddy/mentoring match",
+              "when": "early Oct",
+              "where": "faculty office"
+            },
+            {
+              "event": "Studierendenwerk Berlin tour (dorms, canteen, counselling)",
+              "when": "early Oct",
+              "where": "Berlin"
+            },
+            {
+              "event": "Library + IT onboarding",
+              "when": "first lecture week",
+              "where": "library"
+            }
+          ],
+          "services": [
+            {
+              "service": "Semester ticket (Deutschlandticket-Student)",
+              "status": "eligible on enrolment"
+            },
+            {
+              "service": "Canteen/Mensa card",
+              "status": "activate with student ID"
+            },
+            {
+              "service": "Counselling + international office",
+              "status": "book via portal"
+            },
+            {
+              "service": "Sports + language centre",
+              "status": "open registration"
+            }
+          ],
+          "sso": "sso://tuberlin",
+          "arrived": true,
+          "registered": true,
+          "enrolled": true,
+          "active_student": true
+        },
+        "last_event": "tracking.updated",
+        "updated_at": "2026-09-05T22:10:11.042358+00:00"
+      },
+      "demo-app-001:route": {
+        "route": "UNI_ASSIST",
+        "instructions": [
+          "Engine [medium confidence, prior QualificationAgent assessment 2026-09-05]: HZB SUBJECT_RESTRICTED assessed; programme route resolves to UNI_ASSIST.",
+          "Create MyAssist account; select programme.",
+          "Upload certified docs + translations; pay uni-assist fee.",
+          "Programme needs VPD: request VPD first (\u22484\u20136 weeks, valid 1 year), then apply to university before its deadline.",
+          "University doc rule \u2014 digital upload: True, certified copy at application: False, original at enrolment: True."
+        ],
+        "programme_id": "tu-berlin-bsc-cs",
+        "hzb_category": "SUBJECT_RESTRICTED",
+        "decision": {
+          "verdict": "DIRECT_SUBJECT_RESTRICTED",
+          "application_route": "UNI_ASSIST",
+          "procedure": null,
+          "confidence": "medium",
+          "reason": "HZB SUBJECT_RESTRICTED assessed; programme route resolves to UNI_ASSIST.",
+          "source": "prior QualificationAgent assessment",
+          "source_date": "2026-09-05",
+          "rule_id": "hzb:subject_restricted",
+          "supporting_documents": [
+            "Passport",
+            "School-leaving certificate (original + DE/EN translation)",
+            "Transcript / subjects & grades",
+            "Language certificate (one of: TestDaF 4x4, DSH-2)",
+            "VPD (uni-assist preliminary review documentation)"
+          ],
+          "conditions": [],
+          "alternatives": []
+        },
+        "alternatives": []
+      },
+      "demo-app-001:ua": {
+        "uni_assist_id": "UA-9FD00B97",
+        "application_id": "demo-app-001",
+        "programme_id": "tu-berlin-bsc-cs",
+        "status": "UNDER_REVIEW",
+        "submitted_at": "2026-09-05T22:10:11.040328+00:00",
+        "expected_weeks": "4\u20136"
+      },
+      "demo-app-001:portal": {
+        "submission_id": "TU -3CD694",
+        "portal": "TU Berlin",
+        "portal_status": "SUBMITTED",
+        "submitted_at": "2026-09-05T22:10:11.040512+00:00",
+        "vpd_used": "VPD-3A74F7FE"
+      }
+    },
+    "programmes": {},
+    "documents": {
+      "a9611650": {
+        "document_id": "a9611650",
+        "application_id": "demo-app-001",
+        "type": "Passport",
+        "original_language": "en",
+        "file_url": "vault://demo-app-001/c9e0ec53b616ae0b.pdf",
+        "checksum": "c9e0ec53b616ae0b",
+        "certified": true,
+        "status": "VALIDATED",
+        "needs_translation": false,
+        "upload_date": "2026-09-05T22:10:11.038405+00:00",
+        "verification_notes": "QC pass"
+      },
+      "3c5feab7": {
+        "document_id": "3c5feab7",
+        "application_id": "demo-app-001",
+        "type": "DegreeCertificate",
+        "original_language": "ar",
+        "file_url": "vault://demo-app-001/3665a9973653d6bc.pdf",
+        "checksum": "3665a9973653d6bc",
+        "certified": false,
+        "status": "VALIDATED",
+        "needs_translation": true,
+        "upload_date": "2026-09-05T22:10:11.038419+00:00",
+        "translation_id": "c3e07eec",
+        "verification_notes": "QC pass"
+      },
+      "fc890ccd": {
+        "document_id": "fc890ccd",
+        "application_id": "demo-app-001",
+        "type": "Transcript",
+        "original_language": "ar",
+        "file_url": "vault://demo-app-001/a13ede8fa82f0a80.pdf",
+        "checksum": "a13ede8fa82f0a80",
+        "certified": false,
+        "status": "VALIDATED",
+        "needs_translation": true,
+        "upload_date": "2026-09-05T22:10:11.038427+00:00",
+        "translation_id": "a09a6a8f",
+        "verification_notes": "QC pass"
+      },
+      "7d7d0a69": {
+        "document_id": "7d7d0a69",
+        "application_id": "demo-app-001",
+        "type": "LanguageCertificate",
+        "original_language": "en",
+        "file_url": "vault://demo-app-001/d95cbaa25aeb170c.pdf",
+        "checksum": "d95cbaa25aeb170c",
+        "certified": false,
+        "status": "VALIDATED",
+        "needs_translation": false,
+        "upload_date": "2026-09-05T22:10:11.038433+00:00",
+        "verification_notes": "QC pass"
+      },
+      "40549077": {
+        "document_id": "40549077",
+        "application_id": "demo-app-001",
+        "type": "CV",
+        "original_language": "en",
+        "file_url": "vault://demo-app-001/b5126bc73e6b8086.pdf",
+        "checksum": "b5126bc73e6b8086",
+        "certified": false,
+        "status": "VALIDATED",
+        "needs_translation": false,
+        "upload_date": "2026-09-05T22:10:11.038438+00:00",
+        "verification_notes": "QC pass"
+      },
+      "4801d255": {
+        "document_id": "4801d255",
+        "application_id": "demo-app-001",
+        "type": "School recognition evidence",
+        "original_language": "ar",
+        "file_url": "vault://demo-app-001/ebe1dd5ed9b5a1b7.pdf",
+        "checksum": "ebe1dd5ed9b5a1b7",
+        "certified": false,
+        "status": "VALIDATED",
+        "needs_translation": true,
+        "upload_date": "2026-09-05T22:10:11.038444+00:00",
+        "translation_id": "6b129b17",
+        "verification_notes": "QC pass"
+      }
+    },
+    "deadlines": {
+      "3c783cfd": {
+        "deadline_id": "3c783cfd",
+        "application_id": "demo-app-001",
+        "type": "QUALIFICATION_VERIFIED",
+        "due_date": "2026-04-01",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [],
+        "kind": "milestone",
+        "actor": "student+counsellor",
+        "evidence": "HZB record",
+        "notes": "Country, certificate, subjects, grades, HZB result on file."
+      },
+      "05b9e70a": {
+        "deadline_id": "05b9e70a",
+        "application_id": "demo-app-001",
+        "type": "VPD_REQUEST",
+        "due_date": "2026-04-06",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [],
+        "kind": "external",
+        "actor": "uni-assist",
+        "evidence": "VPD request + fee",
+        "notes": "VPD eval ~4\u20136 weeks; VPD valid 1 year. Request before uni-assist submission."
+      },
+      "591cd318": {
+        "deadline_id": "591cd318",
+        "application_id": "demo-app-001",
+        "type": "LANGUAGE_CERT",
+        "due_date": "2026-04-16",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "3c783cfd"
+        ],
+        "kind": "recommended",
+        "actor": "student",
+        "evidence": "TestDaF/DSH/IELTS/TOEFL",
+        "notes": "Certificate on file, or confirmed conditional-admission path."
+      },
+      "171f6672": {
+        "deadline_id": "171f6672",
+        "application_id": "demo-app-001",
+        "type": "TRANSLATION_COMPLETE",
+        "due_date": "2026-04-24",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "591cd318"
+        ],
+        "kind": "recommended",
+        "actor": "sworn translator",
+        "evidence": "certified translations",
+        "notes": "Original + translation paired; names/grades compared."
+      },
+      "a48346b8": {
+        "deadline_id": "a48346b8",
+        "application_id": "demo-app-001",
+        "type": "DOCUMENT_SUBMISSION",
+        "due_date": "2026-05-01",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "171f6672"
+        ],
+        "kind": "recommended",
+        "actor": "student",
+        "evidence": "complete vault",
+        "notes": "Every required doc present incl. country-specific extras."
+      },
+      "341824dd": {
+        "deadline_id": "341824dd",
+        "application_id": "demo-app-001",
+        "type": "UNI_ASSIST_SUBMISSION",
+        "due_date": "2026-05-16",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "05b9e70a"
+        ],
+        "kind": "recommended",
+        "actor": "student",
+        "evidence": "paid MyAssist application",
+        "notes": "uni-assist guidance: apply \u22658 weeks before deadline; re-processing after missing docs costs another 4\u20136 weeks."
+      },
+      "7aba7edf": {
+        "deadline_id": "7aba7edf",
+        "application_id": "demo-app-001",
+        "type": "DOCUMENT_BUFFER",
+        "due_date": "2026-07-01",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "341824dd"
+        ],
+        "kind": "buffer",
+        "actor": "student",
+        "evidence": "preflight report",
+        "notes": "Internal freeze: run preflight, fix issues, keep correction slack."
+      },
+      "3cf23f83": {
+        "deadline_id": "3cf23f83",
+        "application_id": "demo-app-001",
+        "type": "APPLICATION",
+        "due_date": "2026-07-15",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "7aba7edf"
+        ],
+        "kind": "hard",
+        "actor": "portal",
+        "evidence": "submission receipt",
+        "notes": "Hard university cutoff (often 15 Jul / 15 Jan \u2014 verify per programme)."
+      },
+      "cd7fd3e9": {
+        "deadline_id": "cd7fd3e9",
+        "application_id": "demo-app-001",
+        "type": "VISA_APPOINTMENT_BOOK",
+        "due_date": "2026-08-08",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [],
+        "kind": "recommended",
+        "actor": "student",
+        "evidence": "appointment reference",
+        "notes": "Book immediately \u2014 demand exceeds capacity; check regularly; no agencies."
+      },
+      "5707a919": {
+        "deadline_id": "5707a919",
+        "application_id": "demo-app-001",
+        "type": "FINANCE_PROOF",
+        "due_date": "2026-08-15",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "cd7fd3e9"
+        ],
+        "kind": "hard",
+        "actor": "student+bank",
+        "evidence": "blocked-account confirmation",
+        "notes": "Dated amount (see money facts); scholarship/commitment where applicable."
+      },
+      "c0e60c38": {
+        "deadline_id": "c0e60c38",
+        "application_id": "demo-app-001",
+        "type": "VISA_SUBMISSION",
+        "due_date": "2026-08-31",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "5707a919"
+        ],
+        "kind": "external",
+        "actor": "German mission",
+        "evidence": "visa file receipt",
+        "notes": "Complete checklist incl. admission, finance, insurance, APS if required."
+      },
+      "59b35118": {
+        "deadline_id": "59b35118",
+        "application_id": "demo-app-001",
+        "type": "HOUSING_SECURED",
+        "due_date": "2026-09-30",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "c0e60c38"
+        ],
+        "kind": "recommended",
+        "actor": "student+housing provider",
+        "evidence": "signed contract",
+        "notes": "Address must be Anmeldung-compatible."
+      },
+      "3d064efc": {
+        "deadline_id": "3d064efc",
+        "application_id": "demo-app-001",
+        "type": "INSURANCE_ACTIVE",
+        "due_date": "2026-10-15",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "59b35118"
+        ],
+        "kind": "hard",
+        "actor": "insurer",
+        "evidence": "M10 confirmation",
+        "notes": "Coverage from arrival through enrolment; no M10 \u2192 no enrolment."
+      },
+      "55572d40": {
+        "deadline_id": "55572d40",
+        "application_id": "demo-app-001",
+        "type": "TRAVEL_READY",
+        "due_date": "2026-10-20",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "3d064efc"
+        ],
+        "kind": "milestone",
+        "actor": "student",
+        "evidence": "itinerary + temp stay",
+        "notes": "Only after visa granted: flights + first-14-nights stay."
+      },
+      "680e7f8a": {
+        "deadline_id": "680e7f8a",
+        "application_id": "demo-app-001",
+        "type": "ENROLMENT",
+        "due_date": "2026-10-30",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "55572d40"
+        ],
+        "kind": "hard",
+        "actor": "university",
+        "evidence": "matriculation number",
+        "notes": "Admission + semester fee + M10 + docs before the enrolment deadline."
+      },
+      "d9acc143": {
+        "deadline_id": "d9acc143",
+        "application_id": "demo-app-001",
+        "type": "ANMELDUNG",
+        "due_date": "2026-11-09",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "680e7f8a"
+        ],
+        "kind": "external",
+        "actor": "B\u00fcrgeramt",
+        "evidence": "Meldebescheinigung",
+        "notes": "Register ~1\u20132 weeks after move-in; needs landlord confirmation."
+      },
+      "9baf69c7": {
+        "deadline_id": "9baf69c7",
+        "application_id": "demo-app-001",
+        "type": "RESIDENCE_PERMIT",
+        "due_date": "2026-11-29",
+        "completed": false,
+        "alert_sent": false,
+        "dependencies": [
+          "d9acc143"
+        ],
+        "kind": "external",
+        "actor": "Ausl\u00e4nderbeh\u00f6rde",
+        "evidence": "permit card",
+        "notes": "Apply before entry visa expires."
+      }
+    },
+    "visas": {
+      "VISA-F8597D": {
+        "visa_case_id": "VISA-F8597D",
+        "visa_status": "GRANTED",
+        "decision_date": "2026-09-05T22:10:11.041349+00:00",
+        "application_id": "demo-app-001"
+      }
+    },
+    "finances": {
+      "FIN-9C6311": {
+        "finance_case_id": "FIN-9C6311",
+        "application_id": "demo-app-001",
+        "type": "BLOCKED_ACCOUNT",
+        "amount_required": 11904.0,
+        "amount_provided": 11904.0,
+        "monthly": 992.0,
+        "currency": "EUR",
+        "status": "CONFIRMED",
+        "proof_docs": [],
+        "fact": {
+          "amount": 11904.0,
+          "effective": "2026-01-01",
+          "source": "Make it in Germany: Visa for studying (2026 listing)",
+          "note": "Source lists \u20ac11,904/yr alongside a \u20ac1,091/mo figure \u2014 inconsistent (1091\u00d712=13092). Annual stored as listed; monthly figure flagged VERIFY before use."
+        }
+      }
+    },
+    "housings": {
+      "HS-B12132": {
+        "housing_case_id": "HS-B12132",
+        "user_id": "demo-student-01",
+        "city": "Berlin",
+        "type": "DORM",
+        "status": "SECURED",
+        "provider": "Studierendenwerk Berlin",
+        "contract_start": "2026-09-15"
+      }
+    },
+    "payments": {
+      "6dc23d6b": {
+        "transaction_id": "6dc23d6b",
+        "application_id": "demo-app-001",
+        "purpose": "UNI_ASSIST_FEE",
+        "amount": 75.0,
+        "status": "CONFIRMED",
+        "receipt": "RCPT-6DC23D6B",
+        "date": "2026-09-05T22:10:11.040229+00:00"
+      },
+      "0ae51caa": {
+        "transaction_id": "0ae51caa",
+        "application_id": "demo-app-001",
+        "purpose": "VISA_FEE",
+        "amount": 75.0,
+        "status": "CONFIRMED",
+        "receipt": "RCPT-0AE51CAA",
+        "date": "2026-09-05T22:10:11.041419+00:00"
+      },
+      "d2fd6516": {
+        "transaction_id": "d2fd6516",
+        "application_id": "demo-app-001",
+        "purpose": "SEMESTER_FEE",
+        "amount": 320.0,
+        "status": "CONFIRMED",
+        "receipt": "RCPT-D2FD6516",
+        "date": "2026-09-05T22:10:11.041903+00:00"
+      }
+    },
+    "decisions": {},
+    "consents": {
+      "demo-student-01": {
+        "user_id": "demo-student-01",
+        "categories": {
+          "admissions": true,
+          "visa": true,
+          "finance": true,
+          "housing": true,
+          "analytics": true,
+          "marketing": false
+        },
+        "updated_at": "2026-09-05T22:10:11.038179+00:00",
+        "retention_until": "2031-09-05"
+      }
+    },
+    "translations": {
+      "c3e07eec": {
+        "translation_id": "c3e07eec",
+        "document_id": "3c5feab7",
+        "type": "DegreeCertificate",
+        "source_lang": "ar",
+        "target_lang": "de",
+        "translator": "Certified-DE-042 (vereidigt)",
+        "status": "CERTIFIED",
+        "certified": true,
+        "completed_at": "2026-09-05T22:10:11.038625+00:00"
+      },
+      "a09a6a8f": {
+        "translation_id": "a09a6a8f",
+        "document_id": "fc890ccd",
+        "type": "Transcript",
+        "source_lang": "ar",
+        "target_lang": "de",
+        "translator": "Certified-DE-042 (vereidigt)",
+        "status": "CERTIFIED",
+        "certified": true,
+        "completed_at": "2026-09-05T22:10:11.038633+00:00"
+      },
+      "6b129b17": {
+        "translation_id": "6b129b17",
+        "document_id": "4801d255",
+        "type": "School recognition evidence",
+        "source_lang": "ar",
+        "target_lang": "en",
+        "translator": "Certified-DE-042 (vereidigt)",
+        "status": "CERTIFIED",
+        "certified": true,
+        "completed_at": "2026-09-05T22:10:11.038642+00:00"
+      }
+    },
+    "vpd": {
+      "VPD-3A74F7FE": {
+        "vpd_id": "VPD-3A74F7FE",
+        "application_id": "demo-app-001",
+        "status": "SUBMITTED",
+        "expiry": "",
+        "submitted_at": "2026-09-05T22:10:11.038843+00:00",
+        "note": "Evaluation ~4\u20136 weeks; missing-doc re-processing costs another 4\u20136 weeks. After VPD receipt you must still apply to the university before its deadline. VPD valid 1 year. Apply \u22658 weeks before deadline (uni-assist guidance)."
+      }
+    },
+    "enrolments": {
+      "demo-app-001": {
+        "matriculation_number": "910570",
+        "semester": "WiSe 2026/27",
+        "student_id_issued": true,
+        "it_accounts": [
+          "uni-email",
+          "library",
+          "lms"
+        ],
+        "enrolled_at": "2026-09-05T22:10:11.041991+00:00"
+      }
+    },
+    "permits": {
+      "ABH-C81A8A": {
+        "permit_id": "ABH-C81A8A",
+        "permit_status": "APPLIED",
+        "appointment": "2026-10-10",
+        "docs": [
+          "Passport",
+          "Meldebescheinigung",
+          "Admission/Enrolment cert",
+          "Funds proof",
+          "Insurance",
+          "Biometric photos"
+        ]
+      },
+      "ABH-FE417E": {
+        "permit_id": "ABH-FE417E",
+        "permit_status": "ISSUED",
+        "valid_years": 2,
+        "issued_at": "2026-09-05T22:10:11.041844+00:00",
+        "renewal_due": "2028-09-30"
+      }
+    },
+    "courses": {
+      "demo-app-001": {
+        "registered_courses": [
+          {
+            "course": "Algorithms & Data Structures",
+            "exam_id": "EX-89FCB"
+          },
+          {
+            "course": "Linear Algebra",
+            "exam_id": "EX-14963"
+          },
+          {
+            "course": "Intro to Programming",
+            "exam_id": "EX-30263"
+          },
+          {
+            "course": "Computer Systems",
+            "exam_id": "EX-C208E"
+          }
+        ],
+        "semester": "WiSe 2026/27"
+      }
+    },
+    "tickets": {
+      "SUP-EFFB90": {
+        "ticket_id": "SUP-EFFB90",
+        "application_id": "demo-app-001",
+        "issue": "visa SLA breach drill",
+        "severity": "P2",
+        "notify": [
+          "student (email/SMS)",
+          "queue"
+        ],
+        "status": "OPEN",
+        "created_at": "2026-09-05T22:10:11.042665+00:00",
+        "history": []
+      }
+    },
+    "metrics": {
+      "dashboard": {
+        "agents_tracked": 0,
+        "cases_tracked": 1,
+        "alerts_open": 1,
+        "sla": {
+          "uni_assist_weeks": 6.0,
+          "visa_weeks": 8.0,
+          "payment_days": 2.0
+        }
+      }
+    }
+  },
+  "audit": [
+    {
+      "ts": "2026-09-05T22:10:11.035040+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: PROSPECT \u2192 PROFILE_CREATED on 'profile.created'. Next: invoke:QualificationAgent. Actor: student.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.035829+00:00",
+      "agent": "QualificationAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "HZB=SUBJECT_RESTRICTED for Syria (Al-Shahada Al-Thanawiyya). Al-Shahada Al-Thanawiyya: subject-restricted HZB if \u226570% + subject match; otherwise Studienkolleg.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.035912+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: PROFILE_CREATED \u2192 QUALIFICATION_ASSESSED on 'qualification.done'. Next: invoke:AdmissionRouteAgent. Actor: QualificationAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.036072+00:00",
+      "agent": "ProgrammeDiscoveryAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Found 1 strong matches; top: TU Berlin \u2014 Computer Science (85).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.036171+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: QUALIFICATION_ASSESSED \u2192 PROGRAMMES_SELECTED on 'programmes.discovered'. Next: invoke:DocumentVaultAgent. Actor: ProgrammeDiscoveryAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.036212+00:00",
+      "agent": "LanguageAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Language status=READY: German B2, need one of ['TestDaF 4x4', 'DSH-2'].",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.036239+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'language.assessed' observed; case stays PROGRAMMES_SELECTED.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038038+00:00",
+      "agent": "AdmissionRouteAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Route=UNI_ASSIST (DIRECT_SUBJECT_RESTRICTED) for TU Berlin \u2014 Computer Science.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038093+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: PROGRAMMES_SELECTED \u2192 ADMISSION_ROUTE_DETERMINED on 'route.decided'. Next: invoke:ProgrammeDiscoveryAgent. Actor: AdmissionRouteEngine.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038162+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'route.uni_assist' observed; case stays ADMISSION_ROUTE_DETERMINED.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038202+00:00",
+      "agent": "PrivacyGDPRAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Consent recorded for demo-student-01: {'admissions': True, 'visa': True, 'finance': True, 'housing': True, 'analytics': True, 'marketing': False}.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038246+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ADMISSION_ROUTE_DETERMINED \u2192 DOCUMENTS_REQUIRED on 'documents.required'. Next: invoke:DocumentVaultAgent. Actor: DocumentVaultAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038477+00:00",
+      "agent": "DocumentVaultAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Vault complete: all 8 requirements satisfied.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038518+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: DOCUMENTS_REQUIRED \u2192 DOCUMENTS_COLLECTED on 'documents.collected'. Next: invoke:DocumentQCAgent. Actor: student.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038559+00:00",
+      "agent": "DocumentQCAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "QC PASS: 6 documents validated. Notes: ['DegreeCertificate: translation to DE/EN still pending.', 'Transcript: translation to DE/EN still pending.', 'School recognition evidence: translation to DE/EN still pending.']",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038609+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: DOCUMENTS_COLLECTED \u2192 DOCUMENTS_VALIDATED on 'documents.validated'. Next: invoke:TranslatorAgent. Actor: DocumentQCAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038656+00:00",
+      "agent": "TranslatorAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Certified translations completed: 3.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038691+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: DOCUMENTS_VALIDATED \u2192 TRANSLATIONS_READY on 'translation.done'. Next: invoke:DocumentQCAgent. Actor: TranslatorAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038716+00:00",
+      "agent": "DocumentQCAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "QC PASS: 6 documents validated.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038751+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: TRANSLATIONS_READY \u2192 APPLICATION_READY on 'documents.validated'. Next: invoke:VPDPreparationAgent, invoke:UniAssistAgent, invoke:UniversityPortalAgent. Actor: DocumentQCAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038823+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: APPLICATION_READY \u2192 APPLICATION_READY on 'application.ready'. Next: invoke:VPDPreparationAgent, invoke:UniAssistAgent, invoke:UniversityPortalAgent. Actor: CaseManagerAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038859+00:00",
+      "agent": "VPDPreparationAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "VPD VPD-3A74F7FE submitted to uni-assist (eval ~4\u20136 weeks).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.038891+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: APPLICATION_READY \u2192 VPD_REQUESTED on 'vpd.submitted'. Next: invoke:TrackingAgent. Actor: VPDPreparationAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040168+00:00",
+      "agent": "DeadlineManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Cascaded 8 deadlines around 2026-07-15 (application, UNI_ASSIST).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040209+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'deadlines.cascaded' observed; case stays VPD_REQUESTED.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040253+00:00",
+      "agent": "PaymentAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Payment 6dc23d6b confirmed: UNI_ASSIST_FEE \u20ac75.00 (RCPT-6DC23D6B).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040295+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VPD_REQUESTED \u2192 VPD_REQUESTED on 'payment.confirmed'. Next: invoke:TrackingAgent. Actor: PaymentAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040314+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'payment.uni_assist_fee' observed; case stays VPD_REQUESTED.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040345+00:00",
+      "agent": "UniAssistAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "uni-assist application UA-9FD00B97 submitted; evaluation 4\u20136 weeks.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040390+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VPD_REQUESTED \u2192 APPLICATION_SUBMITTED on 'uniassist.submitted'. Next: invoke:PaymentAgent. Actor: UniAssistAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040420+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: APPLICATION_SUBMITTED \u2192 UNDER_REVIEW on 'review.started'. Next: invoke:TrackingAgent. Actor: TrackingAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040443+00:00",
+      "agent": "UniAssistAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "uni-assist UA-9FD00B97: VPD issued \u2014 now apply directly to university.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040496+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: UNDER_REVIEW \u2192 VPD_RECEIVED on 'uniassist.decided'. Next: invoke:UniversityPortalAgent, invoke:UniAssistAgent. Actor: uni-assist.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040526+00:00",
+      "agent": "UniversityPortalAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Direct application TU -3CD694 submitted to TU Berlin.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040559+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VPD_RECEIVED \u2192 APPLICATION_SUBMITTED on 'portal.submitted'. Next: invoke:PaymentAgent. Actor: UniversityPortalAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040596+00:00",
+      "agent": "UniversityPortalAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "TU Berlin: admission decision = CONDITIONAL.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040628+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: APPLICATION_SUBMITTED \u2192 ADMISSION on 'admission.decided'. Next: invoke:FinanceAgent, invoke:DeadlineManagerAgent. Actor: university.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040658+00:00",
+      "agent": "TrackingAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Unified status: admitted (50%).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040694+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ADMISSION \u2192 ADMISSION on 'tracking.updated'. Next: invoke:FinanceAgent, invoke:DeadlineManagerAgent. Actor: TrackingAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040788+00:00",
+      "agent": "DeadlineManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Cascaded 9 deadlines around 2026-08-01 (post_admission, UNI_ASSIST).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040811+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'deadlines.cascaded' observed; case stays ADMISSION.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040929+00:00",
+      "agent": "FinanceAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Finance CONFIRMED: \u20ac11,904 \u2265 \u20ac11,904 required (BLOCKED_ACCOUNT; fact 2026-01-01, Make it in Germany: Visa for studying (2026 listing)).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040964+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ADMISSION \u2192 FINANCING_READY on 'finance.confirmed'. Next: invoke:ConsularRoutingAgent. Actor: FinanceAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.040990+00:00",
+      "agent": "InsuranceAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Insurance confirmed via TK; M10 M10-AFF57349 sent to university.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041023+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: FINANCING_READY \u2192 FINANCING_READY on 'insurance.confirmed'. Next: invoke:ConsularRoutingAgent. Actor: InsuranceAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041099+00:00",
+      "agent": "ConsularRoutingAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Mission for Syrian resident in Jordan: German Embassy Amman.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041177+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: FINANCING_READY \u2192 VISA_READY on 'consulate.routed'. Next: invoke:VisaAgent. Actor: ConsularRoutingAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041216+00:00",
+      "agent": "VisaAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Visa appointment booked (2026-08-20) at German Embassy Amman. Still missing: CV_Motivation.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041253+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VISA_READY \u2192 VISA_READY on 'visa.appointment_booked'. Next: invoke:VisaAgent. Actor: VisaAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041279+00:00",
+      "agent": "VisaAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Visa VISA-F8597D submitted.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041338+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VISA_READY \u2192 VISA_SUBMITTED on 'visa.submitted'. Next: invoke:TrackingAgent. Actor: VisaAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041365+00:00",
+      "agent": "VisaAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Visa VISA-F8597D GRANTED.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041399+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VISA_SUBMITTED \u2192 VISA_GRANTED on 'visa.granted'. Next: invoke:HousingAgent. Actor: German mission.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041438+00:00",
+      "agent": "PaymentAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Payment 0ae51caa confirmed: VISA_FEE \u20ac75.00 (RCPT-0AE51CAA).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041471+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'payment.confirmed' arrived in VISA_GRANTED (expected ['APPLICATION_READY', 'APPLICATION_SUBMITTED', 'VPD_RECEIVED', 'VPD_REQUESTED']) \u2014 held.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041490+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'payment.visa_fee' observed; case stays VISA_GRANTED.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041521+00:00",
+      "agent": "HousingAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "2 housing options in Berlin within ~\u20ac500.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041555+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VISA_GRANTED \u2192 VISA_GRANTED on 'housing.options'. Next: invoke:HousingAgent. Actor: HousingAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041590+00:00",
+      "agent": "HousingAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Housing SECURED: DORM via Studierendenwerk Berlin from 2026-09-15 (Anmeldung-ready address).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041628+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: VISA_GRANTED \u2192 HOUSING_SECURED on 'housing.secured'. Next: invoke:TravelAgent. Actor: HousingAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041648+00:00",
+      "agent": "TravelAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Itinerary planned: AMM\u2192BER ahead of semester 2026-10-01.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041682+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: HOUSING_SECURED \u2192 TRAVEL on 'travel.planned'. Next: invoke:AnmeldungAgent. Actor: TravelAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041709+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: TRAVEL \u2192 ARRIVED on 'arrival.confirmed'. Next: invoke:AnmeldungAgent. Actor: student.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041740+00:00",
+      "agent": "AnmeldungAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Anmeldung registered at B\u00fcrgeramt Berlin \u2014 MELDE-FB3A51 issued.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041772+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ARRIVED \u2192 ANMELDUNG on 'anmeldung.registered'. Next: invoke:ResidencePermitAgent, invoke:InsuranceAgent. Actor: AnmeldungAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041797+00:00",
+      "agent": "ResidencePermitAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Residence permit ABH-C81A8A applied (appt 2026-10-10).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041830+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ANMELDUNG \u2192 ANMELDUNG on 'permit.applied'. Next: invoke:ResidencePermitAgent, invoke:InsuranceAgent. Actor: ResidencePermitAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041859+00:00",
+      "agent": "ResidencePermitAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Residence permit ABH-FE417E ISSUED (2 yrs, renew by 2028-09-30).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041892+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ANMELDUNG \u2192 RESIDENCE_PERMIT on 'permit.issued'. Next: invoke:EnrolmentAgent. Actor: ResidencePermitAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041920+00:00",
+      "agent": "PaymentAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Payment d2fd6516 confirmed: SEMESTER_FEE \u20ac320.00 (RCPT-D2FD6516).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041949+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Event 'payment.confirmed' arrived in RESIDENCE_PERMIT (expected ['APPLICATION_READY', 'APPLICATION_SUBMITTED', 'VPD_RECEIVED', 'VPD_REQUESTED']) \u2014 held.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.041978+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT on 'payment.semester_fee'. Next: invoke:EnrolmentAgent. Actor: PaymentAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042006+00:00",
+      "agent": "EnrolmentAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Enrolled \u2014 matriculation no. 910570 (WiSe 2026/27).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042039+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: RESIDENCE_PERMIT \u2192 ENROLMENT on 'enrolment.completed'. Next: invoke:CourseRegistrationAgent. Actor: EnrolmentAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042073+00:00",
+      "agent": "CourseRegistrationAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Registered 4 courses for WiSe 2026/27.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042105+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ENROLMENT \u2192 COURSE_REGISTRATION on 'courses.registered'. Next: invoke:OrientationAgent. Actor: CourseRegistrationAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042159+00:00",
+      "agent": "OrientationAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Orientation plan for TU Berlin: 4 recommended sessions.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042197+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: COURSE_REGISTRATION \u2192 ORIENTATION on 'orientation.planned'. Next: invoke:StudentServicesAgent. Actor: OrientationAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042221+00:00",
+      "agent": "StudentServicesAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Student services linked for TU Berlin (4 services).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042252+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ORIENTATION \u2192 ORIENTATION on 'services.linked'. Next: invoke:StudentServicesAgent. Actor: StudentServicesAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042279+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ORIENTATION \u2192 FIRST_DAY on 'firstday.reached'. Next: invoke:TrackingAgent. Actor: student.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042307+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: FIRST_DAY \u2192 ACTIVE_STUDENT on 'study.activated'. Next: \u2014. Actor: university.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042340+00:00",
+      "agent": "TrackingAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Unified status: active_student (100%).",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042374+00:00",
+      "agent": "CaseManagerAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Case demo-app-001: ACTIVE_STUDENT \u2192 ACTIVE_STUDENT on 'tracking.updated'. Next: \u2014. Actor: TrackingAgent.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042609+00:00",
+      "agent": "MonitoringAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Monitoring: 1 cases, 0 alerts.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042646+00:00",
+      "agent": "MonitoringAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Monitoring: 1 cases, 1 alerts.",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042691+00:00",
+      "agent": "EscalationAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "Escalation SUP-EFFB90 opened [P2]: visa SLA breach drill",
+      "error": ""
+    },
+    {
+      "ts": "2026-09-05T22:10:11.042734+00:00",
+      "agent": "PrivacyGDPRAgent",
+      "application_id": "demo-app-001",
+      "user_id": "demo-student-01",
+      "success": true,
+      "status": "OK",
+      "summary": "DSAR export for demo-student-01: 33 records.",
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,908 @@
+........................................................................ [ 14%]
+......EEEE.EEEEEEEEEEEEEE.....................................EEEEEEEEEE [ 29%]
+EEEEEEEEEEEEEEEE........................................................ [ 44%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+........................................................F.               [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_real_cgroup_expiry_database_gate_and_readonly_quarantine _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f722527f8c0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+____ ERROR at setup of test_unregistered_and_unknown_boundary_never_release ____
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f72252c2e90>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_supervisor_death_after_kill_before_db_record_recovered_independently _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224b4b750>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+__ ERROR at setup of test_identity_reuse_and_mismatched_evidence_fail_closed ___
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a6d220>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+___ ERROR at setup of test_strict_containment_requirement_cannot_be_cleared ____
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a6e2c0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_staged_mock_result_survives_restart_and_requires_empty_boundary _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224b0c950>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_account_lock_row_and_fencing_counter_cannot_be_erased _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f72251ff460>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_coordinator_cannot_forge_termination_or_impersonate_verifier _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f72251fdae0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_durable_watchdog_discovers_lease_and_recovers_after_process_restart _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a70e50>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+____ ERROR at setup of test_durable_watchdog_fails_closed_without_identity _____
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a70050>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+________ ERROR at setup of test_database_rejects_new_uncontained_leases ________
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a508c0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+______ ERROR at setup of test_watchdog_keeps_lock_if_verifier_unavailable ______
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a518b0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+__ ERROR at setup of test_watchdog_changed_identity_does_not_kill_or_release ___
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224b14bb0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+__ ERROR at setup of test_watchdog_db_unavailable_fails_without_verification ___
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a165f0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+___ ERROR at setup of test_two_watchdogs_compete_to_finalize_staged_unknown ____
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224b3a9c0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+__ ERROR at setup of test_coordinator_cannot_insert_already_verified_boundary __
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224b9e810>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_database_must_reject_coordinator_erasing_unknown_outcome _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224b9f890>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+___ ERROR at setup of test_verifier_security_definer_uses_fixed_search_path ____
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+                                                                     ^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a9a200>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_____ ERROR at setup of test_persistence_restart_idempotency_and_approval ______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224ade0a0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+____ ERROR at setup of test_expired_before_start_reassigns_and_fences_stale ____
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224ad8cd0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_expired_after_effect_is_durable_unknown_and_blocks_mutation _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224adb1b0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_unverified_result_missing_receipt_and_wrong_receipt_fail_closed _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1e960>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_valid_receipt_confirms_only_after_separate_read_and_prevents_repeat _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1f0b0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_missing_revoked_expired_and_policy_mismatch_approval __
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1f5c0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+___ ERROR at setup of test_worker_signature_digest_sequence_lease_and_replay ___
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1d6d0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+__ ERROR at setup of test_parent_account_and_browser_action_evidence_binding ___
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1db50>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+______ ERROR at setup of test_reconciliation_interruption_is_reclaimable _______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1fe30>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_____________ ERROR at setup of test_mode_and_mock_only_validation _____________
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1ff50>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_____________ ERROR at setup of test_account_lock_across_processes _____________
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1db50>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_nonfinal_write_reconciles_with_correct_read_only_operation _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1f5c0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+____ ERROR at setup of test_changed_approval_command_and_revoke_after_claim ____
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1eb10>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_______ ERROR at setup of test_missing_receipt_never_means_not_performed _______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1e960>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+______________ ERROR at setup of test_claim_auth_and_nonce_replay ______________
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a8c0e0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+__ ERROR at setup of test_coordinator_process_restart_reads_committed_action ___
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1e9f0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+__ ERROR at setup of test_process_death_after_effect_barrier_recovers_unknown __
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1e960>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+____ ERROR at setup of test_concurrent_duplicate_creates_one_logical_action ____
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1ff50>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+___ ERROR at setup of test_observation_payload_cannot_persist_arbitrary_data ___
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a8c560>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_full_durable_demo_uses_real_chromium_and_mock_portal __
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a8c290>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+______ ERROR at setup of test_worker_cancellation_before_and_after_effect ______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a8d520>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_interrupted_reconciliation_can_be_cancelled_and_released _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1db50>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+______ ERROR at setup of test_startup_performs_recovery_on_expired_effect ______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a1ff50>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_invalid_transition_and_unknown_operation_fail_closed __
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a8d910>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+_ ERROR at setup of test_fixture_fee_and_document_are_required_and_digest_bound _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a8c9e0>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+________ ERROR at setup of test_migrations_are_versioned_and_idempotent ________
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+                               ^^^^^^^^^^^
+
+tests/test_durable_execution.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f7224a8cd40>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+=================================== FAILURES ===================================
+______________ test_watchdog_reads_actual_postgresql_lease_expiry ______________
+
+    def test_watchdog_reads_actual_postgresql_lease_expiry():
+        from nansen.integrations.coordinator.containment.supervisor import watch_until_revoked
+        from tests.test_durable_execution import coordinator,req,claim,expire
+        import psycopg
+        from psycopg import sql
+        import uuid
+        dsn=os.getenv('NANSEN_TEST_POSTGRES_DSN')
+        if not dsn: pytest.skip('set NANSEN_TEST_POSTGRES_DSN for PostgreSQL gate')
+        schema='test_contain_'+uuid.uuid4().hex
+>       c=coordinator(schema);c.migrate()
+                              ^^^^^^^^^^^
+
+tests/test_worker_containment.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f72248ea720>
+
+    def migrate(self):
+>       raise RuntimeError('runtime migrations disabled; use restricted.migrate_offline')
+E       RuntimeError: runtime migrations disabled; use restricted.migrate_offline
+
+nansen/integrations/coordinator/store.py:43: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_worker_containment.py::test_watchdog_reads_actual_postgresql_lease_expiry
+ERROR tests/test_cgroup_gate.py::test_real_cgroup_expiry_database_gate_and_readonly_quarantine
+ERROR tests/test_cgroup_gate.py::test_unregistered_and_unknown_boundary_never_release
+ERROR tests/test_cgroup_gate.py::test_supervisor_death_after_kill_before_db_record_recovered_independently
+ERROR tests/test_cgroup_gate.py::test_identity_reuse_and_mismatched_evidence_fail_closed
+ERROR tests/test_cgroup_gate.py::test_strict_containment_requirement_cannot_be_cleared
+ERROR tests/test_cgroup_gate.py::test_staged_mock_result_survives_restart_and_requires_empty_boundary
+ERROR tests/test_cgroup_gate.py::test_account_lock_row_and_fencing_counter_cannot_be_erased
+ERROR tests/test_cgroup_gate.py::test_coordinator_cannot_forge_termination_or_impersonate_verifier
+ERROR tests/test_cgroup_gate.py::test_durable_watchdog_discovers_lease_and_recovers_after_process_restart
+ERROR tests/test_cgroup_gate.py::test_durable_watchdog_fails_closed_without_identity
+ERROR tests/test_cgroup_gate.py::test_database_rejects_new_uncontained_leases
+ERROR tests/test_cgroup_gate.py::test_watchdog_keeps_lock_if_verifier_unavailable
+ERROR tests/test_cgroup_gate.py::test_watchdog_changed_identity_does_not_kill_or_release
+ERROR tests/test_cgroup_gate.py::test_watchdog_db_unavailable_fails_without_verification
+ERROR tests/test_cgroup_gate.py::test_two_watchdogs_compete_to_finalize_staged_unknown
+ERROR tests/test_cgroup_gate.py::test_coordinator_cannot_insert_already_verified_boundary
+ERROR tests/test_cgroup_gate.py::test_database_must_reject_coordinator_erasing_unknown_outcome
+ERROR tests/test_cgroup_gate.py::test_verifier_security_definer_uses_fixed_search_path
+ERROR tests/test_durable_execution.py::test_persistence_restart_idempotency_and_approval
+ERROR tests/test_durable_execution.py::test_expired_before_start_reassigns_and_fences_stale
+ERROR tests/test_durable_execution.py::test_expired_after_effect_is_durable_unknown_and_blocks_mutation
+ERROR tests/test_durable_execution.py::test_unverified_result_missing_receipt_and_wrong_receipt_fail_closed
+ERROR tests/test_durable_execution.py::test_valid_receipt_confirms_only_after_separate_read_and_prevents_repeat
+ERROR tests/test_durable_execution.py::test_missing_revoked_expired_and_policy_mismatch_approval
+ERROR tests/test_durable_execution.py::test_worker_signature_digest_sequence_lease_and_replay
+ERROR tests/test_durable_execution.py::test_parent_account_and_browser_action_evidence_binding
+ERROR tests/test_durable_execution.py::test_reconciliation_interruption_is_reclaimable
+ERROR tests/test_durable_execution.py::test_mode_and_mock_only_validation - R...
+ERROR tests/test_durable_execution.py::test_account_lock_across_processes - R...
+ERROR tests/test_durable_execution.py::test_nonfinal_write_reconciles_with_correct_read_only_operation
+ERROR tests/test_durable_execution.py::test_changed_approval_command_and_revoke_after_claim
+ERROR tests/test_durable_execution.py::test_missing_receipt_never_means_not_performed
+ERROR tests/test_durable_execution.py::test_claim_auth_and_nonce_replay - Run...
+ERROR tests/test_durable_execution.py::test_coordinator_process_restart_reads_committed_action
+ERROR tests/test_durable_execution.py::test_process_death_after_effect_barrier_recovers_unknown
+ERROR tests/test_durable_execution.py::test_concurrent_duplicate_creates_one_logical_action
+ERROR tests/test_durable_execution.py::test_observation_payload_cannot_persist_arbitrary_data
+ERROR tests/test_durable_execution.py::test_full_durable_demo_uses_real_chromium_and_mock_portal
+ERROR tests/test_durable_execution.py::test_worker_cancellation_before_and_after_effect
+ERROR tests/test_durable_execution.py::test_interrupted_reconciliation_can_be_cancelled_and_released
+ERROR tests/test_durable_execution.py::test_startup_performs_recovery_on_expired_effect
+ERROR tests/test_durable_execution.py::test_invalid_transition_and_unknown_operation_fail_closed
+ERROR tests/test_durable_execution.py::test_fixture_fee_and_document_are_required_and_digest_bound
+ERROR tests/test_durable_execution.py::test_migrations_are_versioned_and_idempotent
+1 failed, 445 passed, 1 warning, 44 errors in 44.75s

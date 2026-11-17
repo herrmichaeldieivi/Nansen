@@ -1,0 +1,149 @@
+{
+ "version": "2026.09.1",
+ "source": "German statutes as cited per rule; verify with the Bürgeramt / Ausländerbehörde of the city. Rows marked illustrative are typical practice, not law.",
+ "source_date": "2026-09",
+ "rules": {
+  "lease.deposit_cap": {
+   "id": "rule:lease.deposit_cap",
+   "value": 3,
+   "unit": "months_cold_rent",
+   "source": "§ 551 BGB",
+   "text": "A rental deposit may not exceed three months' cold rent (Kaltmiete); it may be paid in three instalments.",
+   "illustrative": false
+  },
+  "lease.tenant_notice": {
+   "id": "rule:lease.tenant_notice",
+   "value": 3,
+   "unit": "months",
+   "source": "§ 573c BGB",
+   "text": "Tenant notice period is three months for open-ended leases; a longer period binding only the tenant is void.",
+   "illustrative": false
+  },
+  "lease.anmeldung_confirmation": {
+   "id": "rule:lease.anmeldung_confirmation",
+   "value": true,
+   "unit": "required",
+   "source": "§ 19 BMG",
+   "text": "The landlord (Wohnungsgeber) must issue a Wohnungsgeberbestätigung within two weeks of move-in; without it the Anmeldung cannot be completed.",
+   "illustrative": false
+  },
+  "lease.scam_signals": {
+   "id": "rule:lease.scam_signals",
+   "value": [
+    "payment before viewing",
+    "keys sent by post",
+    "landlord abroad",
+    "Western Union",
+    "MoneyGram",
+    "Airbnb escrow",
+    "crypto"
+   ],
+   "unit": "list",
+   "source": "Verbraucherzentrale / police prevention guidance",
+   "text": "Typical rental-fraud signals: money requested before a viewing or key handover, keys 'sent by post', landlord 'abroad', payment via money-transfer services or crypto.",
+   "illustrative": true
+  },
+  "anmeldung.deadline_days": {
+   "id": "rule:anmeldung.deadline_days",
+   "value": 14,
+   "unit": "days_after_move_in",
+   "source": "§ 17 Abs. 1 BMG",
+   "text": "Anyone moving into a dwelling must register with the registration office within two weeks of moving in.",
+   "illustrative": false
+  },
+  "anmeldung.documents": {
+   "id": "rule:anmeldung.documents",
+   "value": [
+    "Passport (with visa)",
+    "Wohnungsgeberbestätigung",
+    "Anmeldeformular (Meldeschein), signed"
+   ],
+   "unit": "list",
+   "source": "typical Bürgeramt requirements",
+   "text": "Bring passport, the landlord's confirmation and the completed registration form; some offices also want the lease.",
+   "illustrative": true
+  },
+  "permit.legal_basis": {
+   "id": "rule:permit.legal_basis",
+   "value": "§ 16b AufenthG",
+   "unit": "section",
+   "source": "§ 16b AufenthG",
+   "text": "Residence permit for the purpose of full-time study.",
+   "illustrative": false
+  },
+  "permit.work_days": {
+   "id": "rule:permit.work_days",
+   "value": {
+    "full_days": 140,
+    "half_days": 280
+   },
+   "unit": "per_year",
+   "source": "§ 16b Abs. 3 AufenthG (since 2024-03-01)",
+   "text": "Students may work 140 full or 280 half days per year, plus student jobs at the university, without further permission.",
+   "illustrative": false
+  },
+  "permit.fee_first_issue_eur": {
+   "id": "rule:permit.fee_first_issue_eur",
+   "value": 100,
+   "unit": "EUR",
+   "source": "§ 45 AufenthV (reduced fee for students)",
+   "text": "Fee for first issuance of a student residence permit — verify with the Ausländerbehörde.",
+   "illustrative": true
+  },
+  "permit.renewal_lead_weeks": {
+   "id": "rule:permit.renewal_lead_weeks",
+   "value": 8,
+   "unit": "weeks_before_expiry",
+   "source": "Ausländerbehörde practice",
+   "text": "Apply for renewal at least eight weeks before the permit expires; a Fiktionsbescheinigung bridges the gap if the appointment is later.",
+   "illustrative": true
+  },
+  "insurance.statutory_age_limit": {
+   "id": "rule:insurance.statutory_age_limit",
+   "value": 30,
+   "unit": "years",
+   "source": "§ 5 Abs. 1 Nr. 9 SGB V",
+   "text": "Students are compulsorily insured in statutory health insurance (GKV) at the student rate until the end of the 14th semester or the 30th birthday; beyond that voluntary/private cover applies.",
+   "illustrative": false
+  },
+  "insurance.enrolment_accepted_types": {
+   "id": "rule:insurance.enrolment_accepted_types",
+   "value": [
+    "STATUTORY",
+    "PRIVATE_WITH_EXEMPTION"
+   ],
+   "unit": "list",
+   "source": "§ 5 / § 8 SGB V; university enrolment rules",
+   "text": "For enrolment the university needs either statutory cover or a private policy plus an exemption certificate (Befreiungsbescheinigung). Travel / incoming insurance is not accepted for enrolment.",
+   "illustrative": false
+  },
+  "insurance.m10_notification": {
+   "id": "rule:insurance.m10_notification",
+   "value": "SKV-Meldeverfahren",
+   "unit": "procedure",
+   "source": "§ 199a SGB V (electronic student insurance notification)",
+   "text": "The insurer notifies the university electronically (M10 message). The student gives the university's sender number (Absendernummer) to the insurer; there is no paper certificate to hand in.",
+   "illustrative": false
+  },
+  "insurance.cover_from": {
+   "id": "rule:insurance.cover_from",
+   "value": "entry_or_semester_start",
+   "unit": "date",
+   "source": "Visa/enrolment practice (mission checklists; university enrolment rules)",
+   "text": "Cover must run from the day of entry (visa) and from the semester start (enrolment) without a gap.",
+   "illustrative": true
+  },
+  "insurance.private_needs_exemption": {
+   "id": "rule:insurance.private_needs_exemption",
+   "value": true,
+   "unit": "required",
+   "source": "§ 8 Abs. 1 Nr. 5 SGB V",
+   "text": "A student with private cover must apply for exemption from statutory insurance within 3 months of enrolment; the exemption is irrevocable for the whole study period.",
+   "illustrative": false
+  }
+ },
+ "changelog": {
+  "2026.09.1": "added insurance.* rows (Build 4.11)",
+  "2026.09.0": "lease/anmeldung/permit rows (Build 4.10)"
+ }
+}

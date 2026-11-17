@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nansen — Every step between you and your first lecture.</title>
+<meta name="description" content="Nansen maps the documents, routes, deadlines and dependencies between where you are and where you want to study.">
+<style>
+{{FONTS}}
+:root{
+  --canvas:#F7F1EA; --ink:#211D1E; --primary:#A8324F; --primary-dark:#6F1F36; --primary-soft:#D98C9B;
+  --accent:#B58A62; --muted:#827779; --surface:#FFFDFC; --ink64:rgba(33,29,30,.64); --ink12:rgba(33,29,30,.12);
+  --room-pad:clamp(120px,24vh,320px); --ease-enter:cubic-bezier(.2,.6,.2,1);
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--canvas);color:var(--ink);font:400 18px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+::selection{background:var(--primary-soft)}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:99;background:var(--ink);color:var(--canvas);padding:10px 16px;text-decoration:none;font-weight:600;font-size:14px}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.wrap{max-width:1680px;margin-inline:auto;padding-inline:clamp(24px,5.5vw,120px)}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink64)}
+.micro{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink64);line-height:1.2}
+.mutedline{color:var(--ink64)}
+h1{font-size:clamp(44px,8vw,140px);font-weight:700;line-height:.95;letter-spacing:-.02em}
+h2{font-size:clamp(36px,6vw,96px);font-weight:700;line-height:1;letter-spacing:-.02em}
+h3{font-size:clamp(24px,3vw,40px);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+p.body{font-size:clamp(17px,1.4vw,19px);line-height:1.5;max-width:60ch}
+button,.btn{font:inherit;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--primary);color:#fff;font-weight:700;padding:16px 28px;border-radius:6px;transition:background .2s var(--ease-enter)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-text{font-weight:600;text-decoration:underline;text-underline-offset:4px;transition:text-underline-offset .2s}
+.btn-text:hover{text-underline-offset:2px}
+/* nav */
+header#nav{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--canvas);border-bottom:1px solid var(--ink12)}
+header#nav .bar{display:flex;align-items:center;gap:28px;height:72px;transition:height .2s var(--ease-enter)}
+header#nav.scrolled .bar{height:56px}
+.wordmark{font-weight:700;letter-spacing:.18em;font-size:16px;text-decoration:none}
+header#nav nav{margin-left:auto;display:flex;gap:26px}
+header#nav nav a{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+header#nav .cta{margin-left:8px;padding:10px 18px;font-size:14px}
+@media (max-width:768px){header#nav nav{display:none}header#nav .cta{margin-left:auto}}
+/* rooms */
+.room{padding-block:var(--room-pad)}
+@media (max-width:768px){:root{--room-pad:clamp(96px,18vh,200px)}}
+.pin{position:relative;height:var(--h,auto)}
+@media (max-width:768px){.pin{height:var(--hm,var(--h,auto))}}
+.pin-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2.2vw,32px)}
+.c1-7{grid-column:1/8}.c9-12{grid-column:9/13}.c1-4{grid-column:1/5}.c4-12{grid-column:4/13}
+.c2-5{grid-column:2/6}.c6-11{grid-column:6/12}.c2-9{grid-column:2/10}.c8-11{grid-column:8/12}
+.c2-6{grid-column:2/7}.c8-12t{grid-column:8/13}.c3-10{grid-column:3/11}.c2-11{grid-column:2/12}.c5-10{grid-column:5/11}.c7-12{grid-column:7/13}.c1-12{grid-column:1/13}
+@media (max-width:768px){.grid>*{grid-column:1/13 !important}}
+/* svg drawing */
+.draw path,.draw line{stroke-dasharray:1000;stroke-dashoffset:1000}
+.in .draw path,.in .draw line,.rm .draw path,.rm .draw line{stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--ease-enter)}
+.in .draw [data-s="2"],.rm .draw [data-s="2"]{transition-delay:.08s}
+.in .draw [data-s="3"],.rm .draw [data-s="3"]{transition-delay:.16s}
+.in .draw [data-s="4"],.rm .draw [data-s="4"]{transition-delay:.24s}
+.in .draw [data-s="5"],.rm .draw [data-s="5"]{transition-delay:.32s}
+.in .draw [data-s="6"],.rm .draw [data-s="6"]{transition-delay:.4s}
+.in .draw [data-s="7"],.rm .draw [data-s="7"]{transition-delay:.48s}
+.in .draw [data-s="8"],.rm .draw [data-s="8"]{transition-delay:.56s}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-enter),transform .7s var(--ease-enter)}
+.in .fade,.rm .fade{opacity:1;transform:none}
+/* hero */
+#hero{min-height:100svh;display:flex;align-items:center;padding-top:96px}
+#hero .route{margin-top:40px}
+#hero svg .seg{stroke-dasharray:1600;stroke-dashoffset:1600}
+html:not(.rm) #hero.go svg .seg{animation:draw 1.4s var(--ease-enter) .3s forwards}
+html.rm #hero svg .seg{stroke-dashoffset:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+#hero svg .node{opacity:0;transition:opacity .3s}
+html.rm #hero svg .node,#hero.go svg .node{opacity:1}
+#hero.go svg .n1{transition-delay:.9s}#hero.go svg .n2{transition-delay:1.25s}#hero.go svg .n3{transition-delay:1.5s}
+#hero svg .pulse{opacity:0}
+html:not(.rm) #hero.go svg .pulse{animation:pulse .9s ease-out 1.9s 1}
+@keyframes pulse{0%{opacity:.6;r:14}100%{opacity:0;r:28}}
+/* room01 */
+#r01 .lab{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted);transition:color .7s}
+#r01.in .lab,#r01.rm .lab{color:var(--ink)}
+/* room02 */
+#r02 .spine{position:relative}
+#r02 .node{display:grid;grid-template-columns:24px 1fr;gap:18px;align-items:start;padding:10px 0;opacity:.25;transition:opacity .4s}
+#r02 .node.on{opacity:1}
+#r02 .dot{width:10px;height:10px;border:1.5px solid var(--ink);border-radius:50%;margin-top:6px;background:var(--canvas)}
+#r02 .node.on .dot{background:var(--ink)}
+#r02 .node.arr.on .dot{background:var(--primary);border-color:var(--primary)}
+#r02 .cap{display:none;color:var(--ink64);font-size:14px}
+#r02 .node.now .cap{display:block}
+#r02 .payoff{opacity:0;transition:opacity .7s var(--ease-enter)}
+#r02 .payoff.on{opacity:1}
+.rm #r02 .node{opacity:1}.rm #r02 .cap{display:block}.rm #r02 .payoff{opacity:1}
+/* room03 */
+#r03 .num{font-size:clamp(96px,16vw,240px);font-weight:700;line-height:.9;letter-spacing:-.03em;color:var(--primary);font-variant-numeric:tabular-nums}
+#r03 .blk{border:1px solid var(--ink12);background:var(--surface);padding:14px 16px;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-enter),transform .6s var(--ease-enter)}
+#r03 .blk.on{opacity:1;transform:none}
+#r03 .blk .t{font-size:12px;font-weight:700;letter-spacing:.12em}
+#r03 .blk .d{font-size:13px;color:var(--ink64);margin-top:4px}
+#r03 .succ{opacity:0;transition:opacity .6s}
+#r03 .succ.on{opacity:1}
+#r03 .line3{opacity:0;transition:opacity .7s}
+#r03 .line3.on{opacity:1}
+.rm #r03 .blk,.rm #r03 .succ,.rm #r03 .line3{opacity:1;transform:none}
+/* room04 */
+#r04 .chain div{padding:10px 0;border-bottom:1px solid var(--ink12);opacity:.25;transition:opacity .5s}
+#r04.in .chain div,.rm #r04 .chain div{opacity:1}
+#r04 .chain .t{font-size:12px;font-weight:700;letter-spacing:.12em}
+#r04 .chain .d{font-size:13px;color:var(--ink64)}
+#r04 .card{background:var(--surface);border:1px solid var(--ink12);padding:28px;font-size:14px}
+#r04 .card dl div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--ink12)}
+#r04 .card dt{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink64);text-transform:uppercase}
+#r04 .card dd{font-weight:600}
+#r04 .status.changed{color:var(--primary)}
+.rm #r04 .chain div{opacity:1}
+/* room05 */
+#r05 .states{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+#r05 .st{font-size:12px;font-weight:700;letter-spacing:.12em;padding:10px 14px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);opacity:.3;transition:all .4s;position:relative}
+#r05 .st.on{opacity:1}
+#r05 .st.act{border-color:var(--primary);color:var(--primary)}
+#r05 .st.void{border-style:dashed;color:var(--muted);opacity:1}
+#r05 .st.void::after{content:"VOID";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.12em;color:var(--primary)}
+#r05 .link{width:clamp(14px,3vw,44px);height:1.5px;background:var(--ink);opacity:.3}
+#r05 .link.on{opacity:1}
+#r05 .link.break{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 8px)}
+#r05 .interrupt{display:none;margin:18px 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--primary)}
+#r05 .interrupt.on{display:block}
+#r05 .delta{display:none;font-weight:700;color:var(--primary)}
+#r05 .delta.on{display:inline}
+#r05 .b3{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease-enter),transform .6s var(--ease-enter)}
+#r05 .b3.on{opacity:1;transform:none}
+.rm #r05 .st,.rm #r05 .link{opacity:1}.rm #r05 .st.act{color:var(--ink);border-color:var(--ink)}
+.rm #r05 .interrupt{display:block;color:var(--ink64)}.rm #r05 .b3{opacity:1;transform:none}
+/* room06 */
+#r06 .fields > div{padding:8px 0;border-bottom:1px solid var(--ink12);opacity:0;transition:opacity .4s}
+#r06 .fields > div.on{opacity:1}
+#r06 .fields .t{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink64)}
+#r06 .fields .v{font-weight:600;font-size:15px}
+#r06 .view{background:var(--surface);border:1px solid var(--ink12);padding:24px}
+#r06 .region{padding:14px 16px;border:1px solid var(--ink12);margin-top:12px;transition:opacity .4s}
+#r06 .view.dim .region{opacity:.4}
+#r06 .view.dim .region.hl{opacity:1;border-color:var(--ink)}
+#r06 .region .t{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink64)}
+.rm #r06 .fields > div{opacity:1}
+/* room08 */
+#r08 .row{display:grid;grid-template-columns:110px 1fr 130px;gap:16px;align-items:center;padding:12px 0;opacity:0;transition:opacity .7s var(--ease-enter)}
+#r08.in .row,.rm #r08 .row{opacity:1}
+#r08 .line{height:1.5px;background:var(--ink);position:relative}
+#r08 .line i{position:absolute;right:-5px;top:-4.25px;width:10px;height:10px;border:1.5px solid var(--ink);border-radius:50%;background:var(--canvas)}
+#r08 .row.live .line i{background:var(--primary);border-color:var(--primary)}
+#r08 .tag{font-size:12px;font-weight:700;letter-spacing:.12em}
+#r08 .tag.map{color:var(--accent)}
+#r08 .tag.live{color:var(--primary)}
+.rm #r08 .row{opacity:1}
+@media (max-width:768px){#r08 .row{grid-template-columns:90px 1fr 90px}}
+/* room09 */
+#r09 .frame{border:1px solid var(--ink);padding:24px;background:var(--canvas)}
+#r09 .mount{background:var(--surface);border:1px solid var(--ink12);padding:clamp(20px,4vw,48px)}
+/* footer */
+footer{border-top:1px solid var(--ink12);padding:40px 0 64px}
+footer .f{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:13px}
+footer a{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion: reduce){
+  .pin{height:auto !important}
+  .pin-sticky{position:static;height:auto;overflow:visible}
+  .fade{transition-duration:.15s;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#r10">Skip to the end — start your journey</a>
+<header id="nav"><div class="wrap bar">
+  <a class="wordmark" href="#hero">NANSEN</a>
+  <nav aria-label="Main">
+    <a href="#r06">Product</a><a href="#r02">How it works</a><a href="#r09">About</a>
+  </nav>
+  <a class="btn btn-primary cta" href="/app">Start your journey</a>
+</div></header>
+
+<main id="main">
+<!-- ============================ HERO ============================ -->
+<section id="hero" class="room" style="position:relative"><div class="wrap grid">
+  <div class="c1-7" style="grid-column:1/9">
+    <p class="kicker">// Cross-border education infrastructure</p>
+    <h1 style="margin:18px 0 26px">Every step between you<br>and your first lecture.</h1>
+    <p class="body mutedline">Nansen maps the documents, routes, deadlines and dependencies between where you are and where you want to study.</p>
+    <p style="margin-top:34px;display:flex;gap:26px;align-items:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/app">Start your journey</a>
+      <a class="btn-text" href="#r02">See how Nansen works →</a>
+    </p>
+  </div>
+  <div class="c5-10 route" style="grid-column:1/13" aria-hidden="true">
+    <div class="route-v"><span class="micro">ORIGIN</span>
+      <svg viewBox="0 0 60 420" width="60" height="420">
+        <path class="seg" d="M30 -20 V80 H14 V180 H30 V280 H14 V392" fill="none" stroke="#211D1E" stroke-width="1.5"/>
+        <circle class="node n1" cx="30" cy="80" r="5" fill="#F7F1EA" stroke="#211D1E" stroke-width="1.5"/>
+        <circle class="node n2" cx="14" cy="180" r="5" fill="#F7F1EA" stroke="#211D1E" stroke-width="1.5"/>
+        <circle class="node n3" cx="30" cy="280" r="5" fill="#F7F1EA" stroke="#211D1E" stroke-width="1.5"/>
+        <circle class="node n3" cx="14" cy="398" r="7" fill="#A8324F"/>
+        <circle class="pulse" cx="14" cy="398" r="14" fill="none" stroke="#D98C9B" stroke-width="1"/>
+      </svg>
+      <span class="micro">DESTINATION</span></div>
+    <svg class="route-h" viewBox="0 0 1200 120" width="100%" style="max-width:1100px">
+      <path class="seg" d="M-40 70 H180 V40 H420 V70 H660 V40 H900 V60 H1040" fill="none" stroke="#211D1E" stroke-width="1.5"/>
+      <circle class="node n1" cx="180" cy="55" r="5" fill="#F7F1EA" stroke="#211D1E" stroke-width="1.5"/>
+      <circle class="node n2" cx="420" cy="55" r="5" fill="#F7F1EA" stroke="#211D1E" stroke-width="1.5"/>
+      <circle class="node n3" cx="660" cy="55" r="5" fill="#F7F1EA" stroke="#211D1E" stroke-width="1.5"/>
+      <circle class="node n3" cx="1040" cy="60" r="7" fill="#A8324F"/>
+      <circle class="pulse" cx="1040" cy="60" r="14" fill="none" stroke="#D98C9B" stroke-width="1"/>
+      <text x="140" y="100" class="micro" fill="#211D1E" opacity=".64" style="font:600 12px var(--font);letter-spacing:.12em">ORIGIN</text>
+      <text x="985" y="100" fill="#211D1E" opacity=".64" style="font:600 12px var(--font);letter-spacing:.12em">DESTINATION</text>
+    </svg>
+  </div>
+  <p class="sr">A route line from ORIGIN through three steps to DESTINATION.</p>
+  <style>
+  #hero .route-v{display:none;flex-direction:column;align-items:flex-start;gap:8px}
+  @media (max-width:768px){#hero .route-h{display:none}#hero .route-v{display:flex;position:absolute;right:clamp(16px,4vw,28px);top:110px}#hero .wrap{padding-right:72px}}
+  </style>
+</div></section>
+
+<!-- ============================ ROOM 01 ============================ -->
+<section id="r01" class="room flow"><div class="wrap grid">
+  <div class="c1-7">
+    <svg class="draw" viewBox="0 0 700 360" width="100%" aria-hidden="true" style="max-width:680px">
+      <line data-s="1" x1="60"  y1="40"  x2="330" y2="90"  stroke="#211D1E" stroke-width="1"/>
+      <line data-s="2" x1="330" y1="90"  x2="120" y2="150" stroke="#211D1E" stroke-width="1"/>
+      <line data-s="3" x1="120" y1="150" x2="420" y2="170" stroke="#211D1E" stroke-width="1"/>
+      <line data-s="4" x1="420" y1="170" x2="240" y2="240" stroke="#211D1E" stroke-width="1"/>
+      <line data-s="5" x1="240" y1="240" x2="520" y2="250" stroke="#211D1E" stroke-width="1"/>
+      <line data-s="6" x1="520" y1="250" x2="360" y2="310" stroke="#211D1E" stroke-width="1"/>
+      <line data-s="7" x1="360" y1="310" x2="600" y2="330" stroke="#211D1E" stroke-width="1"/>
+      <text class="lab" x="20"  y="36">UNIVERSITY</text>
+      <text class="lab" x="300" y="86">APPLICATION PORTAL</text>
+      <text class="lab" x="60"  y="146">DOCUMENTS</text>
+      <text class="lab" x="390" y="166">RECOGNITION</text>
+      <text class="lab" x="180" y="236">TRANSLATIONS</text>
+      <text class="lab" x="490" y="246">FINANCES</text>
+      <text class="lab" x="300" y="306">VISA</text>
+      <text class="lab" x="570" y="326">ARRIVAL</text>
+    </svg>
+    <ol class="sr"><li>University</li><li>Application portal</li><li>Documents</li><li>Recognition</li><li>Translations</li><li>Finances</li><li>Visa</li><li>Arrival</li> — one connected system, in dependency order.</ol>
+  </div>
+  <div class="c9-12" style="align-self:end">
+    <h2 class="fade">Studying abroad isn’t one application.</h2>
+    <p class="body fade" style="margin-top:20px">The complexity already exists. Nansen didn’t invent it. Nansen makes it legible.</p>
+  </div>
+</div></section>
+
+<!-- ============================ ROOM 02 (pinned) ============================ -->
+<section id="r02" class="pin" data-pin style="--h:260vh;--hm:220vh"><div class="pin-sticky"><div class="wrap grid" style="align-content:center">
+  <div class="c1-4 spine" aria-hidden="true">
+    <div class="node" data-at="0.02"><span class="dot"></span><div><span class="micro">YOUR PROFILE</span><div class="cap">where you are, what you hold</div></div></div>
+    <div class="node" data-at="0.10"><span class="dot"></span><div><span class="micro">QUALIFICATION</span><div class="cap">is your certificate recognised — and how</div></div></div>
+    <div class="node" data-at="0.18"><span class="dot"></span><div><span class="micro">PROGRAMME</span><div class="cap">what you can actually apply to</div></div></div>
+    <div class="node" data-at="0.26"><span class="dot"></span><div><span class="micro">APPLICATION ROUTE</span><div class="cap">direct, portal, or via a clearing house</div></div></div>
+    <div class="node" data-at="0.34"><span class="dot"></span><div><span class="micro">DOCUMENTS</span><div class="cap">what to gather, translate, certify</div></div></div>
+    <div class="node" data-at="0.42"><span class="dot"></span><div><span class="micro">VERIFICATION</span><div class="cap">who checks what, and how long it takes</div></div></div>
+    <div class="node" data-at="0.50"><span class="dot"></span><div><span class="micro">DEADLINES</span><div class="cap">the real ones, and what feeds them</div></div></div>
+    <div class="node" data-at="0.58"><span class="dot"></span><div><span class="micro">ADMISSION</span><div class="cap">the letter — and what it does not mean</div></div></div>
+    <div class="node" data-at="0.66"><span class="dot"></span><div><span class="micro">VISA</span><div class="cap">proof of funds, appointment, dossier</div></div></div>
+    <div class="node arr" data-at="0.74"><span class="dot"></span><div><span class="micro">ARRIVAL</span><div class="cap">registration, permit, enrolment, first lecture</div></div></div>
+  </div>
+  <div class="c5-10">
+    <p class="kicker" style="margin-bottom:18px">02 · The journey</p>
+    <h3>Ten steps, in order. One system.</h3>
+    <p class="payoff" data-at="0.85" style="margin-top:28px;font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.01em">Nansen isn’t helping you find a university.<br><span style="color:var(--primary)">It maps the journey around it.</span></p>
+  </div>
+  <ol class="sr"><li>Your profile</li><li>Qualification</li><li>Programme</li><li>Application route</li><li>Documents</li><li>Verification</li><li>Deadlines</li><li>Admission</li><li>Visa</li><li>Arrival</li></ol>
+</div></div></section>
+
+<!-- ============================ ROOM 03 (pinned) ============================ -->
+<section id="r03" class="pin" data-pin style="--h:300vh;--hm:240vh"><div class="pin-sticky"><div class="wrap grid" style="align-content:center">
+  <div class="c7-12" style="text-align:left">
+    <p class="kicker" style="margin-bottom:12px">03 · The deadline</p>
+    <div class="num" aria-label="15 January">15 JAN</div>
+  </div>
+  <div class="c1-7" style="display:grid;gap:10px;align-content:center" aria-hidden="true">
+    <div class="blk" data-at="0.06"><div class="t">APPLICATION SUBMITTED</div><div class="d">≥ 8 weeks before the deadline → ~20 NOV</div></div>
+    <div class="blk" data-at="0.20"><div class="t">PRE-CHECK RESULT (VPD)</div><div class="d">processing 4–6 weeks → apply by ~early OCT</div></div>
+    <div class="blk" data-at="0.34"><div class="t">CERTIFIED TRANSLATIONS</div><div class="d">before the pre-check</div></div>
+    <div class="blk" data-at="0.48"><div class="t">DOCUMENTS GATHERED</div><div class="d">before translation</div></div>
+  </div>
+  <div class="c7-12" style="margin-top:26px">
+    <p class="micro succ" data-at="0.62" style="margin-bottom:8px">and after the letter —</p>
+    <p class="succ" data-at="0.66" style="font-weight:600;letter-spacing:.06em">ADMISSION → PROOF OF FUNDS → VISA APPOINTMENT → ARRIVAL</p>
+    <h3 class="line3" data-at="0.85" style="margin-top:26px">Deadlines are not dates. They are dependency graphs.</h3>
+    <p class="body line3" data-at="0.90" style="margin-top:12px;color:var(--ink64)">For a uni-assist route with a pre-check, 15 January begins in early October — before you have translated a single page.</p>
+    <p class="micro" style="margin-top:22px">Illustrative · uni-assist route · pre-check required · sources: uni-assist.de · last checked {{UA_CHECKED}}</p>
+  </div>
+  <ol class="sr"><li>Documents gathered, then certified translations, then pre-check result (VPD, 4–6 weeks), then application submitted at least 8 weeks before 15 January.</li><li>After admission: proof of funds, visa appointment, arrival.</li></ol>
+</div></div></section>
+
+<!-- ============================ ROOM 04 ============================ -->
+<section id="r04" class="room flow"><div class="wrap grid">
+  <div class="c2-5">
+    <p class="kicker" style="margin-bottom:16px">04 · The system</p>
+    <div class="chain">
+      <div data-s2="1"><div class="t">SOURCE</div><div class="d">official university, government, or application system</div></div>
+      <div data-s2="2"><div class="t">NANSEN</div><div class="d">normalises the information, dates it, versions it</div></div>
+      <div data-s2="3"><div class="t">YOUR PROFILE</div><div class="d">applies it to your specific route</div></div>
+      <div data-s2="4"><div class="t">YOUR WORKFLOW</div><div class="d">turns requirements into actions</div></div>
+      <div data-s2="5"><div class="t">YOU</div><div class="d">review · approve · decide</div></div>
+    </div>
+  </div>
+  <div class="c6-11">
+    <div class="card" id="evcard">
+      <dl>
+        <div><dt>Requirement</dt><dd>Proof of funds — blocked account</dd></div>
+        <div><dt>Amount</dt><dd>€{{BA_YEAR}} per year · €{{BA_MONTH}} per month</dd></div>
+        <div><dt>Applies to</dt><dd>National visa for study · Germany</dd></div>
+        <div><dt>Source</dt><dd>{{BA_SOURCE}}</dd></div>
+        <div><dt>Last checked</dt><dd>{{BA_CHECKED}}</dd></div>
+        <div><dt>Status</dt><dd class="status" id="evstatus">VERIFIED · policy v{{POLICY_VER}} · changes annually — re-verify before relying</dd></div>
+      </dl>
+    </div>
+    <h3 class="fade" style="margin-top:32px">Nansen does not replace you.<br>It makes you harder to mislead.</h3>
+    <p class="micro fade" style="margin-top:14px">Verify before relying — Nansen shows you where.</p>
+  </div>
+</div></section>
+
+<!-- ============================ ROOM 05 (pinned desktop) ============================ -->
+<section id="r05" class="pin" data-pin style="--h:220vh;--hm:auto"><div class="pin-sticky"><div class="wrap" style="align-content:center;display:grid">
+  <p class="kicker" style="margin-bottom:26px">05 · Human control</p>
+  <div class="states" aria-hidden="true">
+    <span class="st" data-at="0.04">RETRIEVED</span><span class="link" data-at="0.10"></span>
+    <span class="st" data-at="0.14">DRAFTED</span><span class="link" data-at="0.20"></span>
+    <span class="st" data-at="0.24">APPROVED</span><span class="link" id="l5" data-at="0.30"></span>
+    <span class="st" data-at="0.34">SENT</span>
+  </div>
+  <p class="interrupt" data-at="0.55">A FACT CHANGED AFTER YOU APPROVED</p>
+  <p style="margin-top:6px"><span class="delta" data-at="0.60">€320 → €358</span></p>
+  <div style="margin-top:34px;max-width:560px">
+    <h3 class="b3" data-at="0.80">You approve every action.</h3>
+    <h3 class="b3" data-at="0.86">You inspect every source.</h3>
+    <h3 class="b3" data-at="0.92">You choose what happens next.</h3>
+    <p class="body b3" data-at="0.96" style="margin-top:16px;color:var(--ink64)">Where a model reads a document, its reading is marked as a reading — not a fact — until you confirm it.</p>
+  </div>
+  <ol class="sr"><li>Retrieved</li><li>Drafted</li><li>Approved</li><li>Sent</li> — and if a fact changes after you approved, the approval is voided and the step returns to draft.</ol>
+  <p class="micro" style="margin-top:26px">A distinct human-review step joins this line before launch.</p>
+</div></div></section>
+
+<!-- ============================ ROOM 06 (pinned desktop) ============================ -->
+<section id="r06" class="pin" data-pin style="--h:280vh;--hm:auto"><div class="pin-sticky"><div class="wrap grid" style="align-content:center">
+  <div class="c1-4">
+    <p class="kicker" style="margin-bottom:14px">06 · Your route</p>
+    <div class="fields">
+      <div data-at="0.02"><div class="t">ORIGIN</div><div class="v">Damascus</div></div>
+      <div data-at="0.06"><div class="t">QUALIFICATION</div><div class="v">Thanawiyya · scientific · 82%</div></div>
+      <div data-at="0.10"><div class="t">DESTINATION</div><div class="v">Berlin</div></div>
+      <div data-at="0.14"><div class="t">PROGRAMME</div><div class="v">BSc Computer Science</div></div>
+      <div data-at="0.18"><div class="t">INTAKE</div><div class="v">Winter 2027</div></div>
+      <div data-at="0.22"><div class="t">DOCUMENT STATUS</div><div class="v">5 of 6 on file · 1 held</div></div>
+      <div data-at="0.26"><div class="t">APPLICATION ROUTE</div><div class="v">uni-assist · pre-check required</div></div>
+      <div data-at="0.30"><div class="t">NEXT DEPENDENCY</div><div class="v">re-scan certificate, page 2</div></div>
+    </div>
+    <p class="micro" style="margin-top:16px">Illustrative journey · fictional student · real rules</p>
+  </div>
+  <div class="c4-12">
+    <div class="view" id="view6">
+      <p class="micro" style="margin-bottom:4px">Today · the stop card</p>
+      <div class="region" id="rg1"><div class="t">WHAT DO I NEED TO DO NEXT?</div><p style="font-weight:600;margin-top:6px">NEXT: re-scan certificate, page 2</p></div>
+      <div class="region" id="rg2"><div class="t">WHY?</div><p style="margin-top:6px">page 2 missing → pre-check blocked → application blocked → 15 JAN</p></div>
+      <div class="region" id="rg3"><div class="t">SAYS WHO?</div><p style="margin-top:6px">uni-assist pre-check requirement · dated · versioned · shown with its source</p></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ============================ ROOM 07 ============================ -->
+<section id="r07" class="room flow" style="min-height:100svh;display:flex;align-items:center"><div class="wrap grid">
+  <div class="c2-9">
+    <p class="kicker fade">// The idea</p>
+    <h2 class="fade" style="margin-top:22px">A passport says where you’re allowed to go.<br><span style="color:var(--primary)">Nansen handles everything the passport doesn’t tell you.</span></h2>
+  </div>
+</div></section>
+
+<!-- ============================ ROOM 08 ============================ -->
+<section id="r08" class="room flow"><div class="wrap">
+  <p class="kicker" style="margin-bottom:26px">08 · Corridors</p>
+  <div class="c2-11" style="max-width:1100px" aria-hidden="true">
+    <div class="row live" data-s8="1"><span class="micro">DAMASCUS</span><span class="line"><i></i></span><span class="tag live">BERLIN · LIVE CORRIDOR</span></div>
+    <div class="row" data-s8="2"><span class="micro">DELHI</span><span class="line"><i></i></span><span class="tag map">MUNICH · MAPPING</span></div>
+    <div class="row" data-s8="3"><span class="micro">LAHORE</span><span class="line"><i></i></span><span class="tag map">ROTTERDAM · MAPPING</span></div>
+    <div class="row" data-s8="4"><span class="micro">SHANGHAI</span><span class="line"><i></i></span><span class="tag map">PARIS · MAPPING</span></div>
+    <div class="row" data-s8="5"><span class="micro">ACCRA</span><span class="line"><i></i></span><span class="tag map">LISBON · MAPPING</span></div>
+  </div>
+  <h3 class="fade" style="margin-top:34px">Different countries. Different rules. Same underlying problem.</h3>
+  <p class="body fade" style="margin-top:12px;color:var(--ink64)">Nansen is building the infrastructure underneath it.</p>
+  <ol class="sr"><li>Damascus to Berlin — live corridor.</li><li>Delhi to Munich — mapping.</li><li>Lahore to Rotterdam — mapping.</li><li>Shanghai to Paris — mapping.</li><li>Accra to Lisbon — mapping.</li></ol>
+</div></section>
+
+<!-- ============================ ROOM 09 ============================ -->
+<section id="r09" class="room flow"><div class="wrap grid">
+  <div class="c2-6">
+    <div class="frame"><div class="mount">
+      <svg viewBox="0 0 420 300" width="100%" role="img" aria-label="Typographic reconstruction of the printed header of a 1922 Nansen passport">
+        <rect x="8" y="8" width="404" height="284" fill="none" stroke="#211D1E" stroke-width="2"/>
+        <rect x="20" y="20" width="380" height="260" fill="none" stroke="#211D1E" stroke-width="1"/>
+        <text x="210" y="70" text-anchor="middle" style="font:700 26px var(--font);letter-spacing:.24em" fill="#211D1E">PASSEPORT</text>
+        <text x="210" y="104" text-anchor="middle" style="font:600 15px var(--font);letter-spacing:.3em" fill="#211D1E">NANSEN</text>
+        <line x1="70" y1="126" x2="350" y2="126" stroke="#211D1E" stroke-width="1"/>
+        <text x="210" y="156" text-anchor="middle" style="font:600 11px var(--font);letter-spacing:.18em" fill="#211D1E" opacity=".7">HAUT-COMMISSARIAT POUR LES RÉFUGIÉS</text>
+        <text x="210" y="180" text-anchor="middle" style="font:600 11px var(--font);letter-spacing:.18em" fill="#211D1E" opacity=".7">GENÈVE · 1922</text>
+        <text x="60" y="226" style="font:600 11px var(--font);letter-spacing:.12em" fill="#211D1E" opacity=".7">N° ____________</text>
+        <text x="60" y="252" style="font:600 11px var(--font);letter-spacing:.12em" fill="#211D1E" opacity=".7">VALABLE JUSQU’À ____________</text>
+      </svg>
+    </div></div>
+  </div>
+  <div class="c8-12t" style="align-self:center">
+    <p class="micro fade">1922</p>
+    <h3 class="fade" style="margin-top:16px">A document that let stateless people cross borders that would otherwise have refused them.</h3>
+    <p class="body fade" style="margin-top:14px;color:var(--ink64)">We took the name because the problem hasn’t gone away.</p>
+  </div>
+</div></section>
+
+<!-- ============================ ROOM 10 ============================ -->
+<section id="r10" class="room flow" style="min-height:100svh;display:flex;align-items:center"><div class="wrap grid">
+  <div class="c3-10" style="text-align:center">
+    <p class="kicker fade">// Your journey</p>
+    <h2 class="fade" style="margin-top:20px">Know what comes next.</h2>
+    <p class="body fade" style="margin:16px auto 0">Build your route with Nansen.</p>
+    <p class="fade" style="margin-top:36px;display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/app">Start your journey</a>
+      <a class="btn-text" href="/app">Request early access</a>
+    </p>
+    <p class="micro fade" style="margin-top:34px">Source-linked · Human-controlled · Built for the complexity between borders</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap f">
+  <span class="wordmark">NANSEN</span>
+  <a href="#r06">Product</a><a href="#r02">How it works</a><a href="#r09">About</a>
+  <span title="not a page yet">Privacy</span><span title="not a page yet">Imprint</span>
+  <span class="mutedline" style="margin-left:auto">Nansen · Naaldwijk, NL</span>
+</div></footer>
+
+<script>
+(function(){
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOBILE = function(){ return matchMedia('(max-width: 768px)').matches; };
+  if (RM) document.documentElement.classList.add('rm');
+
+  /* nav shrink */
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function(){ nav.classList.toggle('scrolled', scrollY > 80); }, {passive:true});
+
+  /* hero draw */
+  setTimeout(function(){ document.getElementById('hero').classList.add('go'); }, 60);
+
+  /* flowing rooms: reveal on enter */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); }); }, {threshold:.3});
+  document.querySelectorAll('.flow').forEach(function(r){ io.observe(r); });
+
+  /* room04 evidence beat 3 */
+  var ev = document.getElementById('evcard');
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) setTimeout(function(){
+    var s = document.getElementById('evstatus');
+    s.textContent = 'CHANGED SINCE YOU APPROVED · €320 → €358'; s.classList.add('changed');
+  }, 1200); }); }, {threshold:.6}).observe(ev);
+
+  /* pinned rooms: scrub progress -> threshold classes */
+  var pins = Array.prototype.slice.call(document.querySelectorAll('[data-pin]'));
+  function setPin(sec, p){
+    sec.querySelectorAll('[data-at]').forEach(function(el){
+      var at = parseFloat(el.getAttribute('data-at'));
+      el.classList.toggle('on', p >= at);
+      /* one caption at a time in room02 */
+      if (el.classList.contains('node')) {
+        var nxt = el.nextElementSibling; var until = nxt && nxt.getAttribute && nxt.getAttribute('data-at') ? parseFloat(nxt.getAttribute('data-at')) : 0.85;
+        el.classList.toggle('now', p >= at && p < until);
+      }
+    });
+    if (sec.id === 'r05') {
+      var sts = sec.querySelectorAll('.st'); var ap = sts[2]; var l5 = document.getElementById('l5');
+      var last = null; sts.forEach(function(x){ if (x.classList.contains('on')) last = x; });
+      sts.forEach(function(x){ x.classList.remove('act'); });
+      if (last && p < 0.55) last.classList.add('act');
+      if (p >= 0.55) { ap.classList.add('void'); ap.classList.remove('act'); l5.classList.add('break'); }
+      else { ap.classList.remove('void'); l5.classList.remove('break'); }
+    }
+    if (sec.id === 'r06') {
+      var v = document.getElementById('view6');
+      v.classList.toggle('dim', p >= 0.40);
+      document.getElementById('rg1').classList.toggle('hl', p >= 0.40 && p < 0.60);
+      document.getElementById('rg2').classList.toggle('hl', p >= 0.60 && p < 0.78);
+      document.getElementById('rg3').classList.toggle('hl', p >= 0.78);
+    }
+  }
+  function update(){
+    pins.forEach(function(sec){
+      var pinned = !(RM || (MOBILE() && (sec.id === 'r05' || sec.id === 'r06')));
+      var p;
+      if (!pinned) { p = 1; }
+      else {
+        var r = sec.getBoundingClientRect();
+        var total = sec.offsetHeight - innerHeight;
+        p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      }
+      setPin(sec, p);
+    });
+  }
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  update();
+
+  /* room08 stagger via inline delays */
+  document.querySelectorAll('#r08 .row').forEach(function(r,i){ r.style.transitionDelay = (i*0.12)+'s'; });
+  /* room04 chain stagger */
+  document.querySelectorAll('#r04 .chain div').forEach(function(d,i){ d.style.transitionDelay = (i*0.08)+'s'; });
+})();
+</script>
+</body>
+</html>

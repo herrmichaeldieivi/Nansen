@@ -1,0 +1,428 @@
+........................................................................ [ 15%]
+.......................x.......................................FFFF.FFF. [ 30%]
+.FFF..F.F.FFF........................................................... [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 75%]
+........................................................................ [ 90%]
+..............................................                           [100%]
+=================================== FAILURES ===================================
+_____________ test_expired_before_start_reassigns_and_fences_stale _____________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06ffb10>
+
+    def test_expired_before_start_reassigns_and_fences_stale(co):
+>       r,ref,a=prepare(co); expire(co,a); assert co.recover()==[r.command.action_id]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [] == ['action-1']
+E         
+E         Right contains one more item: 'action-1'
+E         Use -v to get more diff
+
+tests/test_durable_execution.py:70: AssertionError
+_______ test_expired_after_effect_is_durable_unknown_and_blocks_mutation _______
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06fefd0>
+
+    def test_expired_after_effect_is_durable_unknown_and_blocks_mutation(co):
+>       r,ref,a=prepare(co);co.start(msg(co,a,'START',1));expire(co,a)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06fefd0>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-3c30735ddeb66d75282b6b2cb294803c',...8247a637f37351b3e084e3bc700', payload={}, signature='011de22b30936208212549b22eaafbe4ac5070b4d4d35a02e0946ad564497c92')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+_____ test_unverified_result_missing_receipt_and_wrong_receipt_fail_closed _____
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c1ef0>
+
+    def test_unverified_result_missing_receipt_and_wrong_receipt_fail_closed(co):
+>       r,_,a=prepare(co); co.start(msg(co,a,'START',1))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c1ef0>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-8932ba0b1631722f834a3a60fc0ef555',...8247a637f37351b3e084e3bc700', payload={}, signature='587cf40b865ca079460cf30498cc11912030d6fa52974315e665065d72d2d7cf')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+___ test_valid_receipt_confirms_only_after_separate_read_and_prevents_repeat ___
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c1d10>
+
+    def test_valid_receipt_confirms_only_after_separate_read_and_prevents_repeat(co):
+>       r,_,a=prepare(co);co.start(msg(co,a,'START',1));co.complete(msg(co,a,'RESULT',2,payload(a)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c1d10>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-84748267d977b20db4251889030ee34c',...8247a637f37351b3e084e3bc700', payload={}, signature='1222355369f6ac9e420ea9ee613ad0bf18b06d881d9bd11d6a2acb69625b9b24')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+____________ test_worker_signature_digest_sequence_lease_and_replay ____________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c2b70>
+
+    def test_worker_signature_digest_sequence_lease_and_replay(co):
+        _,_,a=prepare(co)
+        good=msg(co,a,'START',1)
+        with pytest.raises(Rejected,match='WORKER_AUTH_FAILED'): co.start(good.model_copy(update={'worker_id':'unknown'}))
+        with pytest.raises(Rejected,match='WORKER_AUTH_FAILED'): co.start(good.model_copy(update={'signature':'f'*64}))
+        bad=msg(co,a,'START',2)
+        with pytest.raises(Rejected,match='SEQUENCE_INVALID'): co.start(bad)
+        bad=co.auth.sign(**{**good.model_dump(exclude={'signature'}),'command_digest':'0'*64})
+        with pytest.raises(Rejected,match='COMMAND_DIGEST_MISMATCH'): co.start(bad)
+        bad=co.auth.sign(**{**good.model_dump(exclude={'signature'}),'lease_id':'wrong'})
+        with pytest.raises(Rejected,match='STALE_LEASE_OR_FENCE'): co.start(bad)
+>       co.start(good)
+
+tests/test_durable_execution.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c2b70>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-89559676c80dd15b69a89624dba1d79e',...8247a637f37351b3e084e3bc700', payload={}, signature='5081ac0e3aabd2f27016df08fdaccdb5dd5f0330d6fb882d149cea172cca9d71')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+___________ test_parent_account_and_browser_action_evidence_binding ____________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c1a90>
+
+    def test_parent_account_and_browser_action_evidence_binding(co):
+>       r,_,a=prepare(co);co.start(msg(co,a,'START',1))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06c1a90>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-8a2d45d9af4ab47b07d74e5f4b8e31ac',...8247a637f37351b3e084e3bc700', payload={}, signature='2b926f90f9a92c5169c0f6ecb57a5526120e84876ff77460fcdfda9affe20b3d')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+_______________ test_reconciliation_interruption_is_reclaimable ________________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac0609310>
+
+    def test_reconciliation_interruption_is_reclaimable(co):
+>       r,_,a=prepare(co);co.start(msg(co,a,'START',1));co.complete(msg(co,a,'RESULT',2,payload(a,'OUTCOME_UNKNOWN')))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac0609310>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-5274ba15afe5a2d0afea0bc60ecd15a9',...8247a637f37351b3e084e3bc700', payload={}, signature='6f7e37306b78fe29de50f3a4d52f7549f2a446ba3b94f19a49af2822d252166f')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+_______ test_nonfinal_write_reconciles_with_correct_read_only_operation ________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06fe210>
+
+    def test_nonfinal_write_reconciles_with_correct_read_only_operation(co):
+        r=req('upload',Op.UPLOAD_DOCUMENT);co.create(r);co.issue_test_approval('upload')
+>       a=claim(co,'upload');co.start(msg(co,a,'START',1));co.complete(msg(co,a,'RESULT',2,payload(a,'OUTCOME_UNKNOWN')))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06fe210>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='upload', lease_id='mock-lease-e9b287bfe85f6dde30dab8c8a31a1a49', f...9cfb8bd955a48dc360630991b96', payload={}, signature='a97f072c001589709f31d948753d9c1e6906e4c8985b6ea064dc690861bd02a3')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+_____________ test_changed_approval_command_and_revoke_after_claim _____________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cc230>
+
+    def test_changed_approval_command_and_revoke_after_claim(co):
+        r,ref,a=prepare(co);co.revoke_test_approval(ref)
+>       with pytest.raises(Rejected,match='APPROVAL_OR_POLICY_INVALID'):co.start(msg(co,a,'START',1))
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cc230>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-64887bed5064c50a68233528f1f4d335',...8247a637f37351b3e084e3bc700', payload={}, signature='5dc898b102f9b2ef4d8474c26b21ea5fa682f9adae460feb63b5788f3fb6e0d1')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+
+During handling of the above exception, another exception occurred:
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cc230>
+
+    def test_changed_approval_command_and_revoke_after_claim(co):
+        r,ref,a=prepare(co);co.revoke_test_approval(ref)
+>       with pytest.raises(Rejected,match='APPROVAL_OR_POLICY_INVALID'):co.start(msg(co,a,'START',1))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'APPROVAL_OR_POLICY_INVALID'
+E         Actual message: 'CONTAINMENT_NOT_ACTIVE'
+
+tests/test_durable_execution.py:193: AssertionError
+________________ test_missing_receipt_never_means_not_performed ________________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cd450>
+
+    def test_missing_receipt_never_means_not_performed(co):
+>       r,_,a=prepare(co);co.start(msg(co,a,'START',1));co.complete(msg(co,a,'RESULT',2,payload(a,'OUTCOME_UNKNOWN')))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cd450>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-f68b4917684d4ed4f7147c47eb97a7cc',...8247a637f37351b3e084e3bc700', payload={}, signature='6557889b18fd8e19efec409a4b9baef1caf9ad6ba4b6451333b8746e423a5a67')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+___________ test_process_death_after_effect_barrier_recovers_unknown ___________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06ce350>
+
+    def test_process_death_after_effect_barrier_recovers_unknown(co):
+        r,_,a=prepare(co)
+        ctx=multiprocessing.get_context('spawn');p=ctx.Process(target=_crash_after_start,args=(DSN,co.schema,a));p.start();p.join(15)
+>       assert p.exitcode==0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <SpawnProcess name='SpawnProcess-10' pid=19288 parent=18070 stopped exitcode=1>.exitcode
+
+tests/test_durable_execution.py:235: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Process SpawnProcess-10:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/nansen/tests/test_durable_execution.py", line 228, in _crash_after_start
+    c.start(message(c.auth,a,'mock-worker-a','START',1))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/nansen/nansen/api/../../demo/../nansen/integrations/coordinator/store.py", line 172, in start
+    raise Rejected('CONTAINMENT_NOT_ACTIVE')
+nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+____________ test_observation_payload_cannot_persist_arbitrary_data ____________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06ce170>
+
+    def test_observation_payload_cannot_persist_arbitrary_data(co):
+>       _,_,a=prepare(co);co.start(msg(co,a,'START',1))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06ce170>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-93cc41777edc4526f76d13fbf3875fba',...8247a637f37351b3e084e3bc700', payload={}, signature='911bd06ba956678096e738362f960f45d5a8ec1244a175bff485c28d75af7bfc')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+_______________ test_worker_cancellation_before_and_after_effect _______________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cd6d0>
+
+    def test_worker_cancellation_before_and_after_effect(co):
+        _,_,a=prepare(co)
+>       assert co.cancel(msg(co,a,'CANCEL',1))['status']=='CANCELLED'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:271: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cd6d0>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-7147b9edbebd602376b19d84520bcbf7',...8247a637f37351b3e084e3bc700', payload={}, signature='c2af23e08fc80c16241b51bab63c7f9b5e990527291f64b6f5bc383cd4e774d0')
+
+    def cancel(self, msg: SignedMessage):
+        if msg.kind != 'CANCEL' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status'] not in ('LEASED','EXECUTING'): raise Rejected('BAD_STATE')
+            lease=c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s',(msg.lease_id,)).fetchone()
+>           if lease['requires_containment']: raise Rejected('USE_SUPERVISOR_TERMINATION')
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           nansen.integrations.coordinator.store.Rejected: USE_SUPERVISOR_TERMINATION
+
+nansen/integrations/coordinator/store.py:193: Rejected
+________ test_interrupted_reconciliation_can_be_cancelled_and_released _________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac067f390>
+
+    def test_interrupted_reconciliation_can_be_cancelled_and_released(co):
+>       r,_,a=prepare(co);co.start(msg(co,a,'START',1));co.complete(msg(co,a,'RESULT',2,payload(a,'OUTCOME_UNKNOWN')))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac067f390>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-e52bbfe0b6fbcc1d8563e1bed018cc30',...8247a637f37351b3e084e3bc700', payload={}, signature='262f4ea9744a9277f9d7b91d5d4c42ca7a80ca9a96512b440245873a41da86d0')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+_______________ test_startup_performs_recovery_on_expired_effect _______________
+
+co = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cc870>
+
+    def test_startup_performs_recovery_on_expired_effect(co):
+>       _,_,a=prepare(co);co.start(msg(co,a,'START',1));expire(co,a)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:285: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f5ac06cc870>
+msg = SignedMessage(worker_id='mock-worker-a', action_id='action-1', lease_id='mock-lease-15a34beeb298525f85814809de72d6b2',...8247a637f37351b3e084e3bc700', payload={}, signature='a7c8aedfa8c6a208a2ea6edfc172c6196c60685c03684036279b615efbcb4d1c')
+
+    def start(self, msg: SignedMessage):
+        if msg.kind!='START' or msg.payload: raise Rejected('BAD_MESSAGE')
+        with self._connection() as c:
+            a,key=self._authorise(c,msg)
+            if a['status']!='LEASED': raise Rejected('BAD_STATE')
+            lease = c.execute('SELECT requires_containment FROM leases WHERE lease_id=%s', (msg.lease_id,)).fetchone()
+            if lease['requires_containment'] and not c.execute(
+                "SELECT 1 FROM containment_boundaries WHERE lease_id=%s AND state='ACTIVE'",(msg.lease_id,)).fetchone():
+>               raise Rejected('CONTAINMENT_NOT_ACTIVE')
+E               nansen.integrations.coordinator.store.Rejected: CONTAINMENT_NOT_ACTIVE
+
+nansen/integrations/coordinator/store.py:172: Rejected
+=========================== short test summary info ============================
+FAILED tests/test_durable_execution.py::test_expired_before_start_reassigns_and_fences_stale
+FAILED tests/test_durable_execution.py::test_expired_after_effect_is_durable_unknown_and_blocks_mutation
+FAILED tests/test_durable_execution.py::test_unverified_result_missing_receipt_and_wrong_receipt_fail_closed
+FAILED tests/test_durable_execution.py::test_valid_receipt_confirms_only_after_separate_read_and_prevents_repeat
+FAILED tests/test_durable_execution.py::test_worker_signature_digest_sequence_lease_and_replay
+FAILED tests/test_durable_execution.py::test_parent_account_and_browser_action_evidence_binding
+FAILED tests/test_durable_execution.py::test_reconciliation_interruption_is_reclaimable
+FAILED tests/test_durable_execution.py::test_nonfinal_write_reconciles_with_correct_read_only_operation
+FAILED tests/test_durable_execution.py::test_changed_approval_command_and_revoke_after_claim
+FAILED tests/test_durable_execution.py::test_missing_receipt_never_means_not_performed
+FAILED tests/test_durable_execution.py::test_process_death_after_effect_barrier_recovers_unknown
+FAILED tests/test_durable_execution.py::test_observation_payload_cannot_persist_arbitrary_data
+FAILED tests/test_durable_execution.py::test_worker_cancellation_before_and_after_effect
+FAILED tests/test_durable_execution.py::test_interrupted_reconciliation_can_be_cancelled_and_released
+FAILED tests/test_durable_execution.py::test_startup_performs_recovery_on_expired_effect
+15 failed, 462 passed, 1 xfailed, 1 warning in 52.63s

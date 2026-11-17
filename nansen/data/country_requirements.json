@@ -1,0 +1,51 @@
+{
+  "version": "2026.09.1",
+  "_comment": "Country-specific document extras (uni-assist country information, simplified). satisfied_by = base vault type that already covers this variant; null = genuinely separate upload. optional = advisory only, never blocks completeness.",
+  "source": "uni-assist country information; APS country scope verified 2026-09-06 (F-4: India/China/Vietnam/Mongolia)",
+  "source_date": "2026-09-06",
+  "countries": {
+    "India": {"notes": "APS mandatory for both admission (uni-assist) and visa.", "extras": [
+      {"name": "APS certificate", "satisfied_by": null},
+      {"name": "Class X board certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "Class XII board certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "Class XII mark sheets", "satisfied_by": "Transcript"}]},
+    "China": {"notes": "APS mandatory; Gaokao scores gate subject-restricted access.", "extras": [
+      {"name": "APS certificate", "satisfied_by": null},
+      {"name": "Gaokao results certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "Prior university records", "satisfied_by": null, "optional": true}]},
+    "Vietnam": {"notes": "APS mandatory.", "extras": [
+      {"name": "APS certificate", "satisfied_by": null},
+      {"name": "Upper secondary graduation certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "Upper secondary transcript", "satisfied_by": "Transcript"}]},
+    "Mongolia": {"notes": "APS mandatory (added F-4 2026-09-06; corroborated by 2 live sources).", "extras": [
+      {"name": "APS certificate", "satisfied_by": null},
+      {"name": "Upper secondary certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "Upper secondary transcript", "satisfied_by": "Transcript"}]},
+    "Syria": {"notes": "Verify school recognition; pair every Arabic doc with translation.", "extras": [
+      {"name": "Baccalauréat certificate (Arabic original + translation)", "satisfied_by": "DegreeCertificate"},
+      {"name": "Grade transcript / subjects overview", "satisfied_by": "Transcript"},
+      {"name": "School recognition evidence", "satisfied_by": null}]},
+    "Egypt": {"notes": "Strong grades gate subject-restricted access.", "extras": [
+      {"name": "Thanawiyya Amma certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "Thanawiyya transcript", "satisfied_by": "Transcript"}]},
+    "Turkey": {"notes": "", "extras": [
+      {"name": "Lise Diplomasi", "satisfied_by": "DegreeCertificate"},
+      {"name": "Lise transcript", "satisfied_by": "Transcript"},
+      {"name": "University entrance exam result (if applicable)", "satisfied_by": null, "optional": true}]},
+    "Nigeria": {"notes": "Prior-study upgrade needs verified transcripts.", "extras": [
+      {"name": "WAEC/NECO SSCE certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "SSCE scratch-card verification", "satisfied_by": null},
+      {"name": "Prior university records (if claiming upgrade)", "satisfied_by": null, "optional": true}]},
+    "Pakistan": {"notes": "IBCC equivalence commonly requested.", "extras": [
+      {"name": "SSC certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "HSSC certificate", "satisfied_by": "DegreeCertificate"},
+      {"name": "IBCC equivalence certificate", "satisfied_by": null}]},
+    "USA": {"notes": "Entrance-exam/college evidence decides the route (see route engine).", "extras": [
+      {"name": "High-school diploma", "satisfied_by": "DegreeCertificate"},
+      {"name": "High-school transcript", "satisfied_by": "Transcript"},
+      {"name": "SAT/ACT + AP scores or college transcript", "satisfied_by": null, "optional": true}]},
+    "Iran": {"notes": "", "extras": [
+      {"name": "Diploma (Farsi original + translation)", "satisfied_by": "DegreeCertificate"},
+      {"name": "Pre-university certificate (if applicable)", "satisfied_by": null, "optional": true}]}
+  }
+}

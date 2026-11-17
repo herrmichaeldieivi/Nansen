@@ -1,0 +1,809 @@
+........................................................................ [ 14%]
+........E.EE..E.EE..EE.E.........................................EEEE.EE [ 28%]
+E.EEEE..E.EEEEEE........................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 70%]
+........................................................................ [ 84%]
+........................................................................ [ 98%]
+........                                                                 [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_real_cgroup_expiry_database_gate_and_readonly_quarantine _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37c038b8c0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c038bb60>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_supervisor_death_after_kill_before_db_record_recovered_independently _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37c03d74d0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c03d6850>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+__ ERROR at setup of test_identity_reuse_and_mismatched_evidence_fail_closed ___
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b9198e90>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c0099bd0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_staged_mock_result_survives_restart_and_requires_empty_boundary _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37c0095b50>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91996e0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_coordinator_cannot_forge_termination_or_impersonate_verifier _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37c0207ac0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b9199f30>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_durable_watchdog_discovers_lease_and_recovers_after_process_restart _
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91e4050>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c0095490>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+______ ERROR at setup of test_watchdog_keeps_lock_if_verifier_unavailable ______
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b8bd6030>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91c48d0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+__ ERROR at setup of test_watchdog_changed_identity_does_not_kill_or_release ___
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37c0203770>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91c4e20>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+___ ERROR at setup of test_two_watchdogs_compete_to_finalize_staged_unknown ____
+
+    @pytest.fixture
+    def co():
+        uid=uuid.uuid4().hex
+        schema='test_gate_'+uid
+        coord_role='coord_'+uid; verifier_role='verify_'+uid
+>       admin=Coordinator(DSN,MockAuthenticator(KEYS),schema=schema);admin.migrate()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cgroup_gate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37c00b1bf0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91e5050>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+____ ERROR at setup of test_expired_before_start_reassigns_and_fences_stale ____
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91dad50>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c0057350>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_expired_after_effect_is_durable_unknown_and_blocks_mutation _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91aeba0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b8bd64e0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_unverified_result_missing_receipt_and_wrong_receipt_fail_closed _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b9148650>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b8bd6210>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_valid_receipt_confirms_only_after_separate_read_and_prevents_repeat _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91a75d0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c00c04b0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+___ ERROR at setup of test_worker_signature_digest_sequence_lease_and_replay ___
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91fcde0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c00c1e10>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+__ ERROR at setup of test_parent_account_and_browser_action_evidence_binding ___
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91fec80>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b8b70fc0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+______ ERROR at setup of test_reconciliation_interruption_is_reclaimable _______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91fc750>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c009ee10>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_____________ ERROR at setup of test_account_lock_across_processes _____________
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91fcd70>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37c009fdd0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_nonfinal_write_reconciles_with_correct_read_only_operation _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91ffa80>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91eb8b0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+____ ERROR at setup of test_changed_approval_command_and_revoke_after_claim ____
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91fef20>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91f89f0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_______ ERROR at setup of test_missing_receipt_never_means_not_performed _______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91ff8c0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91305f0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+__ ERROR at setup of test_process_death_after_effect_barrier_recovers_unknown __
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37cae64440>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b9130050>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+___ ERROR at setup of test_observation_payload_cannot_persist_arbitrary_data ___
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91fec80>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91d0680>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_full_durable_demo_uses_real_chromium_and_mock_portal __
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91b5550>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91880d0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+______ ERROR at setup of test_worker_cancellation_before_and_after_effect ______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91b6d60>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37cae71f50>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_interrupted_reconciliation_can_be_cancelled_and_released _
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91b75b0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91b6cf0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+______ ERROR at setup of test_startup_performs_recovery_on_expired_effect ______
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91b72a0>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b91b7700>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+_ ERROR at setup of test_invalid_transition_and_unknown_operation_fail_closed __
+
+    @pytest.fixture
+    def co():
+        schema='test_exec_'+uuid.uuid4().hex
+>       c=coordinator(schema); c.migrate()
+          ^^^^^^^^^^^^^^^^^^^
+
+tests/test_durable_execution.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_durable_execution.py:23: in coordinator
+    def coordinator(schema, ttl=60): return Coordinator(DSN, MockAuthenticator(KEYS), schema=schema, lease_seconds=ttl)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nansen.integrations.coordinator.store.Coordinator object at 0x7f37b91b7c40>
+dsn = 'postgresql://user@127.0.0.1:55432/postgres'
+authenticator = <nansen.integrations.coordinator.trust.MockAuthenticator object at 0x7f37b9182db0>
+
+    def __init__(self, dsn, authenticator=None, *, schema='nansen_mock_execution',
+                 mode='mock', lease_seconds=30, approval_validator=None, evidence_verifier=None,
+                 migrate_on_startup=False, expected_role=None):
+        if mode!='mock': raise ValueError('production mode disabled')
+        if migrate_on_startup: raise ValueError('runtime migrations disabled; use migrate_offline')
+>       if not expected_role: raise PermissionError('explicit restricted coordinator identity required')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: explicit restricted coordinator identity required
+
+nansen/integrations/coordinator/store.py:17: PermissionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_cgroup_gate.py::test_real_cgroup_expiry_database_gate_and_readonly_quarantine
+ERROR tests/test_cgroup_gate.py::test_supervisor_death_after_kill_before_db_record_recovered_independently
+ERROR tests/test_cgroup_gate.py::test_identity_reuse_and_mismatched_evidence_fail_closed
+ERROR tests/test_cgroup_gate.py::test_staged_mock_result_survives_restart_and_requires_empty_boundary
+ERROR tests/test_cgroup_gate.py::test_coordinator_cannot_forge_termination_or_impersonate_verifier
+ERROR tests/test_cgroup_gate.py::test_durable_watchdog_discovers_lease_and_recovers_after_process_restart
+ERROR tests/test_cgroup_gate.py::test_watchdog_keeps_lock_if_verifier_unavailable
+ERROR tests/test_cgroup_gate.py::test_watchdog_changed_identity_does_not_kill_or_release
+ERROR tests/test_cgroup_gate.py::test_two_watchdogs_compete_to_finalize_staged_unknown
+ERROR tests/test_durable_execution.py::test_expired_before_start_reassigns_and_fences_stale
+ERROR tests/test_durable_execution.py::test_expired_after_effect_is_durable_unknown_and_blocks_mutation
+ERROR tests/test_durable_execution.py::test_unverified_result_missing_receipt_and_wrong_receipt_fail_closed
+ERROR tests/test_durable_execution.py::test_valid_receipt_confirms_only_after_separate_read_and_prevents_repeat
+ERROR tests/test_durable_execution.py::test_worker_signature_digest_sequence_lease_and_replay
+ERROR tests/test_durable_execution.py::test_parent_account_and_browser_action_evidence_binding
+ERROR tests/test_durable_execution.py::test_reconciliation_interruption_is_reclaimable
+ERROR tests/test_durable_execution.py::test_account_lock_across_processes - P...
+ERROR tests/test_durable_execution.py::test_nonfinal_write_reconciles_with_correct_read_only_operation
+ERROR tests/test_durable_execution.py::test_changed_approval_command_and_revoke_after_claim
+ERROR tests/test_durable_execution.py::test_missing_receipt_never_means_not_performed
+ERROR tests/test_durable_execution.py::test_process_death_after_effect_barrier_recovers_unknown
+ERROR tests/test_durable_execution.py::test_observation_payload_cannot_persist_arbitrary_data
+ERROR tests/test_durable_execution.py::test_full_durable_demo_uses_real_chromium_and_mock_portal
+ERROR tests/test_durable_execution.py::test_worker_cancellation_before_and_after_effect
+ERROR tests/test_durable_execution.py::test_interrupted_reconciliation_can_be_cancelled_and_released
+ERROR tests/test_durable_execution.py::test_startup_performs_recovery_on_expired_effect
+ERROR tests/test_durable_execution.py::test_invalid_transition_and_unknown_operation_fail_closed
+485 passed, 1 warning, 27 errors in 67.43s (0:01:07)

@@ -1,0 +1,94 @@
+........................................................................ [ 13%]
+..............sssssssssssssssssss.....................................ss [ 27%]
+ssssssssssssssssssssssss................................................ [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 68%]
+........................................................................ [ 81%]
+.............................ssssssssssssssssssssssssssssssss........... [ 95%]
+......................s.                                                 [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_cgroup_gate.py:69: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:110: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:130: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:159: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:177: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:196: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:207: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:235: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:250: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:273: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:305: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:319: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:332: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:346: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:362: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:379: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:412: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:423: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_cgroup_gate.py:434: needs PostgreSQL, root-assisted cgroup v2, PID namespaces and Chromium
+SKIPPED [1] tests/test_durable_execution.py:61: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:73: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:80: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:88: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:101: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:113: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:137: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:154: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:163: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:171: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:187: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:199: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:208: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:216: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:223: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:242: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:257: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:272: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:284: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:290: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:297: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:304: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:312: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:319: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:330: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_durable_execution.py:345: set NANSEN_TEST_POSTGRES_DSN for PostgreSQL release-gate tests
+SKIPPED [1] tests/test_restricted_authority.py:56: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:72: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:89: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:141: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:154: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:165: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:176: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:196: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:220: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:252: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:268: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_authority.py:276: requires disposable PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:45: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:66: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:79: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:103: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:120: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:131: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:141: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:158: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:166: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:177: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:194: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:206: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:226: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:234: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:244: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:257: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:277: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:294: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:306: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_restricted_lifecycle_312.py:342: requires disposable mock PostgreSQL
+SKIPPED [1] tests/test_worker_containment.py:84: requires disposable mock PostgreSQL
+450 passed, 78 skipped, 1 warning in 44.59s

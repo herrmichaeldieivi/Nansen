@@ -1,0 +1,1 @@
+ALTER TABLE account_locks ADD COLUMN IF NOT EXISTS execution_state TEXT NOT NULL DEFAULT 'IDLE';

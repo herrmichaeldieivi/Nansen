@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nansen — your application, one button at a time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+  <div class="bar">
+    <a class="wordmark" href="/" title="Back to the landing page">NANSEN</a>
+    <nav id="nav" hidden aria-label="App">
+      <a data-go href="/app/home" data-view="home">Home</a>
+      <a data-go href="/app/vault" data-view="vault">Vault</a>
+      <a data-go href="/app/outreach" data-view="outreach">Outreach</a>
+      <a data-go href="/app/settings/privacy" data-view="privacy">Privacy</a>
+      <a data-go href="/app/ledger" data-view="ledger">Ledger</a>
+      <a data-go href="/app/ops" data-view="ops" data-admin hidden>Ops</a>
+    </nav>
+    <span class="spacer"></span>
+    <span id="case-pill" class="pill muted">no case</span>
+    <span id="role-pill" class="pill muted">signed out</span>
+    <label class="clock" title="The date the robot uses for deadlines and SLAs. Leave empty for the real date; set one to rehearse a season.">
+      <input id="today" type="date" aria-label="Demo clock (today)"> <span class="hint">clock</span>
+    </label>
+    <button id="signout" class="ghost" hidden>Sign out</button>
+  </div>
+</header>
+
+<main id="main" aria-live="polite">
+  <noscript>Nansen's app needs JavaScript. The JSON API works without it: see <a href="/docs">/docs</a>.</noscript>
+</main>
+
+<div id="toast" role="status" aria-live="assertive" hidden></div>
+<script src="/app/app.js"></script>
+</body>
+</html>

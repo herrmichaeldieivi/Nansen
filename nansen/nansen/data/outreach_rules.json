@@ -1,0 +1,37 @@
+{
+  "version": "2026.09.0",
+  "source": "Nansen outreach playbook — first-hand practice of Patient Null; every number here is a policy choice, not a legal fact. Edit the file, never the code.",
+  "rules": [
+    {"key": "followup_days", "value": 7, "unit": "days",
+     "text": "Send a first follow-up if no reply after 7 days; a second after another 7; stop after the third touch."},
+    {"key": "max_touches", "value": 3, "unit": "touches",
+     "text": "Never more than 3 unanswered messages to one contact. After that the thread is parked, not pushed."},
+    {"key": "quiet_hours_local", "value": "18:00-08:00", "unit": "time",
+     "text": "Do not schedule sends outside 08:00–18:00 in the university's local time (Europe/Berlin)."},
+    {"key": "one_thread_per_programme", "value": true, "unit": "bool",
+     "text": "One open thread per programme: admissions office OR course coordinator first, the other only on a referral or after the first thread is parked."},
+    {"key": "max_words_first_email", "value": 180, "unit": "words",
+     "text": "First email ≤ 180 words: who you are, one specific question, what you attach, thanks. German staff answer short mail."},
+    {"key": "max_words_followup", "value": 90, "unit": "words",
+     "text": "Follow-ups ≤ 90 words: reference the date of the first mail, repeat the single question."},
+    {"key": "language_default", "value": "DE_FORMAL", "unit": "enum",
+     "text": "Default to formal German (Sie); English only if the programme is English-taught or the contact wrote in English."},
+    {"key": "never_claim", "value": ["admitted", "guaranteed", "exempt", "waived", "scholarship awarded"], "unit": "list",
+     "text": "A draft may never state or imply an outcome the case does not hold."},
+    {"key": "never_send_automatically", "value": true, "unit": "bool",
+     "text": "The system drafts; the student sends. No SMTP path exists in the agent."},
+    {"key": "reply_classes", "value": ["ANSWERED", "REFERRED", "NEEDS_INFO", "AUTO_REPLY", "DECLINED", "UNCLEAR"], "unit": "enum",
+     "text": "Every logged reply gets exactly one class; UNCLEAR routes to the student."},
+    {"key": "contact_kinds", "value": ["ADMISSIONS_OFFICE", "INTERNATIONAL_OFFICE", "COURSE_COORDINATOR", "PROFESSOR", "STUDENT_ADVISOR", "EXAM_OFFICE", "OTHER"], "unit": "enum",
+     "text": "What kind of person a contact is; drives the default question set and tone."},
+    {"key": "question_sets", "unit": "map", "value": {
+      "ADMISSIONS_OFFICE": ["Is my qualification ({hzb_category}) accepted for direct admission to {programme}?", "Does the programme require a VPD via uni-assist for {nationality} applicants?", "Which language certificate and level do you accept for the {intake} intake?"],
+      "INTERNATIONAL_OFFICE": ["Which documents must be certified copies at application vs original at enrolment?", "Is there a specific international deadline before {deadline}?"],
+      "COURSE_COORDINATOR": ["Are the subject prerequisites ({subjects}) assessed from the transcript, or is there an aptitude test?", "Is an APS certificate required for applicants educated in {education_country}?"],
+      "PROFESSOR": ["Is there capacity for a thesis/project in {field} and what background do you expect?"],
+      "STUDENT_ADVISOR": ["What is the realistic study plan for the first semester for international students?"],
+      "EXAM_OFFICE": ["How are foreign grades converted and what is the current NC for {programme}?"],
+      "OTHER": ["Who is the right person to ask about admission to {programme}?"]
+    }, "text": "Default questions per contact kind, filled from case facts only; the student picks ONE per first email."}
+  ]
+}

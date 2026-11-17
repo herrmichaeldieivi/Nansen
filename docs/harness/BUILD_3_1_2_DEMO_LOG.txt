@@ -1,0 +1,2 @@
+STRICT_MOCK_DEMO_BLOCKED: trusted launcher, independent termination and reconciliation are not implemented
+exit code: 1
