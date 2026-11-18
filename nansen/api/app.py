@@ -687,6 +687,52 @@ def demo():
     return demo_saga()
 
 
+class MonitorIn(BaseModel):
+    """An ops sweep across cases. `extra` may carry facts the sweep should see
+    (e.g. `{case_id: {"deadline_missed": "application"}}`); it never writes."""
+    case_ids: list[str] = []
+    agents_health: list[dict] = []
+    extra: dict[str, dict] = {}
+    today: str | None = None
+
+
+class EscalateIn(BaseModel):
+    issue: str
+    severity: str = "P2"
+    history: list = []
+    alert: dict[str, Any] = {}
+
+
+@app.post("/ops/monitor")
+def ops_monitor(body: MonitorIn, request: Request):
+    """Admin sweep: run MonitoringAgent over the given cases (clock alerts become
+    tickets, anomalies become proposals). Nothing is mutated outside the spine."""
+    _admin(request)
+    from nansen.services.platform import PlatformService
+    today = _server_today()
+    try:
+        return PlatformService(CASES).check_monitoring(
+            body.case_ids, body.agents_health, today=today, extra=body.extra)
+    except SpineRejected as e:
+        return _rejected(e)
+
+
+@app.post("/case/{case_id}/escalate")
+def escalate_case(case_id: str, body: EscalateIn, request: Request):
+    """Admin: open a real ticket on a case (EscalationAgent drafts the body).
+    Human-only scopes are still refused by the spine; an ops clerk cannot route
+    money/submission around it."""
+    _admin(request)
+    from nansen.services.platform import PlatformService
+    try:
+        out = PlatformService(CASES).open_ticket(
+            case_id, body.issue, body.severity, history=body.history, alert=body.alert)
+    except SpineRejected as e:
+        return _rejected(e)
+    out.pop("case", None)
+    return out
+
+
 @app.get("/audit/consistency")
 def consistency(request: Request):
     _admin(request)
