@@ -32,6 +32,7 @@
     "route.proposal": {"class": "ATTESTED", "actors": ["svc:eligibility"]},
     "payments.prepared": {"class": "ATTESTED", "actors": ["svc:application"]},
     "payments.executed": {"class": "CONFIRMED", "actors": ["svc:application"]},
+    "payments.voice": {"class": "ATTESTED", "actors": ["svc:application"]},
     "submissions.*": {"class": "CONFIRMED", "actors": ["svc:application"]},
     "enrolment.matriculation_number": {"class": "CONFIRMED", "actors": ["svc:enrolment"]},
     "enrolment.semester_fee_tx": {"class": "CONFIRMED", "actors": ["svc:enrolment"]},

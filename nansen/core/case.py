@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from .clock import iso_now
 from .lifecycle import STATES as LIFECYCLE_STATES
+from .types import DocumentSetModel, PaymentState, VpdStatus
 
 
 def _uid(prefix: str = "") -> str:
@@ -74,23 +75,13 @@ class RouteState(Record):
     route: str = ""                # convenience mirror of confirmed.route
 
 
-class DocumentSet(Record):
-    items: list = Field(default_factory=list)
-    checklist: dict = Field(default_factory=dict)
-    translations: list = Field(default_factory=list)
-    qc: dict = Field(default_factory=dict)
-    preflight: dict = Field(default_factory=dict)
-    vpd: dict = Field(default_factory=dict)
+class DocumentSet(DocumentSetModel):
+    """WS4 §2: documents is typed (alias kept so imports do not churn)."""
 
 
 class SubmissionState(Record):
     ua: dict = Field(default_factory=dict)
     portal: dict = Field(default_factory=dict)
-
-
-class PaymentState(Record):
-    prepared: list[dict] = Field(default_factory=list)  # approved-to-pay, not yet executed
-    executed: list[dict] = Field(default_factory=list)  # gateway-confirmed, append-only
 
 
 class AdmissionState(Record):
@@ -214,6 +205,7 @@ class CaseEvent(BaseModel):
 # ---------------- the aggregate ----------------
 class ApplicationCase(BaseModel):
     case_id: str
+    schema_version: int = 3   # WS4: bumped by core.migrations when a section shape changes
     student: Student = Field(default_factory=Student)
     university: str = ""
     programme_id: str = ""

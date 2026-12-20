@@ -1,0 +1,1482 @@
+{
+  "admission.conditions": [
+    "list[str]"
+  ],
+  "admission.decided_at": [
+    "str"
+  ],
+  "admission.letter": [
+    "bool"
+  ],
+  "admission.rejection_class": [
+    "str"
+  ],
+  "admission.status": [
+    "str"
+  ],
+  "approvals[].approval_id": [
+    "str"
+  ],
+  "approvals[].approved_at": [
+    "str"
+  ],
+  "approvals[].approved_by": [
+    "str"
+  ],
+  "approvals[].bound_paths.admission.letter": [
+    "bool"
+  ],
+  "approvals[].bound_paths.admission.status": [
+    "str"
+  ],
+  "approvals[].bound_paths.documents.preflight.passed": [
+    "bool"
+  ],
+  "approvals[].bound_paths.documents.qc.qc_status": [
+    "str"
+  ],
+  "approvals[].bound_paths.documents.vpd.status": [
+    "str"
+  ],
+  "approvals[].bound_paths.enrolment.semester_fee_tx": [
+    "str"
+  ],
+  "approvals[].bound_paths.finance.status": [
+    "str"
+  ],
+  "approvals[].bound_paths.insurance.m10_receipt": [
+    "str"
+  ],
+  "approvals[].bound_paths.payments.prepared[].amount": [
+    "float"
+  ],
+  "approvals[].bound_paths.payments.prepared[].prep_id": [
+    "str"
+  ],
+  "approvals[].bound_paths.payments.prepared[].prepared_at": [
+    "str"
+  ],
+  "approvals[].bound_paths.payments.prepared[].purpose": [
+    "str"
+  ],
+  "approvals[].bound_paths.payments.prepared[].status": [
+    "str"
+  ],
+  "approvals[].bound_paths.programmes.selected.programme_id": [
+    "str"
+  ],
+  "approvals[].bound_paths.qualification.hzb_category": [
+    "str"
+  ],
+  "approvals[].bound_paths.route.proposal.application_route": [
+    "str"
+  ],
+  "approvals[].bound_paths.route.proposal.verdict": [
+    "str"
+  ],
+  "approvals[].bound_paths.route.route": [
+    "str"
+  ],
+  "approvals[].bound_paths.visa.appointment_date": [
+    "str"
+  ],
+  "approvals[].bound_paths.visa.mission": [
+    "str"
+  ],
+  "approvals[].bound_policy.anabin_rules": [
+    "str"
+  ],
+  "approvals[].bound_policy.cascade_profile": [
+    "str"
+  ],
+  "approvals[].bound_policy.consular": [
+    "str"
+  ],
+  "approvals[].bound_policy.money_facts": [
+    "str"
+  ],
+  "approvals[].case_id": [
+    "str"
+  ],
+  "approvals[].delta": [
+    "list[]"
+  ],
+  "approvals[].executed_at": [
+    "str"
+  ],
+  "approvals[].facts_hash": [
+    "str"
+  ],
+  "approvals[].invalidated_reason": [
+    "str"
+  ],
+  "approvals[].op": [
+    "str"
+  ],
+  "approvals[].origin": [
+    "str"
+  ],
+  "approvals[].requested_at": [
+    "str"
+  ],
+  "approvals[].requested_by": [
+    "str"
+  ],
+  "approvals[].scope": [
+    "str"
+  ],
+  "approvals[].status": [
+    "str"
+  ],
+  "approvals[].summary": [
+    "str"
+  ],
+  "case_id": [
+    "str"
+  ],
+  "consents.categories.admissions": [
+    "bool"
+  ],
+  "consents.categories.analytics": [
+    "bool"
+  ],
+  "consents.categories.finance": [
+    "bool"
+  ],
+  "consents.categories.housing": [
+    "bool"
+  ],
+  "consents.categories.marketing": [
+    "bool"
+  ],
+  "consents.categories.visa": [
+    "bool"
+  ],
+  "consents.retention_until": [
+    "str"
+  ],
+  "consents.updated_at": [
+    "str"
+  ],
+  "consents.user_id": [
+    "str"
+  ],
+  "created_at": [
+    "str"
+  ],
+  "deadlines[].actor": [
+    "str"
+  ],
+  "deadlines[].alert_sent": [
+    "bool"
+  ],
+  "deadlines[].application_id": [
+    "str"
+  ],
+  "deadlines[].completed": [
+    "bool"
+  ],
+  "deadlines[].deadline_id": [
+    "str"
+  ],
+  "deadlines[].dependencies": [
+    "list[]",
+    "list[str]"
+  ],
+  "deadlines[].due_date": [
+    "str"
+  ],
+  "deadlines[].evidence": [
+    "str"
+  ],
+  "deadlines[].kind": [
+    "str"
+  ],
+  "deadlines[].notes": [
+    "str"
+  ],
+  "deadlines[].type": [
+    "str"
+  ],
+  "documents.checklist.advisory": [
+    "list[]"
+  ],
+  "documents.checklist.have": [
+    "list[str]"
+  ],
+  "documents.checklist.missing": [
+    "list[]"
+  ],
+  "documents.checklist.required": [
+    "list[str]"
+  ],
+  "documents.items[].application_id": [
+    "str"
+  ],
+  "documents.items[].certified": [
+    "bool"
+  ],
+  "documents.items[].checksum": [
+    "str"
+  ],
+  "documents.items[].client_ref": [
+    "str"
+  ],
+  "documents.items[].content": [
+    "str"
+  ],
+  "documents.items[].document_id": [
+    "str"
+  ],
+  "documents.items[].file_url": [
+    "str"
+  ],
+  "documents.items[].needs_translation": [
+    "bool"
+  ],
+  "documents.items[].original_language": [
+    "str"
+  ],
+  "documents.items[].qc_findings": [
+    "list[]"
+  ],
+  "documents.items[].status": [
+    "str"
+  ],
+  "documents.items[].translation_id": [
+    "str"
+  ],
+  "documents.items[].type": [
+    "str"
+  ],
+  "documents.items[].upload_date": [
+    "str"
+  ],
+  "documents.items[].verification_notes": [
+    "str"
+  ],
+  "documents.preflight.checked": [
+    "int"
+  ],
+  "documents.preflight.failures": [
+    "list[]"
+  ],
+  "documents.preflight.for_university": [
+    "bool"
+  ],
+  "documents.preflight.passed": [
+    "bool"
+  ],
+  "documents.preflight.today": [
+    "str"
+  ],
+  "documents.preflight.warnings[].check": [
+    "str"
+  ],
+  "documents.preflight.warnings[].detail": [
+    "str"
+  ],
+  "documents.preflight.warnings[].section": [
+    "str"
+  ],
+  "documents.qc.checked": [
+    "int"
+  ],
+  "documents.qc.failure_code": [
+    "str"
+  ],
+  "documents.qc.issues": [
+    "list[]"
+  ],
+  "documents.qc.needs_human": [
+    "bool"
+  ],
+  "documents.qc.qc_status": [
+    "str"
+  ],
+  "documents.qc.reader": [
+    "str"
+  ],
+  "documents.translations[].certified": [
+    "bool"
+  ],
+  "documents.translations[].completed_at": [
+    "str"
+  ],
+  "documents.translations[].document_id": [
+    "str"
+  ],
+  "documents.translations[].source_lang": [
+    "str"
+  ],
+  "documents.translations[].status": [
+    "str"
+  ],
+  "documents.translations[].target_lang": [
+    "str"
+  ],
+  "documents.translations[].translation_id": [
+    "str"
+  ],
+  "documents.translations[].translator": [
+    "str"
+  ],
+  "documents.translations[].type": [
+    "str"
+  ],
+  "documents.vpd.expiry": [
+    "str"
+  ],
+  "documents.vpd.status": [
+    "str"
+  ],
+  "documents.vpd.vpd_id": [
+    "str"
+  ],
+  "enrolment.approval_id": [
+    "str"
+  ],
+  "enrolment.courses[].course": [
+    "str"
+  ],
+  "enrolment.courses[].exam_id": [
+    "str"
+  ],
+  "enrolment.matriculation_number": [
+    "str"
+  ],
+  "enrolment.orientation[].event": [
+    "str"
+  ],
+  "enrolment.orientation[].when": [
+    "str"
+  ],
+  "enrolment.orientation[].where": [
+    "str"
+  ],
+  "enrolment.semester": [
+    "str"
+  ],
+  "enrolment.semester_fee_tx": [
+    "str"
+  ],
+  "enrolment.services[].service": [
+    "str"
+  ],
+  "enrolment.services[].status": [
+    "str"
+  ],
+  "events[].actor": [
+    "str"
+  ],
+  "events[].data": [
+    "object{}"
+  ],
+  "events[].data.actor detail": [
+    "str"
+  ],
+  "events[].data.basis": [
+    "object{}"
+  ],
+  "events[].data.basis.ai_blocking": [
+    "list[]"
+  ],
+  "events[].data.basis.approval_id": [
+    "str"
+  ],
+  "events[].data.basis.blocking": [
+    "list[]"
+  ],
+  "events[].data.basis.catalogue_version": [
+    "str"
+  ],
+  "events[].data.basis.checklist_version": [
+    "str"
+  ],
+  "events[].data.basis.cited": [
+    "list[]",
+    "list[str]"
+  ],
+  "events[].data.basis.confidence": [
+    "float"
+  ],
+  "events[].data.basis.consular_version": [
+    "str"
+  ],
+  "events[].data.basis.decision": [
+    "str"
+  ],
+  "events[].data.basis.engine": [
+    "str"
+  ],
+  "events[].data.basis.entry_id": [
+    "str"
+  ],
+  "events[].data.basis.explanation_status": [
+    "str"
+  ],
+  "events[].data.basis.missing": [
+    "list[]",
+    "list[str]"
+  ],
+  "events[].data.basis.mode": [
+    "str"
+  ],
+  "events[].data.basis.money_facts": [
+    "list[str]"
+  ],
+  "events[].data.basis.narration.cited": [
+    "list[]"
+  ],
+  "events[].data.basis.narration.confidence": [
+    "float"
+  ],
+  "events[].data.basis.narration.explanation_status": [
+    "str"
+  ],
+  "events[].data.basis.narration.mode": [
+    "str"
+  ],
+  "events[].data.basis.narration.needs_human": [
+    "bool"
+  ],
+  "events[].data.basis.narration.prompt_version": [
+    "str"
+  ],
+  "events[].data.basis.narration.reader": [
+    "str"
+  ],
+  "events[].data.basis.narration.receipt_id": [
+    "str"
+  ],
+  "events[].data.basis.narration.uncited": [
+    "list[]"
+  ],
+  "events[].data.basis.needs_human": [
+    "bool"
+  ],
+  "events[].data.basis.op": [
+    "str"
+  ],
+  "events[].data.basis.prep_id": [
+    "str"
+  ],
+  "events[].data.basis.prompt_version": [
+    "str"
+  ],
+  "events[].data.basis.ranked_by": [
+    "str"
+  ],
+  "events[].data.basis.reader": [
+    "str"
+  ],
+  "events[].data.basis.rule_id": [
+    "str"
+  ],
+  "events[].data.basis.rules_version": [
+    "str"
+  ],
+  "events[].data.basis.scope": [
+    "str"
+  ],
+  "events[].data.mutation_id": [
+    "str"
+  ],
+  "events[].event": [
+    "str"
+  ],
+  "events[].kind": [
+    "str"
+  ],
+  "events[].mutation_id": [
+    "str"
+  ],
+  "events[].seq": [
+    "int"
+  ],
+  "events[].summary": [
+    "str"
+  ],
+  "events[].ts": [
+    "str"
+  ],
+  "events[].version": [
+    "int"
+  ],
+  "finance.amount_provided": [
+    "float"
+  ],
+  "finance.amount_required": [
+    "float"
+  ],
+  "finance.application_id": [
+    "str"
+  ],
+  "finance.case_id": [
+    "str"
+  ],
+  "finance.currency": [
+    "str"
+  ],
+  "finance.fact.amount": [
+    "float"
+  ],
+  "finance.fact.effective": [
+    "str"
+  ],
+  "finance.fact.note": [
+    "str"
+  ],
+  "finance.fact.source": [
+    "str"
+  ],
+  "finance.finance_case_id": [
+    "str"
+  ],
+  "finance.monthly": [
+    "float"
+  ],
+  "finance.proof_docs": [
+    "list[]"
+  ],
+  "finance.status": [
+    "str"
+  ],
+  "finance.type": [
+    "str"
+  ],
+  "finance.voice.advisory": [
+    "bool"
+  ],
+  "finance.voice.confidence": [
+    "float"
+  ],
+  "finance.voice.confirmed": [
+    "bool"
+  ],
+  "finance.voice.explanation": [
+    "str"
+  ],
+  "finance.voice.explanation_cites": [
+    "list[]"
+  ],
+  "finance.voice.explanation_status": [
+    "str"
+  ],
+  "finance.voice.mode": [
+    "str"
+  ],
+  "finance.voice.needs_human": [
+    "bool"
+  ],
+  "finance.voice.notes": [
+    "list[]"
+  ],
+  "finance.voice.prompt_version": [
+    "str"
+  ],
+  "finance.voice.provenance.ai_findings": [
+    "int"
+  ],
+  "finance.voice.provenance.fallback": [
+    "bool"
+  ],
+  "finance.voice.provenance.floor_findings": [
+    "int"
+  ],
+  "finance.voice.provenance.latency_ms": [
+    "float"
+  ],
+  "finance.voice.provenance.model": [
+    "str"
+  ],
+  "finance.voice.provenance.prompt_version": [
+    "str"
+  ],
+  "finance.voice.provenance.reader": [
+    "str"
+  ],
+  "finance.voice.reader": [
+    "str"
+  ],
+  "finance.voice.reason": [
+    "str"
+  ],
+  "finance.voice.receipt_id": [
+    "str"
+  ],
+  "finance.voice.uncited": [
+    "list[]"
+  ],
+  "grants": [
+    "list[]"
+  ],
+  "housing.options[].anmeldung_ok": [
+    "bool"
+  ],
+  "housing.options[].id": [
+    "str"
+  ],
+  "housing.options[].provider": [
+    "str"
+  ],
+  "housing.options[].rent": [
+    "int"
+  ],
+  "housing.options[].type": [
+    "str"
+  ],
+  "housing.options[].waitlist": [
+    "str"
+  ],
+  "housing.secured.city": [
+    "str"
+  ],
+  "housing.secured.contract_start": [
+    "str"
+  ],
+  "housing.secured.housing_case_id": [
+    "str"
+  ],
+  "housing.secured.provider": [
+    "str"
+  ],
+  "housing.secured.status": [
+    "str"
+  ],
+  "housing.secured.type": [
+    "str"
+  ],
+  "housing.secured.user_id": [
+    "str"
+  ],
+  "idempotency_keys": [
+    "list[]"
+  ],
+  "insurance.m10_receipt": [
+    "str"
+  ],
+  "insurance.policy_start": [
+    "str"
+  ],
+  "insurance.provider": [
+    "str"
+  ],
+  "language.explanation": [
+    "str"
+  ],
+  "language.explanation_cites": [
+    "list[]"
+  ],
+  "language.explanation_status": [
+    "str"
+  ],
+  "language.plan": [
+    "list[str]"
+  ],
+  "language.reading.cited_rules": [
+    "list[]"
+  ],
+  "language.reading.confidence": [
+    "float"
+  ],
+  "language.reading.confirmed": [
+    "bool"
+  ],
+  "language.reading.explanation": [
+    "str"
+  ],
+  "language.reading.explanation_status": [
+    "str"
+  ],
+  "language.reading.findings": [
+    "list[]"
+  ],
+  "language.reading.needs_human": [
+    "bool"
+  ],
+  "language.reading.ok": [
+    "bool"
+  ],
+  "language.reading.prompt_version": [
+    "str"
+  ],
+  "language.reading.provenance.ai_findings": [
+    "int"
+  ],
+  "language.reading.provenance.fallback": [
+    "bool"
+  ],
+  "language.reading.provenance.floor_findings": [
+    "int"
+  ],
+  "language.reading.provenance.latency_ms": [
+    "float"
+  ],
+  "language.reading.provenance.model": [
+    "str"
+  ],
+  "language.reading.provenance.prompt_version": [
+    "str"
+  ],
+  "language.reading.provenance.reader": [
+    "str"
+  ],
+  "language.reading.reader": [
+    "str"
+  ],
+  "language.reading.reason": [
+    "str"
+  ],
+  "language.reading.uncited": [
+    "list[]"
+  ],
+  "language.required": [
+    "list[str]"
+  ],
+  "language.rules_version": [
+    "str"
+  ],
+  "language.status": [
+    "str"
+  ],
+  "language.threshold": [
+    "str"
+  ],
+  "outreach.contacts": [
+    "list[]"
+  ],
+  "outreach.proposals": [
+    "object{}"
+  ],
+  "outreach.rules_version": [
+    "str"
+  ],
+  "outreach.threads": [
+    "list[]"
+  ],
+  "payments.executed[].amount": [
+    "float"
+  ],
+  "payments.executed[].application_id": [
+    "str"
+  ],
+  "payments.executed[].date": [
+    "str"
+  ],
+  "payments.executed[].purpose": [
+    "str"
+  ],
+  "payments.executed[].receipt": [
+    "str"
+  ],
+  "payments.executed[].status": [
+    "str"
+  ],
+  "payments.executed[].transaction_id": [
+    "str"
+  ],
+  "payments.prepared[].amount": [
+    "float"
+  ],
+  "payments.prepared[].prep_id": [
+    "str"
+  ],
+  "payments.prepared[].prepared_at": [
+    "str"
+  ],
+  "payments.prepared[].purpose": [
+    "str"
+  ],
+  "payments.prepared[].status": [
+    "str"
+  ],
+  "payments.voice.advisory": [
+    "bool"
+  ],
+  "payments.voice.confidence": [
+    "float"
+  ],
+  "payments.voice.confirmed": [
+    "bool"
+  ],
+  "payments.voice.explanation": [
+    "str"
+  ],
+  "payments.voice.explanation_cites": [
+    "list[]"
+  ],
+  "payments.voice.explanation_status": [
+    "str"
+  ],
+  "payments.voice.mode": [
+    "str"
+  ],
+  "payments.voice.needs_human": [
+    "bool"
+  ],
+  "payments.voice.notes": [
+    "list[]"
+  ],
+  "payments.voice.prompt_version": [
+    "str"
+  ],
+  "payments.voice.provenance.ai_findings": [
+    "int"
+  ],
+  "payments.voice.provenance.fallback": [
+    "bool"
+  ],
+  "payments.voice.provenance.floor_findings": [
+    "int"
+  ],
+  "payments.voice.provenance.latency_ms": [
+    "float"
+  ],
+  "payments.voice.provenance.model": [
+    "str"
+  ],
+  "payments.voice.provenance.prompt_version": [
+    "str"
+  ],
+  "payments.voice.provenance.reader": [
+    "str"
+  ],
+  "payments.voice.reader": [
+    "str"
+  ],
+  "payments.voice.reason": [
+    "str"
+  ],
+  "payments.voice.receipt_id": [
+    "str"
+  ],
+  "payments.voice.transaction_id": [
+    "str"
+  ],
+  "payments.voice.uncited": [
+    "list[]"
+  ],
+  "policy_versions.agent_graph": [
+    "str"
+  ],
+  "policy_versions.anabin_rules": [
+    "str"
+  ],
+  "policy_versions.cascade_profile": [
+    "str"
+  ],
+  "policy_versions.consular": [
+    "str"
+  ],
+  "policy_versions.country_requirements": [
+    "str"
+  ],
+  "policy_versions.form_rules": [
+    "str"
+  ],
+  "policy_versions.language_rules": [
+    "str"
+  ],
+  "policy_versions.money_facts": [
+    "str"
+  ],
+  "policy_versions.outreach_rules": [
+    "str"
+  ],
+  "policy_versions.sla_profile": [
+    "str"
+  ],
+  "policy_versions.write_policy": [
+    "str"
+  ],
+  "programme_id": [
+    "str"
+  ],
+  "programmes.catalogue_version": [
+    "str"
+  ],
+  "programmes.explanation": [
+    "str"
+  ],
+  "programmes.explanation_status": [
+    "str"
+  ],
+  "programmes.selected.ai_notes": [
+    "list[]"
+  ],
+  "programmes.selected.application_route": [
+    "str"
+  ],
+  "programmes.selected.certification.certified_copy_at_application": [
+    "bool"
+  ],
+  "programmes.selected.certification.digital_upload": [
+    "bool"
+  ],
+  "programmes.selected.certification.original_at_enrolment": [
+    "bool"
+  ],
+  "programmes.selected.certification.translation": [
+    "str"
+  ],
+  "programmes.selected.city": [
+    "str"
+  ],
+  "programmes.selected.conditional_language": [
+    "bool"
+  ],
+  "programmes.selected.deadline": [
+    "str"
+  ],
+  "programmes.selected.degree": [
+    "str"
+  ],
+  "programmes.selected.faculty": [
+    "str"
+  ],
+  "programmes.selected.field_of_study": [
+    "str"
+  ],
+  "programmes.selected.floor_rank": [
+    "int"
+  ],
+  "programmes.selected.grade_requirement": [
+    "float"
+  ],
+  "programmes.selected.hzb_requirement": [
+    "str"
+  ],
+  "programmes.selected.international_deadline": [
+    "str"
+  ],
+  "programmes.selected.language": [
+    "str"
+  ],
+  "programmes.selected.language_cert_required": [
+    "list[str]"
+  ],
+  "programmes.selected.match_notes": [
+    "list[str]"
+  ],
+  "programmes.selected.match_score": [
+    "int"
+  ],
+  "programmes.selected.nc_required": [
+    "bool"
+  ],
+  "programmes.selected.programme_id": [
+    "str"
+  ],
+  "programmes.selected.rank": [
+    "int"
+  ],
+  "programmes.selected.semester_fee": [
+    "float"
+  ],
+  "programmes.selected.semester_start": [
+    "str"
+  ],
+  "programmes.selected.source_note": [
+    "str"
+  ],
+  "programmes.selected.special_tests": [
+    "list[]"
+  ],
+  "programmes.selected.subject_requirements": [
+    "list[str]"
+  ],
+  "programmes.selected.tuition_fee": [
+    "float"
+  ],
+  "programmes.selected.university": [
+    "str"
+  ],
+  "programmes.selected.vpd_required": [
+    "bool"
+  ],
+  "programmes.shortlist[].ai_notes": [
+    "list[]"
+  ],
+  "programmes.shortlist[].application_route": [
+    "str"
+  ],
+  "programmes.shortlist[].certification.certified_copy_at_application": [
+    "bool"
+  ],
+  "programmes.shortlist[].certification.digital_upload": [
+    "bool"
+  ],
+  "programmes.shortlist[].certification.original_at_enrolment": [
+    "bool"
+  ],
+  "programmes.shortlist[].certification.translation": [
+    "str"
+  ],
+  "programmes.shortlist[].city": [
+    "str"
+  ],
+  "programmes.shortlist[].conditional_language": [
+    "bool"
+  ],
+  "programmes.shortlist[].deadline": [
+    "str"
+  ],
+  "programmes.shortlist[].degree": [
+    "str"
+  ],
+  "programmes.shortlist[].faculty": [
+    "str"
+  ],
+  "programmes.shortlist[].field_of_study": [
+    "str"
+  ],
+  "programmes.shortlist[].floor_rank": [
+    "int"
+  ],
+  "programmes.shortlist[].grade_requirement": [
+    "float"
+  ],
+  "programmes.shortlist[].hzb_requirement": [
+    "str"
+  ],
+  "programmes.shortlist[].international_deadline": [
+    "str"
+  ],
+  "programmes.shortlist[].language": [
+    "str"
+  ],
+  "programmes.shortlist[].language_cert_required": [
+    "list[str]"
+  ],
+  "programmes.shortlist[].match_notes": [
+    "list[str]"
+  ],
+  "programmes.shortlist[].match_score": [
+    "int"
+  ],
+  "programmes.shortlist[].nc_required": [
+    "bool"
+  ],
+  "programmes.shortlist[].programme_id": [
+    "str"
+  ],
+  "programmes.shortlist[].rank": [
+    "int"
+  ],
+  "programmes.shortlist[].semester_fee": [
+    "float"
+  ],
+  "programmes.shortlist[].semester_start": [
+    "str"
+  ],
+  "programmes.shortlist[].source_note": [
+    "str"
+  ],
+  "programmes.shortlist[].special_tests": [
+    "list[]",
+    "list[str]"
+  ],
+  "programmes.shortlist[].subject_requirements": [
+    "list[str]"
+  ],
+  "programmes.shortlist[].tuition_fee": [
+    "float"
+  ],
+  "programmes.shortlist[].university": [
+    "str"
+  ],
+  "programmes.shortlist[].vpd_required": [
+    "bool"
+  ],
+  "qualification.aps_required": [
+    "bool"
+  ],
+  "qualification.certificate.country": [
+    "str"
+  ],
+  "qualification.certificate.gpa_percent": [
+    "float"
+  ],
+  "qualification.certificate.subjects": [
+    "list[str]"
+  ],
+  "qualification.certificate.title": [
+    "str"
+  ],
+  "qualification.certificate.year": [
+    "int"
+  ],
+  "qualification.date_checked": [
+    "str"
+  ],
+  "qualification.explanation": [
+    "str"
+  ],
+  "qualification.explanation_cites": [
+    "list[]"
+  ],
+  "qualification.explanation_status": [
+    "str"
+  ],
+  "qualification.hzb_category": [
+    "str"
+  ],
+  "qualification.notes": [
+    "str"
+  ],
+  "qualification.pathway": [
+    "str"
+  ],
+  "qualification.reading.cited_rules": [
+    "list[]"
+  ],
+  "qualification.reading.confidence": [
+    "float"
+  ],
+  "qualification.reading.confirmed": [
+    "bool"
+  ],
+  "qualification.reading.findings": [
+    "list[]"
+  ],
+  "qualification.reading.needs_human": [
+    "bool"
+  ],
+  "qualification.reading.ok": [
+    "bool"
+  ],
+  "qualification.reading.proposed": [
+    "object{}"
+  ],
+  "qualification.reading.provenance.ai_findings": [
+    "int"
+  ],
+  "qualification.reading.provenance.fallback": [
+    "bool"
+  ],
+  "qualification.reading.provenance.floor_findings": [
+    "int"
+  ],
+  "qualification.reading.provenance.latency_ms": [
+    "float"
+  ],
+  "qualification.reading.provenance.model": [
+    "str"
+  ],
+  "qualification.reading.provenance.prompt_version": [
+    "str"
+  ],
+  "qualification.reading.provenance.reader": [
+    "str"
+  ],
+  "qualification.reading.reader": [
+    "str"
+  ],
+  "qualification.reading.reason": [
+    "str"
+  ],
+  "qualification.reading.uncited": [
+    "list[]"
+  ],
+  "qualification.rule_id": [
+    "str"
+  ],
+  "qualification.rule_illustrative": [
+    "bool"
+  ],
+  "qualification.rule_source": [
+    "str"
+  ],
+  "qualification.rule_source_date": [
+    "str"
+  ],
+  "qualification.rules_version": [
+    "str"
+  ],
+  "qualification.source": [
+    "str"
+  ],
+  "residence.anmeldung.certificate": [
+    "str"
+  ],
+  "residence.anmeldung.issued_at": [
+    "str"
+  ],
+  "residence.anmeldung.office": [
+    "str"
+  ],
+  "residence.anmeldung.registration_date": [
+    "str"
+  ],
+  "residence.permit.appointment": [
+    "str"
+  ],
+  "residence.permit.docs": [
+    "list[str]"
+  ],
+  "residence.permit.issued_at": [
+    "str"
+  ],
+  "residence.permit.permit_id": [
+    "str"
+  ],
+  "residence.permit.permit_status": [
+    "str"
+  ],
+  "residence.permit.renewal_due": [
+    "str"
+  ],
+  "residence.permit.status": [
+    "str"
+  ],
+  "residence.permit.valid_years": [
+    "int"
+  ],
+  "route.confirmed.approval_id": [
+    "str"
+  ],
+  "route.confirmed.reason": [
+    "str"
+  ],
+  "route.confirmed.route": [
+    "str"
+  ],
+  "route.confirmed.source": [
+    "str"
+  ],
+  "route.confirmed.verdict": [
+    "str"
+  ],
+  "route.proposal.alternatives": [
+    "list[]"
+  ],
+  "route.proposal.application_route": [
+    "str"
+  ],
+  "route.proposal.conditions": [
+    "list[]"
+  ],
+  "route.proposal.confidence": [
+    "str"
+  ],
+  "route.proposal.explanation": [
+    "str"
+  ],
+  "route.proposal.explanation_cites": [
+    "list[]"
+  ],
+  "route.proposal.explanation_status": [
+    "str"
+  ],
+  "route.proposal.procedure": [
+    "null"
+  ],
+  "route.proposal.reason": [
+    "str"
+  ],
+  "route.proposal.rule_id": [
+    "str"
+  ],
+  "route.proposal.source": [
+    "str"
+  ],
+  "route.proposal.source_date": [
+    "str"
+  ],
+  "route.proposal.supporting_documents": [
+    "list[str]"
+  ],
+  "route.proposal.verdict": [
+    "str"
+  ],
+  "route.route": [
+    "str"
+  ],
+  "status": [
+    "str"
+  ],
+  "student.birthdate": [
+    "str"
+  ],
+  "student.education_country": [
+    "str"
+  ],
+  "student.email": [
+    "str"
+  ],
+  "student.english_level": [
+    "str"
+  ],
+  "student.full_name": [
+    "str"
+  ],
+  "student.german_level": [
+    "str"
+  ],
+  "student.german_test": [
+    "str"
+  ],
+  "student.gpa_percent": [
+    "float"
+  ],
+  "student.nationality": [
+    "str"
+  ],
+  "student.residence_country": [
+    "str"
+  ],
+  "student.student_id": [
+    "str"
+  ],
+  "submissions.portal.approval_id": [
+    "str"
+  ],
+  "submissions.portal.status": [
+    "str"
+  ],
+  "submissions.portal.submission_id": [
+    "str"
+  ],
+  "submissions.portal.vpd_used": [
+    "str"
+  ],
+  "submissions.ua.approval_id": [
+    "str"
+  ],
+  "submissions.ua.status": [
+    "str"
+  ],
+  "submissions.ua.submitted_at": [
+    "str"
+  ],
+  "submissions.ua.uni_assist_id": [
+    "str"
+  ],
+  "tickets": [
+    "list[]"
+  ],
+  "travel.arrival_date": [
+    "str"
+  ],
+  "travel.itinerary.booked": [
+    "bool"
+  ],
+  "travel.itinerary.flights": [
+    "list[str]"
+  ],
+  "travel.itinerary.notes": [
+    "str"
+  ],
+  "travel.itinerary.temp_stay": [
+    "str"
+  ],
+  "travel.voice.advisory": [
+    "bool"
+  ],
+  "travel.voice.confidence": [
+    "float"
+  ],
+  "travel.voice.confirmed": [
+    "bool"
+  ],
+  "travel.voice.explanation": [
+    "str"
+  ],
+  "travel.voice.explanation_cites": [
+    "list[]"
+  ],
+  "travel.voice.explanation_status": [
+    "str"
+  ],
+  "travel.voice.mode": [
+    "str"
+  ],
+  "travel.voice.needs_human": [
+    "bool"
+  ],
+  "travel.voice.notes": [
+    "list[]"
+  ],
+  "travel.voice.prompt_version": [
+    "str"
+  ],
+  "travel.voice.provenance.ai_findings": [
+    "int"
+  ],
+  "travel.voice.provenance.fallback": [
+    "bool"
+  ],
+  "travel.voice.provenance.floor_findings": [
+    "int"
+  ],
+  "travel.voice.provenance.latency_ms": [
+    "float"
+  ],
+  "travel.voice.provenance.model": [
+    "str"
+  ],
+  "travel.voice.provenance.prompt_version": [
+    "str"
+  ],
+  "travel.voice.provenance.reader": [
+    "str"
+  ],
+  "travel.voice.reader": [
+    "str"
+  ],
+  "travel.voice.reason": [
+    "str"
+  ],
+  "travel.voice.receipt_id": [
+    "str"
+  ],
+  "travel.voice.uncited": [
+    "list[]"
+  ],
+  "university": [
+    "str"
+  ],
+  "updated_at": [
+    "str"
+  ],
+  "version": [
+    "int"
+  ],
+  "visa.appointment_date": [
+    "str"
+  ],
+  "visa.booking": [
+    "str"
+  ],
+  "visa.case_id": [
+    "str"
+  ],
+  "visa.checklist_version": [
+    "str"
+  ],
+  "visa.expiry": [
+    "str"
+  ],
+  "visa.mission": [
+    "str"
+  ],
+  "visa.mission_entry": [
+    "str"
+  ],
+  "visa.mission_explanation": [
+    "str"
+  ],
+  "visa.mission_explanation_status": [
+    "str"
+  ],
+  "visa.refusal_class": [
+    "str"
+  ],
+  "visa.route": [
+    "str"
+  ],
+  "visa.status": [
+    "str"
+  ]
+}

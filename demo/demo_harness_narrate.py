@@ -91,7 +91,7 @@ for e in [e for e in c.events if e.event in ("payment.confirmed", "finance.confi
     b = e.data["basis"]["narration"]
     print(f"  {e.event:18s} basis.narration = reader={b['reader']} status={b['explanation_status']} cited={b['cited']} prompt={b['prompt_version']}")
 print(f"  payments.executed[-1] keys: {sorted(c.payments.executed[-1])}  (no narration inside the receipt list)")
-print(f"  payments.voice.explanation_status={c.payments.voice['explanation_status']} advisory={c.payments.voice['advisory']} confirmed={c.payments.voice['confirmed']}")
+print(f"  payments.voice.explanation_status={c.payments.voice.explanation_status} advisory={c.payments.voice.advisory} confirmed={c.payments.voice.confirmed}")
 try:
     cases.apply(CaseMutation(case_id=cid, actor=owner, kind=MutationKind.PATCH, event="case.noted",
                              patch={"payments.voice": {**c.payments.voice, "confirmed": True}}, expected_version=c.version))

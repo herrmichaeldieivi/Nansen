@@ -21,9 +21,11 @@ class PlatformService(ServiceBase):
                 "deadlines_open": [d for d in c.deadlines if isinstance(d, dict) and not d.get("completed")][:8],
                 "approvals_pending": [{"approval_id": a.approval_id, "scope": a.scope, "requested_at": a.requested_at}
                                       for a in c.approvals if a.status == ApprovalStatus.PENDING],
-                "payments_prepared": [{"purpose": p.get("purpose"), "prepared_at": p.get("prepared_at", "")} for p in c.payments.prepared
-                                      if isinstance(p, dict) and p.get("status") == "PREPARED"
-                                      and not any(x.get("purpose") == p.get("purpose") for x in c.payments.executed if isinstance(x, dict))],
+                "payments_prepared": [{"purpose": p.purpose,
+                                       "prepared_at": p.prepared_at.isoformat() if p.prepared_at else ""}
+                                      for p in c.payments.prepared
+                                      if p.status == "PREPARED"
+                                      and not any(x.purpose == p.purpose for x in c.payments.executed)],
                 "deadline_missed": next((d.get("type") for d in c.deadlines if isinstance(d, dict) and not d.get("completed")
                                          and today and str(d.get("due_date", "9999")) < today[:10]), None) if today else None,
                 "tickets_open": len([t for t in c.tickets if isinstance(t, dict) and t.get("status", "OPEN") == "OPEN"])}

@@ -147,7 +147,8 @@ def test_cover_counts_visa_units():
 
 def test_cover_counts_payment_units():
     c = ApplicationCase(case_id="CASE-UNIT-P", student={"full_name": "P"},
-                        payments={"executed": [{"purpose": "A"}, {"purpose": "B"}]},
+                        payments={"executed": [{"purpose": "A", "amount": 0},
+                                               {"purpose": "B", "amount": 0}]},
                         approvals=[exec_approval("payment.execute")])
     assert "R-COVER" in [v["rule"] for v in check_all(c)]
 
@@ -231,8 +232,8 @@ def test_ledger_rewrite_executed_blocked():
     app = ApplicationService(cases)
     prep = app.prepare_payment(cid, "VISA_FEE")["prep"]
     out = app.execute_payment(cid, prep["prep_id"], lambda ap: owner)
-    forged_ex = [{**out["case"].payments.executed[0], "amount": 7.5}]
-    forged_prep = [{**p, "amount": 7.5} for p in out["case"].payments.prepared]
+    forged_ex = [{**out["case"].payments.executed[0].model_dump(), "amount": 7.5}]
+    forged_prep = [{**p.model_dump(), "amount": 7.5} for p in out["case"].payments.prepared]
     with pytest.raises(SpineRejected) as e:
         attempt(cases, cid, {"payments.executed": forged_ex,
                              "payments.prepared": forged_prep}, actor="svc:test")

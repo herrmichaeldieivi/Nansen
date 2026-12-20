@@ -167,7 +167,7 @@ def test_approval_drift_invalidates_with_delta():
     with pytest.raises(SpineRejected) as e:
         cases.apply(CaseMutation(case_id=cid, actor="svc:test", kind=MutationKind.EXECUTE,
                                  op="payment.execute", event="payment.confirmed",
-                                 patch={"payments.executed": [{"purpose": "VISA_FEE"}]},
+                                 patch={"payments.executed": [{"purpose": "VISA_FEE", "amount": 0}]},
                                  transient={"transaction_id": "TX"},
                                  approval_id=ap.approval_id,
                                  expected_version=cases.get(cid).version))
@@ -206,7 +206,7 @@ def test_policy_change_invalidates_approval():
             cases.apply(CaseMutation(
                 case_id=cid, actor="svc:test", kind=MutationKind.EXECUTE,
                 op="payment.execute", event="payment.confirmed",
-                patch={"payments.executed": [{"purpose": "VISA_FEE"}]},
+                patch={"payments.executed": [{"purpose": "VISA_FEE", "amount": 0}]},
                 transient={"transaction_id": "TX"}, approval_id=ap.approval_id,
                 expected_version=cases.get(cid).version))
     finally:

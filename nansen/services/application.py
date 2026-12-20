@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from ..agents.application import PaymentAgent
 from ..core.case import MutationKind
 from ..core.failures import classify_rejection
+from ..core.types import Money
 from . import ServiceBase
 
 
@@ -39,10 +40,10 @@ class ApplicationService(ServiceBase):
         case = self.cases.get(case_id)
         purpose = purpose.upper()
         from datetime import datetime as _dt, timezone as _tz
+        major = float(amount if amount is not None else PaymentAgent.fee_default(purpose))
         prep = {"prep_id": _uuid.uuid4().hex[:8],
                 "purpose": purpose,
-                "amount": float(amount if amount is not None
-                                else PaymentAgent.fee_default(purpose)),
+                "amount": Money.from_major(major).model_dump(),
                 "status": "PREPARED", "prepared_at": _dt.now(_tz.utc).isoformat()}
         out = self._apply(case_id, "payment.prepared",
                            {"payments.prepared": [*case.payments.prepared, prep]})
@@ -51,49 +52,51 @@ class ApplicationService(ServiceBase):
     def execute_payment(self, case_id: str, prep_id: str, approver,
                         simulate: str = "success") -> dict:
         case = self.cases.get(case_id)
-        prep = next((p for p in case.payments.prepared
-                     if isinstance(p, dict) and p.get("prep_id") == prep_id), None)
+        prep = next((p for p in case.payments.prepared if p.prep_id == prep_id), None)
         if prep is None:
             return {"ok": False, "error": f"unknown preparation '{prep_id}'"}
-        if prep.get("status") == "EXECUTED":
+        if prep.status == "EXECUTED":
             return {"ok": False, "error": "preparation already executed"}
-        bound = {"payments.prepared": case.payments.prepared}
+        bound = {"payments.prepared": [p.model_dump() for p in case.payments.prepared]}
 
         def _exec(approval_id: str) -> dict:
             res = self._run("PaymentAgent", case_id,
-                             {"purpose": prep["purpose"], "amount": prep["amount"],
+                             {"purpose": prep.purpose, "amount": float(prep.amount.amount),
                               "simulate": simulate})
             if not res.success:
                 return {"ok": False, "error": res.summary, "data": res.data,
                         "approval_id": approval_id, "case": self.cases.get(case_id),
                         "note": "gateway failed; approval stands, retry allowed"}
             cur = self.cases.get(case_id)
-            prepared = [{**p, "status": "EXECUTED"} if p.get("prep_id") == prep_id else p
+            prepared = [{**p.model_dump(), "status": "EXECUTED"}
+                        if p.prep_id == prep_id else p.model_dump()
                         for p in cur.payments.prepared]
             receipt = {k: v for k, v in res.data.items() if k != "narration"}
+            receipt["prepared_id"] = prep_id
             patch = {"payments.prepared": prepared,
-                     "payments.executed": [*cur.payments.executed, receipt]}
+                     "payments.executed": [*[e.model_dump() for e in cur.payments.executed],
+                                           receipt]}
             if res.data.get("narration"):
                 patch["payments.voice"] = {**res.data["narration"], "transaction_id": receipt.get("transaction_id")}
-            if prep["purpose"] == "SEMESTER_FEE":
+            if prep.purpose == "SEMESTER_FEE":
                 patch["enrolment.semester_fee_tx"] = res.data["transaction_id"]
             out = self._apply(case_id, "payment.confirmed", patch, transient=res.data,
                                kind=MutationKind.EXECUTE, op="payment.execute",
                                approval_id=approval_id, basis={"prep_id": prep_id})
-            if prep["purpose"] == "SEMESTER_FEE":
+            if prep.purpose == "SEMESTER_FEE":
                 self._apply(case_id, "payment.semester_fee", {})
             return {"ok": True, "case": self.cases.get(case_id), "receipt": res.data,
                     "approval_id": approval_id}
 
         return self._gated(case_id, "PAYMENT", "payment.execute",
-                            f"Pay {prep['purpose']} €{prep['amount']:.2f}", bound,
-                            approver, _exec)
+                            f"Pay {prep.purpose} {prep.amount.format()}",
+                            bound, approver, _exec)
 
     def submit_uniassist(self, case_id: str, approver) -> dict:
         case = self.cases.get(case_id)
         fees = [e for e in case.payments.executed
-                if isinstance(e, dict) and e.get("purpose") in ("UNI_ASSIST_FEE", "VPD_FEE")
-                and e.get("status") == "CONFIRMED"]
+                if e.purpose in ("UNI_ASSIST_FEE", "VPD_FEE")
+                and e.status == "CONFIRMED"]
         if not fees:
             return {"ok": False, "error": "uni-assist fee must be executed first"}
         bound = {"route.route": case.route.route,

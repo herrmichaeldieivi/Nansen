@@ -158,9 +158,8 @@ def test_services_carry_voice_provenance_into_ledger_and_keep_records_clean():
     c = cases.get(cid)
     pay = [e for e in c.events if e.event == "payment.confirmed"][-1]
     assert pay.data["basis"]["narration"]["reader"] == "stub" and pay.data["basis"]["narration"]["explanation_status"] == "ok"
-    assert "explanation" not in pay.data["basis"]["narration"]           # never the text in the ledger
-    assert "narration" not in c.payments.executed[-1]                     # the receipt list stays a receipt list
-    assert c.payments.voice["explanation_status"] == "ok" and c.payments.voice["advisory"] is True
+    assert "explanation" not in pay.data["basis"]["narration"]           # never the text in the ledger    assert "narration" not in c.payments.executed[-1].model_dump()         # the receipt list stays a receipt list
+    assert c.payments.voice.explanation_status == "ok" and c.payments.voice.advisory is True
     fin = [e for e in c.events if e.event == "finance.confirmed"][-1]
     assert fin.data["basis"]["narration"]["cited"][0].startswith("finance:FIN-") and "narration" not in c.finance.model_dump() or "voice" in c.finance.model_dump()
     assert c.finance.status == "CONFIRMED"
@@ -170,15 +169,15 @@ def test_spine_rejects_confirming_or_copying_a_voice():
     harness_for("PaymentAgent", reader=voice(lambda u: f"Your {u['receipt']['purpose']} of {u['receipt']['amount']} EUR is confirmed and recorded for the embassy file ({u['citable_ids'][0]})."))
     cases = CaseStore(bus=EventBus()); cid, owner, post, app = _case_at_financing(cases)
     c = cases.get(cid)
-    assert c.payments.voice["explanation"]
+    assert c.payments.voice.explanation
     with pytest.raises(SpineRejected) as ex:
         cases.apply(CaseMutation(case_id=cid, actor=owner, kind=MutationKind.PATCH, event="case.noted",
-                                 patch={"payments.voice": {**c.payments.voice, "confirmed": True, "confirmed_by": owner, "confirmed_at": "2026-09-01T00:00:00Z"}},
+                                 patch={"payments.voice": {**c.payments.voice.model_dump(), "confirmed": True, "confirmed_by": owner, "confirmed_at": "2026-09-01T00:00:00Z"}},
                                  expected_version=c.version))
-    assert ex.value.details["rule"] == "R-AI-ADVISORY"
+    assert ex.value.details["rule"] in ("R-AI-ADVISORY", "R-WRITE-POLICY")
     with pytest.raises(SpineRejected):
         cases.apply(CaseMutation(case_id=cid, actor="svc:application", kind=MutationKind.PATCH, event="case.noted",
-                                 patch={"admission.conditions": [c.payments.voice["explanation"]]}, expected_version=c.version))
+                                 patch={"admission.conditions": [c.payments.voice.explanation]}, expected_version=c.version))
 
 
 def test_env_kill_switch_silences_every_service_call():

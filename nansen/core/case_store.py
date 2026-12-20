@@ -27,6 +27,7 @@ from .invariants import (check_actor, check_ai_advisory, check_all, check_transi
                          commitment_units)
 from .clock import iso_now
 from .store import StoreCorruptError
+from .migrations import upgrade
 from .lifecycle import merge_facts, step
 from .policy import SCOPE_POLICIES, policy_versions
 from .write_policy import check_write_policy
@@ -48,6 +49,22 @@ class ApplyResult(BaseModel):
     duplicate: bool = False
     moved: bool = False
     transition: dict = {}
+
+
+def _jsonable(value: Any) -> Any:
+    """Normalise typed values to JSON-safe primitives for hashing/drift.
+
+    An approval may be minted with model objects (services and tests both do);
+    binding them as objects would make ``approval_hash`` depend on ``repr`` and
+    drift comparison would never match the dumped case.
+    """
+    if isinstance(value, BaseModel):
+        return value.model_dump(mode="json")
+    if isinstance(value, list):
+        return [_jsonable(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _jsonable(v) for k, v in value.items()}
+    return value
 
 
 def _get_path(obj: dict, path: str, default: Any = None) -> Any:
@@ -73,25 +90,23 @@ def _set_path(obj: dict, path: str, value: Any) -> None:
 def case_facts(case: ApplicationCase) -> dict[str, Any]:
     """Flatten case sections into the keys lifecycle gates require."""
     c = case
-    txs = [t.get("transaction_id") for t in c.payments.executed
-           if isinstance(t, dict) and t.get("transaction_id")]
+    txs = [t.transaction_id for t in c.payments.executed if t.transaction_id]
     sem = [t for t in c.payments.executed
-           if isinstance(t, dict) and t.get("purpose") == "SEMESTER_FEE"
-           and t.get("status") == "CONFIRMED"]
+           if t.purpose == "SEMESTER_FEE" and t.status == "CONFIRMED"]
     return {
         "full_name": c.student.full_name, "nationality": c.student.nationality,
         "residence_country": c.student.residence_country,
         "hzb_category": c.qualification.hzb_category,
         "route": (c.route.confirmed or {}).get("route", "") if isinstance(c.route.confirmed, dict) else "",
         "programmes": c.programmes.shortlist,
-        "required_docs": c.documents.checklist.get("required", []),
-        "qc_status": c.documents.qc.get("qc_status", c.documents.qc.get("status", "")),
-        "preflight_passed": c.documents.preflight.get("passed", False),
+        "required_docs": c.documents.checklist.required,
+        "qc_status": c.documents.qc.status.value,
+        "preflight_passed": c.documents.preflight.passed,
         "transaction_id": txs[-1] if txs else "",
         "uni_assist_id": c.submissions.ua.get("uni_assist_id", ""),
         "submission_id": c.submissions.portal.get("submission_id", ""),
         "ua_status": c.submissions.ua.get("status", ""),
-        "vpd_id": c.documents.vpd.get("vpd_id", ""),
+        "vpd_id": c.documents.vpd.vpd_id,
         "finance_status": c.finance.status,
         "mission": c.visa.mission,
         "appointment_date": c.visa.appointment_date,
@@ -133,8 +148,8 @@ class CaseStore:
                 f"refusing to load corrupt case store at {path}: cases must be an object")
         for cid, raw in (blob.get("cases") or {}).items():
             try:
-                self.cases[cid] = ApplicationCase.model_validate(raw)
-            except ValidationError as e:
+                self.cases[cid] = ApplicationCase.model_validate(upgrade(raw))
+            except (ValidationError, ValueError) as e:
                 raise StoreCorruptError(
                     f"refusing to load corrupt case store at {path}: case {cid}: {e}") from e
             self._case_locks[cid] = threading.RLock()
@@ -345,9 +360,10 @@ class CaseStore:
             raise SpineRejected("APPROVAL", f"'{op}' is not a gated op", {"gated": sorted(GATED_OPS)})
         case = self.get(case_id)
         bound_policy = {k: policy_versions().get(k, "?") for k in SCOPE_POLICIES.get(scope, [])}
+        safe_paths = _jsonable(dict(bound_paths))
         ap = Approval(approval_id=_uid("APR-"), case_id=case_id, scope=scope, op=op,
-                      summary=summary, bound_paths=dict(bound_paths), bound_policy=bound_policy,
-                      facts_hash=approval_hash(bound_paths, bound_policy),
+                      summary=summary, bound_paths=safe_paths, bound_policy=bound_policy,
+                      facts_hash=approval_hash(safe_paths, bound_policy),
                       status=ApprovalStatus.PENDING, requested_by=actor, requested_at=_utcnow())
         self.apply(CaseMutation(case_id=case_id, actor=actor, kind=MutationKind.APPROVE,
                                 event="approval.requested",
@@ -405,7 +421,7 @@ class CaseStore:
             current = _get_path(raw, path, "<absent>")
             if current == "<absent>":  # 6.1.1: a fact absent at sign time equals a fact bound as null at mint
                 current = None
-            if json_dumps(current) != json_dumps(bound):
+            if json_dumps(current) != json_dumps(_jsonable(bound)):
                 delta.append({"path": path, "bound": bound, "current": current})
         current_pol = policy_versions()
         for name, bound_v in (ap.bound_policy or {}).items():
@@ -551,6 +567,7 @@ class CaseStore:
             _scopes = {"route.confirm": "ROUTE", "payment.execute": "PAYMENT",
                        "submission.execute": "SUBMISSION", "visa.execute": "VISA",
                        "enrolment.execute": "ENROLMENT"}
+            raw = upgrade(raw)
             _provisional = ApplicationCase.model_validate(raw)
             _minted = []
             for _op, _n in commitment_units(_provisional).items():

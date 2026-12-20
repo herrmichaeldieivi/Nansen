@@ -159,8 +159,8 @@ def test_full_journey_by_stop_cards_reaches_active_student_with_clean_invariants
     assert case.status == "ACTIVE_STUDENT" and check_all(case) == [] and cases.consistency_scan()["clean"]
     assert [a.scope for a in case.approvals] == ["ROUTE", "PAYMENT", "SUBMISSION", "SUBMISSION", "VISA", "PAYMENT", "VISA", "PAYMENT", "ENROLMENT"]
     assert all(a.status == ApprovalStatus.EXECUTED for a in case.approvals)
-    assert [p["purpose"] for p in case.payments.executed] == ["UNI_ASSIST_FEE", "VISA_FEE", "SEMESTER_FEE"]
-    assert case.payments.executed[2]["amount"] == 358.0                                     # from money_facts, never typed by the car
+    assert [p.purpose for p in case.payments.executed] == ["UNI_ASSIST_FEE", "VISA_FEE", "SEMESTER_FEE"]
+    assert case.payments.executed[2].amount.amount_minor == 35800                                  # from money_facts, never typed by the car
 
 
 def test_every_drive_is_one_ledger_row_with_the_journey_and_policy_versions():

@@ -69,11 +69,12 @@ class Stop:
 
 
 def _fee_done(case: ApplicationCase, purpose: str) -> bool:
-    return any(isinstance(p, dict) and p.get("purpose") == purpose and p.get("status") == "CONFIRMED" for p in case.payments.executed)
+    return any(p.purpose == purpose and p.status == "CONFIRMED" for p in case.payments.executed)
 
 
-def _prep_open(case: ApplicationCase, purpose: str) -> dict | None:
-    return next((p for p in case.payments.prepared if isinstance(p, dict) and p.get("purpose") == purpose and p.get("status") != "EXECUTED"), None)
+def _prep_open(case: ApplicationCase, purpose: str) -> Any:
+    return next((p for p in case.payments.prepared
+                 if p.purpose == purpose and p.status != "EXECUTED"), None)
 
 
 def _pending_approval(case: ApplicationCase, op: str) -> Any:
@@ -142,14 +143,14 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
         return Step("EligibilityService", "confirm_route", {}, "ROUTE gate", gate="ROUTE", needs_approver=True)
 
     # ---------------- phase 2: documents ----------------
-    qc = case.documents.qc.get("qc_status") or case.documents.qc.get("status")
+    qc = case.documents.qc.status
     if s in ("ADMISSION_ROUTE_DETERMINED", "PROGRAMMES_SELECTED", "DOCUMENTS_REQUIRED", "REMEDIATION"):
-        missing = list(case.documents.checklist.get("missing") or [])
-        held = list(case.documents.checklist.get("held") or [])
+        missing = list(case.documents.checklist.missing)
+        held = list(case.documents.checklist.held)
         if inputs.get("files"):
             return Step("DocumentService", "ingest", {"files": inputs["files"]}, "vault intake (AI reads, student confirms)")
         if not case.documents.items:
-            return Step("DocumentService", "ingest", {"files": []}, "build the checklist") if not case.documents.checklist else \
+            return Step("DocumentService", "ingest", {"files": []}, "build the checklist") if not case.documents.checklist.required else \
                 Stop(UPLOAD, "Upload your documents", "The checklist is built from route + programme + country.", need=missing, next_step="DocumentService.ingest")
         if held:
             return Stop(UPLOAD, "A document is on HOLD", "The AI reading disagreed with the label; confirm or replace it.", need=held,
@@ -165,7 +166,7 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
     if s == "TRANSLATIONS_READY":
         if qc != "PASS" or not case.documents.translations:
             return Step("DocumentService", "validate", {}, "QC pass 2 (pairs included)")
-        if not case.documents.preflight.get("passed"):
+        if not case.documents.preflight.passed:
             if not _lang_ready(case):
                 return Stop(INPUT, "Language requirement not met yet", f"Status {case.language.status}: the programme needs {sel.get('language_cert_required', [])}.",
                             need=["language_profile"], next_step="EligibilityService.record_language_profile")
@@ -173,31 +174,31 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
                 prep = _prep_open(case, "UNI_ASSIST_FEE")
                 if prep is None:
                     return Step("ApplicationService", "prepare_payment", {"purpose": "UNI_ASSIST_FEE"}, "fee from money_facts")
-                return Step("ApplicationService", "execute_payment", {"prep_id": prep["prep_id"]}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
+                return Step("ApplicationService", "execute_payment", {"prep_id": prep.prep_id}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
             return Step("DocumentService", "preflight", {"today": today}, "submission preflight")
     if s == "REMEDIATION":
-        return Stop(BLOCKED, "QC failed — remediation", str(case.documents.qc.get("failure_code") or "see issues"),
-                    need=[str(i) for i in (case.documents.qc.get("issues") or [])][:6], next_step="DocumentService.ingest (replacements)")
+        return Stop(BLOCKED, "QC failed — remediation", str(case.documents.qc.failure_code or "see issues"),
+                    need=[str(i) for i in case.documents.qc.issues][:6], next_step="DocumentService.ingest (replacements)")
 
     # ---------------- phase 3: application ----------------
     if s == "APPLICATION_READY":
         if not case.deadlines and sel.get("deadline"):
             return Step("ApplicationService", "cascade", {"anchor": sel.get("international_deadline") or sel["deadline"], "stage": "application"}, "deadline cascade")
-        if sel.get("vpd_required") and case.documents.vpd.get("status") not in ("SUBMITTED", "ISSUED"):
+        if sel.get("vpd_required") and case.documents.vpd.status not in ("SUBMITTED", "ISSUED"):
             return Step("DocumentService", "vpd_request", {}, "VPD request via uni-assist")
         if route == "UNI_ASSIST":
             if not _fee_done(case, "UNI_ASSIST_FEE"):
                 prep = _prep_open(case, "UNI_ASSIST_FEE")
                 if prep is None:
                     return Step("ApplicationService", "prepare_payment", {"purpose": "UNI_ASSIST_FEE"}, "fee from money_facts")
-                return Step("ApplicationService", "execute_payment", {"prep_id": prep["prep_id"]}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
-            if not (case.documents.preflight or {}).get("passed"):  # 6.1.1
+                return Step("ApplicationService", "execute_payment", {"prep_id": prep.prep_id}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
+            if not case.documents.preflight.passed:  # 6.1.1
                 return Step("DocumentService", "preflight", {"today": today}, "submission preflight")
             return Step("ApplicationService", "submit_uniassist", {}, "SUBMISSION gate", gate="SUBMISSION", needs_approver=True)
         if route in ("DIRECT", "HOCHSCHULSTART"):
-            if sel.get("vpd_required") and case.documents.vpd.get("status") != "ISSUED":
+            if sel.get("vpd_required") and case.documents.vpd.status != "ISSUED":
                 return Stop(EXTERNAL, "Waiting for uni-assist to issue the VPD", "The portal submission needs an issued VPD.", need=["vpd.issued"])
-            if not (case.documents.preflight or {}).get("passed"):  # 6.1.1
+            if not case.documents.preflight.passed:  # 6.1.1
                 return Step("DocumentService", "preflight", {"today": today}, "submission preflight")
             return Step("ApplicationService", "submit_portal", {}, "SUBMISSION gate", gate="SUBMISSION", needs_approver=True)
         return Stop(BLOCKED, f"No submission path for route {route}", "STUDIENKOLLEG routes are handled outside the portal flow.", need=["counsellor"])
@@ -207,8 +208,8 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
                 prep = _prep_open(case, "UNI_ASSIST_FEE")
                 if prep is None:
                     return Step("ApplicationService", "prepare_payment", {"purpose": "UNI_ASSIST_FEE"}, "fee from money_facts")
-                return Step("ApplicationService", "execute_payment", {"prep_id": prep["prep_id"]}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
-            if not (case.documents.preflight or {}).get("passed"):  # 6.1.1: never mint a submission over an un-run preflight (fee first: preflight checks fee_paid)
+                return Step("ApplicationService", "execute_payment", {"prep_id": prep.prep_id}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
+            if not case.documents.preflight.passed:  # 6.1.1: never mint a submission over an un-run preflight (fee first: preflight checks fee_paid)
                 return Step("DocumentService", "preflight", {"today": today}, "submission preflight")
             return Step("ApplicationService", "submit_uniassist", {}, "SUBMISSION gate", gate="SUBMISSION", needs_approver=True)
         return Stop(EXTERNAL, "Waiting for uni-assist", "VPD requested; uni-assist answers in 4–6 weeks.", need=["uniassist.decided"],
@@ -229,8 +230,8 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
                         resume_hint="ApplicationService.record_ua_decision")
         return Stop(EXTERNAL, "Waiting for the university's decision", "", need=["admission.decided"], resume_hint="ApplicationService.record_portal_decision")
     if s == "VPD_RECEIVED":
-        pf = case.documents.preflight or {}
-        if not pf.get("passed") or not pf.get("for_university"):
+        pf = case.documents.preflight
+        if not pf.passed or not pf.for_university:
             return Step("DocumentService", "preflight", {"today": today, "for_university": True}, "university-gate preflight")
         if case.submissions.portal.get("status") in ("SUBMITTED", "CONDITIONAL", "ADMITTED"):
             return Stop(EXTERNAL, "Waiting for the university's decision", "", need=["admission.decided"])
@@ -259,7 +260,7 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
             prep = _prep_open(case, "VISA_FEE")
             if prep is None:
                 return Step("ApplicationService", "prepare_payment", {"purpose": "VISA_FEE"}, "fee from money_facts")
-            return Step("ApplicationService", "execute_payment", {"prep_id": prep["prep_id"]}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
+            return Step("ApplicationService", "execute_payment", {"prep_id": prep.prep_id}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
         if not inputs.get("visa_documents"):
             return Stop(UPLOAD, "The visa file itself", "List what you are handing the mission; the dossier is checked against its list.",
                         need=["visa_documents"], next_step="PostAdmissionService.visa_submit")
@@ -311,7 +312,7 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
                 prep = _prep_open(case, "SEMESTER_FEE")
                 if prep is None:
                     return Step("ApplicationService", "prepare_payment", {"purpose": "SEMESTER_FEE"}, "fee from money_facts")
-                return Step("ApplicationService", "execute_payment", {"prep_id": prep["prep_id"]}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
+                return Step("ApplicationService", "execute_payment", {"prep_id": prep.prep_id}, "PAYMENT gate", gate="PAYMENT", needs_approver=True)
             return Step("EnrolmentService", "confirm_enrolment", {}, "ENROLMENT gate", gate="ENROLMENT", needs_approver=True)
     if s == "ENROLMENT":
         return Step("EnrolmentService", "register_courses", {}, "semester 1")

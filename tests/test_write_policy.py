@@ -49,6 +49,7 @@ SAMPLES: dict[str, tuple[str, object]] = {
     "route.proposal": ("route.proposal", {"route": "forged"}),
     "payments.prepared": ("payments.prepared", [{"purpose": "VISA_FEE"}]),
     "payments.executed": ("payments.executed", [{"purpose": "VISA_FEE"}]),
+    "payments.voice": ("payments.voice", {"explanation": "forged"}),
     "submissions.*": ("submissions.ua", {"status": "SUBMITTED"}),
     "enrolment.matriculation_number": ("enrolment.matriculation_number", "FORGED"),
     "enrolment.semester_fee_tx": ("enrolment.semester_fee_tx", "FORGED-TX"),

@@ -164,7 +164,7 @@ class DocumentService(ServiceBase):
 
     def preflight(self, case_id: str, today: str = "", for_university: bool = False) -> dict:
         case = self.cases.get(case_id)
-        fees = [p for p in case.payments.executed if isinstance(p, dict)]
+        fees = [p for p in case.payments.executed]
         bundle = {
             "profile": {"full_name": case.student.full_name,
                         "birthdate": case.student.birthdate,
@@ -172,7 +172,7 @@ class DocumentService(ServiceBase):
             "hzb_category": case.qualification.hzb_category,
             "programme": case.programmes.selected, "route": case.route.route,
             "documents": case.documents.items, "translations": case.documents.translations,
-            "fee_paid": any(f.get("status") == "CONFIRMED" for f in fees),
+            "fee_paid": any(f.status == "CONFIRMED" for f in fees),
             "vpd_id": case.documents.vpd.get("vpd_id", ""),
             "final_deadline": case.programmes.selected.get("international_deadline", ""),
             "language": {"status": case.language.status,

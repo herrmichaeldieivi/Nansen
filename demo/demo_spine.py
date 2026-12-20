@@ -134,7 +134,7 @@ def run_saga(cases: CaseStore | None = None, verbose: bool = True):
     show("permit applied", enr.permit_apply(cid))
     show("permit issued", enr.permit_issue(cid))
     spre = app.prepare_payment(cid, "SEMESTER_FEE")["prep"]  # no explicit amount: must come from sourced money_facts
-    assert spre["amount"] == 358.0, f"sourced semester fee broke: {spre['amount']}"
+    assert spre["amount"] == {"amount_minor": 35800, "currency": "EUR"}, f"sourced semester fee broke: {spre['amount']}"
     show("execute semester fee (APPROVED)", app.execute_payment(cid, spre["prep_id"], approve))
     show("CONFIRM ENROLMENT (APPROVED)", enr.confirm_enrolment(cid, approve))
     assert cases.get(cid).enrolment.matriculation_number, "admission is not enrolment"
@@ -205,7 +205,8 @@ def run_saga(cases: CaseStore | None = None, verbose: bool = True):
                       lambda: cases.apply(CaseMutation(
                           case_id=drift, actor="svc:application", kind=MutationKind.EXECUTE,
                           op="payment.execute", event="payment.confirmed",
-                          patch={"payments.executed": [{"purpose": "VISA_FEE"}]},
+                          patch={"payments.executed": [{"purpose": "VISA_FEE",
+                                                        "amount": {"amount_minor": 7500, "currency": "EUR"}}]},
                           transient={"transaction_id": "TX-DRIFT"},
                           approval_id=ap.approval_id,
                           expected_version=cases.get(drift).version)), "APPROVAL")
@@ -231,7 +232,8 @@ def run_saga(cases: CaseStore | None = None, verbose: bool = True):
                        lambda: cases.apply(CaseMutation(
                            case_id=pol, actor="svc:application", kind=MutationKind.EXECUTE,
                            op="payment.execute", event="payment.confirmed",
-                           patch={"payments.executed": [{"purpose": "VISA_FEE"}]},
+                           patch={"payments.executed": [{"purpose": "VISA_FEE",
+                                                         "amount": {"amount_minor": 7500, "currency": "EUR"}}]},
                            transient={"transaction_id": "TX-POL"},
                            approval_id=ap2.approval_id,
                            expected_version=cases.get(pol).version)), "APPROVAL")

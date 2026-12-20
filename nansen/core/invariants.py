@@ -9,6 +9,8 @@ from __future__ import annotations
 from datetime import date
 from typing import Callable
 
+from pydantic import BaseModel
+
 from .case import ApplicationCase, ApprovalStatus, MutationKind
 from .clock import today as clock_today
 from .lifecycle import STATES
@@ -47,11 +49,11 @@ def _r_submit_gate(c: ApplicationCase) -> str | None:
         return "submission requires a human-confirmed route"
     if not c.programmes.selected.get("programme_id"):
         return "submission requires a selected programme"
-    if (c.documents.qc.get("status") or c.documents.qc.get("qc_status")) != "PASS":
+    if c.documents.qc.status != "PASS":
         return "submission requires QC PASS on documents"
-    if not c.documents.preflight.get("passed"):
+    if not c.documents.preflight.passed:
         return "submission requires a passed preflight"
-    if c.programmes.selected.get("vpd_required") and c.documents.vpd.get("status") != "ISSUED":
+    if c.programmes.selected.get("vpd_required") and c.documents.vpd.status != "ISSUED":
         # portal submission may carry the VPD itself; ua submission without VPD is fine pre-issue
         if c.submissions.portal.get("status") in _SUBMITTED:
             return "portal submission requires an issued VPD for this programme"
@@ -67,10 +69,10 @@ def _r_route_gate(c: ApplicationCase) -> str | None:
 def _r_vpd_use(c: ApplicationCase) -> str | None:
     if c.submissions.portal.get("vpd_used"):
         vpd = c.documents.vpd
-        if vpd.get("status") != "ISSUED":
+        if vpd.status != "ISSUED":
             return "portal submission references a VPD that was never issued"
         try:
-            if vpd.get("expiry") and date.fromisoformat(vpd["expiry"]) < clock_today():
+            if vpd.expiry and date.fromisoformat(vpd.expiry) < clock_today():
                 return "VPD expired (valid 1 year)"
         except ValueError:
             return "VPD expiry unparseable"
@@ -97,22 +99,39 @@ def _r_adm_neq_enr(c: ApplicationCase) -> str | None:
 
 
 def _r_payment_match(c: ApplicationCase) -> str | None:
+    """One executed payment per prepared intent, matched by `prepared_id`.
+
+    Purpose-and-amount matching (WS4 replaced it) let two distinct intents of the
+    same purpose cover one payment, and float equality decided legality.
+    """
+    prepared_ids = {p.prep_id for p in c.payments.prepared if p.prep_id}
+    seen: set[str] = set()
     for ex in c.payments.executed:
-        if not isinstance(ex, dict):
+        prep_id = ex.prepared_id
+        if prep_id:
+            if prep_id not in prepared_ids:
+                return (f"executed payment {ex.transaction_id or ex.purpose} "
+                        f"references unknown preparation '{prep_id}'")
+            if prep_id in seen:
+                return f"preparation '{prep_id}' was executed more than once"
+            seen.add(prep_id)
             continue
+        # Legacy rows written before `prepared_id` existed: fall back to a
+        # purpose+amount match, but only against an intent not already consumed.
         match = [p for p in c.payments.prepared
-                 if isinstance(p, dict) and p.get("purpose") == ex.get("purpose")
-                 and float(p.get("amount", -1)) == float(ex.get("amount", -2))]
+                 if p.purpose == ex.purpose and p.amount == ex.amount
+                 and p.prep_id not in seen]
         if not match:
-            return f"executed payment {ex.get('purpose')} €{ex.get('amount')} has no matching preparation"
+            return (f"executed payment {ex.purpose} {ex.amount} has no matching preparation")
+        seen.add(match[0].prep_id)
     return None
 
 
 def _r_fee_before_ua_review(c: ApplicationCase) -> str | None:
     if c.submissions.ua.get("status") in _UA_ADVANCED:
         fees = [e for e in c.payments.executed
-                if isinstance(e, dict) and e.get("purpose") in ("UNI_ASSIST_FEE", "VPD_FEE")
-                and e.get("status") == "CONFIRMED"]
+                if e.purpose in ("UNI_ASSIST_FEE", "VPD_FEE")
+                and e.status == "CONFIRMED"]
         if not fees:
             return "uni-assist review requires a confirmed fee payment"
     return None
@@ -129,7 +148,7 @@ def commitment_units(c: ApplicationCase) -> dict[str, int]:
              "visa.execute": 0, "enrolment.execute": 0}
     if c.route.confirmed:
         units["route.confirm"] = 1
-    units["payment.execute"] = len([e for e in c.payments.executed if isinstance(e, dict)])
+    units["payment.execute"] = len(c.payments.executed)
     if (c.submissions.ua or {}).get("status") in _UA_SUBMITTED:
         units["submission.execute"] += 1
     if (c.submissions.portal or {}).get("status") in _SUBMITTED:
@@ -556,6 +575,8 @@ def check_ai_advisory(case: ApplicationCase, candidate: ApplicationCase, mut) ->
     # confirmed, and its explanation text can never appear as a fact anywhere else on the case.
     for label, get_v in _VOICES:
         v = get_v(candidate)
+        if isinstance(v, BaseModel):
+            v = v.model_dump()
         if not isinstance(v, dict) or not v:
             continue
         if v.get("confirmed"):
