@@ -1,8 +1,8 @@
 {
-  "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
-  "schema_version": 3,
+  "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
+  "schema_version": 4,
   "student": {
-    "student_id": "STU-A62065EB",
+    "student_id": "STU-98197FFD",
     "full_name": "Layla Haddad",
     "nationality": "Syrian",
     "residence_country": "Jordan",
@@ -32,7 +32,7 @@
     "hzb_category": "SUBJECT_RESTRICTED",
     "pathway": "Al-Shahada Al-Thanawiyya: subject-restricted HZB if \u00e2\u2030\u00a570% + subject match; otherwise Studienkolleg.",
     "aps_required": false,
-    "date_checked": "2026-12-20T17:05:20.545396+00:00",
+    "date_checked": "2026-12-20T17:40:22.010358+00:00",
     "notes": "",
     "source": "",
     "rule_id": "SY-THAN",
@@ -400,23 +400,23 @@
       "verdict": "DIRECT_SUBJECT_RESTRICTED",
       "reason": "HZB SUBJECT_RESTRICTED assessed; programme route resolves to UNI_ASSIST.",
       "source": "prior QualificationAgent assessment",
-      "approval_id": "APR-D061E3EB"
+      "approval_id": "APR-8DDBC0DD"
     },
     "route": "UNI_ASSIST"
   },
   "documents": {
     "items": [
       {
-        "document_id": "545f8b2e",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "document_id": "d2dedf10",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "type": "Passport",
         "original_language": "en",
-        "file_url": "vault://CASE-8b267f5e42df9db2546d2aefb532b45a/ca0666f4871df9c9.pdf",
+        "file_url": "vault://CASE-361fd9184bf7558e3cb130e3adca9cb5/ca0666f4871df9c9.pdf",
         "checksum": "ca0666f4871df9c9",
         "certified": true,
         "status": "VALIDATED",
         "needs_translation": false,
-        "upload_date": "2026-12-20T17:05:20.672334+00:00",
+        "upload_date": "2026-12-20T17:40:22.132934+00:00",
         "client_ref": "file-0",
         "content": "scan-Passport",
         "translation_id": "",
@@ -437,19 +437,19 @@
         "qc_findings": []
       },
       {
-        "document_id": "90a4c14c",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "document_id": "26f83e52",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "type": "DegreeCertificate",
         "original_language": "ar",
-        "file_url": "vault://CASE-8b267f5e42df9db2546d2aefb532b45a/c28169695d595328.pdf",
+        "file_url": "vault://CASE-361fd9184bf7558e3cb130e3adca9cb5/c28169695d595328.pdf",
         "checksum": "c28169695d595328",
         "certified": false,
         "status": "VALIDATED",
         "needs_translation": true,
-        "upload_date": "2026-12-20T17:05:20.672444+00:00",
+        "upload_date": "2026-12-20T17:40:22.133019+00:00",
         "client_ref": "file-1",
         "content": "scan-DegreeCertificate",
-        "translation_id": "a13b980d",
+        "translation_id": "be6b5285",
         "verification_notes": "QC pass",
         "superseded_at": "",
         "holder_name": "",
@@ -467,19 +467,19 @@
         "qc_findings": []
       },
       {
-        "document_id": "48bdd4ae",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "document_id": "8b345099",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "type": "Transcript",
         "original_language": "ar",
-        "file_url": "vault://CASE-8b267f5e42df9db2546d2aefb532b45a/560db1af9008494f.pdf",
+        "file_url": "vault://CASE-361fd9184bf7558e3cb130e3adca9cb5/560db1af9008494f.pdf",
         "checksum": "560db1af9008494f",
         "certified": false,
         "status": "VALIDATED",
         "needs_translation": true,
-        "upload_date": "2026-12-20T17:05:20.672514+00:00",
+        "upload_date": "2026-12-20T17:40:22.133068+00:00",
         "client_ref": "file-2",
         "content": "scan-Transcript",
-        "translation_id": "b320ab06",
+        "translation_id": "047df824",
         "verification_notes": "QC pass",
         "superseded_at": "",
         "holder_name": "",
@@ -497,16 +497,16 @@
         "qc_findings": []
       },
       {
-        "document_id": "e00389d4",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "document_id": "28fb8bbd",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "type": "LanguageCertificate",
         "original_language": "en",
-        "file_url": "vault://CASE-8b267f5e42df9db2546d2aefb532b45a/5040a094225ccc3c.pdf",
+        "file_url": "vault://CASE-361fd9184bf7558e3cb130e3adca9cb5/5040a094225ccc3c.pdf",
         "checksum": "5040a094225ccc3c",
         "certified": false,
         "status": "VALIDATED",
         "needs_translation": false,
-        "upload_date": "2026-12-20T17:05:20.672566+00:00",
+        "upload_date": "2026-12-20T17:40:22.133113+00:00",
         "client_ref": "file-3",
         "content": "scan-LanguageCertificate",
         "translation_id": "",
@@ -527,16 +527,16 @@
         "qc_findings": []
       },
       {
-        "document_id": "c9fe1990",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "document_id": "fd961609",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "type": "CV",
         "original_language": "en",
-        "file_url": "vault://CASE-8b267f5e42df9db2546d2aefb532b45a/bfec744f85bbcc0b.pdf",
+        "file_url": "vault://CASE-361fd9184bf7558e3cb130e3adca9cb5/bfec744f85bbcc0b.pdf",
         "checksum": "bfec744f85bbcc0b",
         "certified": false,
         "status": "VALIDATED",
         "needs_translation": false,
-        "upload_date": "2026-12-20T17:05:20.672611+00:00",
+        "upload_date": "2026-12-20T17:40:22.133159+00:00",
         "client_ref": "file-4",
         "content": "scan-CV",
         "translation_id": "",
@@ -557,19 +557,19 @@
         "qc_findings": []
       },
       {
-        "document_id": "3da79978",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "document_id": "27ee05ec",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "type": "School recognition evidence",
         "original_language": "ar",
-        "file_url": "vault://CASE-8b267f5e42df9db2546d2aefb532b45a/f8973b8a22a9d07c.pdf",
+        "file_url": "vault://CASE-361fd9184bf7558e3cb130e3adca9cb5/f8973b8a22a9d07c.pdf",
         "checksum": "f8973b8a22a9d07c",
         "certified": false,
         "status": "VALIDATED",
         "needs_translation": true,
-        "upload_date": "2026-12-20T17:05:20.672678+00:00",
+        "upload_date": "2026-12-20T17:40:22.133203+00:00",
         "client_ref": "file-5",
         "content": "scan-School recognition evidence",
-        "translation_id": "d471b1e8",
+        "translation_id": "f9dfe036",
         "verification_notes": "QC pass",
         "superseded_at": "",
         "holder_name": "",
@@ -612,43 +612,43 @@
     },
     "translations": [
       {
-        "translation_id": "a13b980d",
-        "document_id": "90a4c14c",
+        "translation_id": "be6b5285",
+        "document_id": "26f83e52",
         "type": "DegreeCertificate",
         "source_lang": "ar",
         "target_lang": "de",
         "translator": "Certified-DE-042 (vereidigt)",
         "status": "CERTIFIED",
         "certified": true,
-        "completed_at": "2026-12-20T17:05:20.697321+00:00",
+        "completed_at": "2026-12-20T17:40:22.179191+00:00",
         "checked_at": "",
         "client_ref": "",
         "findings": []
       },
       {
-        "translation_id": "b320ab06",
-        "document_id": "48bdd4ae",
+        "translation_id": "047df824",
+        "document_id": "8b345099",
         "type": "Transcript",
         "source_lang": "ar",
         "target_lang": "de",
         "translator": "Certified-DE-042 (vereidigt)",
         "status": "CERTIFIED",
         "certified": true,
-        "completed_at": "2026-12-20T17:05:20.697374+00:00",
+        "completed_at": "2026-12-20T17:40:22.179259+00:00",
         "checked_at": "",
         "client_ref": "",
         "findings": []
       },
       {
-        "translation_id": "d471b1e8",
-        "document_id": "3da79978",
+        "translation_id": "f9dfe036",
+        "document_id": "27ee05ec",
         "type": "School recognition evidence",
         "source_lang": "ar",
         "target_lang": "en",
         "translator": "Certified-DE-042 (vereidigt)",
         "status": "CERTIFIED",
         "certified": true,
-        "completed_at": "2026-12-20T17:05:20.697409+00:00",
+        "completed_at": "2026-12-20T17:40:22.179316+00:00",
         "checked_at": "",
         "client_ref": "",
         "findings": []
@@ -677,7 +677,7 @@
       "today": "2026-05-01"
     },
     "vpd": {
-      "vpd_id": "VPD-16695143",
+      "vpd_id": "VPD-5E17076A",
       "status": "ISSUED",
       "expiry": "2027-12-20",
       "submitted_at": "",
@@ -686,8 +686,8 @@
   },
   "deadlines": [
     {
-      "deadline_id": "50c74454",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "b09ccb96",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "QUALIFICATION_VERIFIED",
       "due_date": "2026-04-01",
       "completed": false,
@@ -699,8 +699,8 @@
       "notes": "Country, certificate, subjects, grades, HZB result on file."
     },
     {
-      "deadline_id": "d6e2a3b5",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "3ceaf7ec",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "VPD_REQUEST",
       "due_date": "2026-04-06",
       "completed": false,
@@ -712,14 +712,14 @@
       "notes": "VPD eval ~4\u20136 weeks; VPD valid 1 year. Request before uni-assist submission."
     },
     {
-      "deadline_id": "e4fca7f7",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "007b8d03",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "LANGUAGE_CERT",
       "due_date": "2026-04-16",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "50c74454"
+        "b09ccb96"
       ],
       "kind": "recommended",
       "actor": "student",
@@ -727,14 +727,14 @@
       "notes": "Certificate on file, or confirmed conditional-admission path."
     },
     {
-      "deadline_id": "ea9f908b",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "57a94cd9",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "TRANSLATION_COMPLETE",
       "due_date": "2026-04-24",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "e4fca7f7"
+        "007b8d03"
       ],
       "kind": "recommended",
       "actor": "sworn translator",
@@ -742,14 +742,14 @@
       "notes": "Original + translation paired; names/grades compared."
     },
     {
-      "deadline_id": "c70ed93f",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "b6032d2a",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "DOCUMENT_SUBMISSION",
       "due_date": "2026-05-01",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "ea9f908b"
+        "57a94cd9"
       ],
       "kind": "recommended",
       "actor": "student",
@@ -757,14 +757,14 @@
       "notes": "Every required doc present incl. country-specific extras."
     },
     {
-      "deadline_id": "2545c011",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "3ac02775",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "UNI_ASSIST_SUBMISSION",
       "due_date": "2026-05-16",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "d6e2a3b5"
+        "3ceaf7ec"
       ],
       "kind": "recommended",
       "actor": "student",
@@ -772,14 +772,14 @@
       "notes": "uni-assist guidance: apply \u22658 weeks before deadline; re-processing after missing docs costs another 4\u20136 weeks."
     },
     {
-      "deadline_id": "308a878f",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "9aff3aa2",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "DOCUMENT_BUFFER",
       "due_date": "2026-07-01",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "2545c011"
+        "3ac02775"
       ],
       "kind": "buffer",
       "actor": "student",
@@ -787,14 +787,14 @@
       "notes": "Internal freeze: run preflight, fix issues, keep correction slack."
     },
     {
-      "deadline_id": "3364d361",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "bfcd8641",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "APPLICATION",
       "due_date": "2026-07-15",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "308a878f"
+        "9aff3aa2"
       ],
       "kind": "hard",
       "actor": "portal",
@@ -802,8 +802,8 @@
       "notes": "Hard university cutoff (often 15 Jul / 15 Jan \u2014 verify per programme)."
     },
     {
-      "deadline_id": "9a778351",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "c7ac971f",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "VISA_APPOINTMENT_BOOK",
       "due_date": "2026-08-08",
       "completed": false,
@@ -815,14 +815,14 @@
       "notes": "Book immediately \u2014 demand exceeds capacity; check regularly; no agencies."
     },
     {
-      "deadline_id": "cc912fa8",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "0f4548b5",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "FINANCE_PROOF",
       "due_date": "2026-08-15",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "9a778351"
+        "c7ac971f"
       ],
       "kind": "hard",
       "actor": "student+bank",
@@ -830,14 +830,14 @@
       "notes": "Dated amount (see money facts); scholarship/commitment where applicable."
     },
     {
-      "deadline_id": "d4ac45a5",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "e43b68d3",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "VISA_SUBMISSION",
       "due_date": "2026-08-31",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "cc912fa8"
+        "0f4548b5"
       ],
       "kind": "external",
       "actor": "German mission",
@@ -845,14 +845,14 @@
       "notes": "Complete checklist incl. admission, finance, insurance, APS if required."
     },
     {
-      "deadline_id": "bfbf4765",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "ea52f627",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "HOUSING_SECURED",
       "due_date": "2026-09-30",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "d4ac45a5"
+        "e43b68d3"
       ],
       "kind": "recommended",
       "actor": "student+housing provider",
@@ -860,14 +860,14 @@
       "notes": "Address must be Anmeldung-compatible."
     },
     {
-      "deadline_id": "3388cfab",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "a6b64606",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "INSURANCE_ACTIVE",
       "due_date": "2026-10-15",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "bfbf4765"
+        "ea52f627"
       ],
       "kind": "hard",
       "actor": "insurer",
@@ -875,14 +875,14 @@
       "notes": "Coverage from arrival through enrolment; no M10 \u2192 no enrolment."
     },
     {
-      "deadline_id": "8daf4c05",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "df69e93e",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "TRAVEL_READY",
       "due_date": "2026-10-20",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "3388cfab"
+        "a6b64606"
       ],
       "kind": "milestone",
       "actor": "student",
@@ -890,14 +890,14 @@
       "notes": "Only after visa granted: flights + first-14-nights stay."
     },
     {
-      "deadline_id": "908b996d",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "42259b4a",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "ENROLMENT",
       "due_date": "2026-10-30",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "8daf4c05"
+        "df69e93e"
       ],
       "kind": "hard",
       "actor": "university",
@@ -905,14 +905,14 @@
       "notes": "Admission + semester fee + M10 + docs before the enrolment deadline."
     },
     {
-      "deadline_id": "04acc8f1",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "0d9c96af",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "ANMELDUNG",
       "due_date": "2026-11-09",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "908b996d"
+        "42259b4a"
       ],
       "kind": "external",
       "actor": "B\u00fcrgeramt",
@@ -920,14 +920,14 @@
       "notes": "Register ~1\u20132 weeks after move-in; needs landlord confirmation."
     },
     {
-      "deadline_id": "7f70c8c4",
-      "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "deadline_id": "483b4a29",
+      "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "type": "RESIDENCE_PERMIT",
       "due_date": "2026-11-29",
       "completed": false,
       "alert_sent": false,
       "dependencies": [
-        "04acc8f1"
+        "0d9c96af"
       ],
       "kind": "external",
       "actor": "Ausl\u00e4nderbeh\u00f6rde",
@@ -937,98 +937,98 @@
   ],
   "submissions": {
     "ua": {
-      "uni_assist_id": "UA-474F7A79",
+      "uni_assist_id": "UA-1499BADB",
       "status": "VPD_ISSUED",
-      "submitted_at": "2026-12-20T17:05:21.032166+00:00",
-      "approval_id": "APR-AEECDCCF"
+      "submitted_at": "2026-12-20T17:40:22.487255+00:00",
+      "approval_id": "APR-B5FCB941"
     },
     "portal": {
-      "submission_id": "TU -EDDE1C",
+      "submission_id": "TU -2F6B2D",
       "status": "CONDITIONAL",
-      "vpd_used": "VPD-16695143",
-      "approval_id": "APR-8402102F"
+      "vpd_used": "VPD-5E17076A",
+      "approval_id": "APR-F0288D06"
     }
   },
   "payments": {
     "prepared": [
       {
-        "prep_id": "4171b5b7",
+        "prep_id": "bc59a92d",
         "purpose": "UNI_ASSIST_FEE",
         "amount": {
           "amount_minor": 7500,
           "currency": "EUR"
         },
         "status": "EXECUTED",
-        "prepared_at": "2026-12-20T17:05:20.755370+00:00"
+        "prepared_at": "2026-12-20T17:40:22.229170+00:00"
       },
       {
-        "prep_id": "ab182f55",
+        "prep_id": "a07f6d79",
         "purpose": "VISA_FEE",
         "amount": {
           "amount_minor": 7500,
           "currency": "EUR"
         },
         "status": "EXECUTED",
-        "prepared_at": "2026-12-20T17:05:21.556443+00:00"
+        "prepared_at": "2026-12-20T17:40:23.136040+00:00"
       },
       {
-        "prep_id": "645e87bb",
+        "prep_id": "9dac2d45",
         "purpose": "SEMESTER_FEE",
         "amount": {
           "amount_minor": 35800,
           "currency": "EUR"
         },
         "status": "EXECUTED",
-        "prepared_at": "2026-12-20T17:05:22.074653+00:00"
+        "prepared_at": "2026-12-20T17:40:23.939133+00:00"
       }
     ],
     "executed": [
       {
-        "transaction_id": "fcb99389",
-        "prepared_id": "4171b5b7",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "transaction_id": "29ff8313",
+        "prepared_id": "bc59a92d",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "purpose": "UNI_ASSIST_FEE",
         "amount": {
           "amount_minor": 7500,
           "currency": "EUR"
         },
         "status": "CONFIRMED",
-        "receipt": "RCPT-FCB99389",
-        "date": "2026-12-20T17:05:20.844603+00:00",
+        "receipt": "RCPT-29FF8313",
+        "date": "2026-12-20T17:40:22.303398+00:00",
         "reason": ""
       },
       {
-        "transaction_id": "4bc2d96a",
-        "prepared_id": "ab182f55",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "transaction_id": "d09f7ba4",
+        "prepared_id": "a07f6d79",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "purpose": "VISA_FEE",
         "amount": {
           "amount_minor": 7500,
           "currency": "EUR"
         },
         "status": "CONFIRMED",
-        "receipt": "RCPT-4BC2D96A",
-        "date": "2026-12-20T17:05:21.647222+00:00",
+        "receipt": "RCPT-D09F7BA4",
+        "date": "2026-12-20T17:40:23.274215+00:00",
         "reason": ""
       },
       {
-        "transaction_id": "554675d0",
-        "prepared_id": "645e87bb",
-        "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+        "transaction_id": "75845afd",
+        "prepared_id": "9dac2d45",
+        "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
         "purpose": "SEMESTER_FEE",
         "amount": {
           "amount_minor": 35800,
           "currency": "EUR"
         },
         "status": "CONFIRMED",
-        "receipt": "RCPT-554675D0",
-        "date": "2026-12-20T17:05:22.215990+00:00",
+        "receipt": "RCPT-75845AFD",
+        "date": "2026-12-20T17:40:24.171677+00:00",
         "reason": ""
       }
     ],
     "voice": {
       "mode": "payment",
-      "receipt_id": "payment:RCPT-554675D0",
+      "receipt_id": "payment:RCPT-75845AFD",
       "engine": "",
       "explanation": "",
       "explanation_status": "none",
@@ -1053,7 +1053,7 @@
       "confirmed": false,
       "confirmed_by": "",
       "confirmed_at": "",
-      "transaction_id": "554675d0"
+      "transaction_id": "75845afd"
     }
   },
   "admission": {
@@ -1062,7 +1062,7 @@
       "Enrolment in person by 30 Sept"
     ],
     "letter": true,
-    "decided_at": "2026-12-20T17:05:21.269764+00:00",
+    "decided_at": "2026-12-20T17:40:22.794663+00:00",
     "rejection_class": ""
   },
   "finance": {
@@ -1077,14 +1077,14 @@
       "source": "Make it in Germany portal + blocked-account providers (2025 circular for 2026 entry); F-4 re-verified 2026-09-06 vs 5 live sources",
       "note": "F-4 verified 2026-09-06: EUR 11,904/yr (EUR 992/mo) confirmed across 5 live sources for 2026 entry. An early draft figure of EUR 1,091/mo (EUR 13,092/yr) circulated in this file's v2026.09.0 but is unsupported by every current source - removed, monthly corrected 1091->992."
     },
-    "finance_case_id": "FIN-F0107E",
-    "application_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+    "finance_case_id": "FIN-F0ACAE",
+    "application_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
     "monthly": 992.0,
     "currency": "EUR",
     "proof_docs": [],
     "voice": {
       "mode": "finance",
-      "receipt_id": "finance:FIN-F0107E",
+      "receipt_id": "finance:FIN-F0ACAE",
       "explanation": "",
       "explanation_status": "none",
       "explanation_cites": [],
@@ -1109,7 +1109,7 @@
     }
   },
   "visa": {
-    "case_id": "VISA-ED9B41",
+    "case_id": "VISA-481748",
     "mission": "German Embassy Amman",
     "status": "GRANTED",
     "appointment_date": "2026-08-20",
@@ -1125,7 +1125,7 @@
   "insurance": {
     "provider": "TK",
     "policy_start": "2026-10-01",
-    "m10_receipt": "M10-BFCB68DE"
+    "m10_receipt": "M10-BB1BF60A"
   },
   "housing": {
     "options": [
@@ -1148,7 +1148,7 @@
     ],
     "secured": {
       "housing_case_id": "DORM-1",
-      "user_id": "STU-A62065EB",
+      "user_id": "STU-98197FFD",
       "city": "Berlin",
       "type": "DORM",
       "status": "SECURED",
@@ -1195,12 +1195,12 @@
   "residence": {
     "anmeldung": {
       "registration_date": "2026-09-20",
-      "certificate": "MELDE-ED8680",
+      "certificate": "MELDE-553539",
       "office": "B\u00fcrgeramt Berlin",
-      "issued_at": "2026-12-20T17:05:21.993538+00:00"
+      "issued_at": "2026-12-20T17:40:23.817942+00:00"
     },
     "permit": {
-      "permit_id": "ABH-6299C6",
+      "permit_id": "ABH-0F8E0F",
       "permit_status": "ISSUED",
       "appointment": "2026-10-10",
       "docs": [
@@ -1213,30 +1213,30 @@
       ],
       "status": "ISSUED",
       "valid_years": 2,
-      "issued_at": "2026-12-20T17:05:22.047764+00:00",
+      "issued_at": "2026-12-20T17:40:23.897010+00:00",
       "renewal_due": "2028-09-30"
     }
   },
   "enrolment": {
-    "matriculation_number": "518536",
+    "matriculation_number": "563006",
     "semester": "WiSe 2026/27",
-    "semester_fee_tx": "554675d0",
+    "semester_fee_tx": "75845afd",
     "courses": [
       {
         "course": "Algorithms & Data Structures",
-        "exam_id": "EX-6D9CB"
+        "exam_id": "EX-341BF"
       },
       {
         "course": "Linear Algebra",
-        "exam_id": "EX-577BE"
+        "exam_id": "EX-45FDD"
       },
       {
         "course": "Intro to Programming",
-        "exam_id": "EX-8E03D"
+        "exam_id": "EX-A7C1B"
       },
       {
         "course": "Computer Systems",
-        "exam_id": "EX-DE2BE"
+        "exam_id": "EX-8D5ED"
       }
     ],
     "orientation": [
@@ -1279,7 +1279,7 @@
         "status": "open registration"
       }
     ],
-    "approval_id": "APR-B5C133F6"
+    "approval_id": "APR-71E50A35"
   },
   "outreach": {
     "contacts": [],
@@ -1288,7 +1288,7 @@
     "rules_version": ""
   },
   "consents": {
-    "user_id": "STU-A62065EB",
+    "user_id": "STU-98197FFD",
     "categories": {
       "admissions": true,
       "visa": true,
@@ -1297,15 +1297,15 @@
       "analytics": true,
       "marketing": false
     },
-    "updated_at": "2026-12-20T17:05:20.538154+00:00",
+    "updated_at": "2026-12-20T17:40:22.005096+00:00",
     "retention_until": "2031-09-05"
   },
   "tickets": [],
   "grants": [],
   "approvals": [
     {
-      "approval_id": "APR-D061E3EB",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-8DDBC0DD",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "ROUTE",
       "op": "route.confirm",
       "summary": "Confirm Verdict.DIRECT_SUBJECT_RESTRICTED via UNI_ASSIST for TU Berlin",
@@ -1321,51 +1321,51 @@
       "facts_hash": "e32144d1612a3064",
       "status": "EXECUTED",
       "requested_by": "svc:eligibility",
-      "requested_at": "2026-12-20T17:05:20.605429+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:20.624174+00:00",
-      "executed_at": "2026-12-20T17:05:20.648200+00:00",
+      "requested_at": "2026-12-20T17:40:22.070121+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:22.092011+00:00",
+      "executed_at": "2026-12-20T17:40:22.117551+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-0062EF91",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-474E573F",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "PAYMENT",
       "op": "payment.execute",
       "summary": "Pay UNI_ASSIST_FEE \u20ac75.00",
       "bound_paths": {
         "payments.prepared": [
           {
-            "prep_id": "4171b5b7",
+            "prep_id": "bc59a92d",
             "purpose": "UNI_ASSIST_FEE",
             "amount": {
               "amount_minor": 7500,
               "currency": "EUR"
             },
             "status": "PREPARED",
-            "prepared_at": "2026-12-20T17:05:20.755370+00:00"
+            "prepared_at": "2026-12-20T17:40:22.229170+00:00"
           }
         ]
       },
       "bound_policy": {
         "money_facts": "2026.09.1"
       },
-      "facts_hash": "45535392e1d5603b",
+      "facts_hash": "218aca86d3da19b9",
       "status": "EXECUTED",
       "requested_by": "svc:application",
-      "requested_at": "2026-12-20T17:05:20.806029+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:20.831067+00:00",
-      "executed_at": "2026-12-20T17:05:20.865728+00:00",
+      "requested_at": "2026-12-20T17:40:22.258176+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:22.289201+00:00",
+      "executed_at": "2026-12-20T17:40:22.368467+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-AEECDCCF",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-B5FCB941",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "SUBMISSION",
       "op": "submission.execute",
       "summary": "Submit via uni-assist to TU Berlin",
@@ -1382,17 +1382,17 @@
       "facts_hash": "ac1a3a814e47373e",
       "status": "EXECUTED",
       "requested_by": "svc:application",
-      "requested_at": "2026-12-20T17:05:20.980115+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:21.015595+00:00",
-      "executed_at": "2026-12-20T17:05:21.060725+00:00",
+      "requested_at": "2026-12-20T17:40:22.440228+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:22.472084+00:00",
+      "executed_at": "2026-12-20T17:40:22.522600+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-8402102F",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-F0288D06",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "SUBMISSION",
       "op": "submission.execute",
       "summary": "Submit to TU Berlin portal",
@@ -1410,17 +1410,17 @@
       "facts_hash": "d84a5653bd475ece",
       "status": "EXECUTED",
       "requested_by": "svc:application",
-      "requested_at": "2026-12-20T17:05:21.179830+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:21.207866+00:00",
-      "executed_at": "2026-12-20T17:05:21.261232+00:00",
+      "requested_at": "2026-12-20T17:40:22.619920+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:22.659608+00:00",
+      "executed_at": "2026-12-20T17:40:22.741642+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-569FD0E6",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-E18C9A12",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "VISA",
       "op": "visa.execute",
       "summary": "Book visa appointment at German Embassy Amman on 2026-08-20",
@@ -1436,64 +1436,64 @@
       "facts_hash": "7d06f61250751138",
       "status": "EXECUTED",
       "requested_by": "svc:postadmission",
-      "requested_at": "2026-12-20T17:05:21.433015+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:21.465426+00:00",
-      "executed_at": "2026-12-20T17:05:21.530608+00:00",
+      "requested_at": "2026-12-20T17:40:23.022620+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:23.058234+00:00",
+      "executed_at": "2026-12-20T17:40:23.123591+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-315B5977",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-41C910B3",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "PAYMENT",
       "op": "payment.execute",
       "summary": "Pay VISA_FEE \u20ac75.00",
       "bound_paths": {
         "payments.prepared": [
           {
-            "prep_id": "4171b5b7",
+            "prep_id": "bc59a92d",
             "purpose": "UNI_ASSIST_FEE",
             "amount": {
               "amount_minor": 7500,
               "currency": "EUR"
             },
             "status": "EXECUTED",
-            "prepared_at": "2026-12-20T17:05:20.755370+00:00"
+            "prepared_at": "2026-12-20T17:40:22.229170+00:00"
           },
           {
-            "prep_id": "ab182f55",
+            "prep_id": "a07f6d79",
             "purpose": "VISA_FEE",
             "amount": {
               "amount_minor": 7500,
               "currency": "EUR"
             },
             "status": "PREPARED",
-            "prepared_at": "2026-12-20T17:05:21.556443+00:00"
+            "prepared_at": "2026-12-20T17:40:23.136040+00:00"
           }
         ]
       },
       "bound_policy": {
         "money_facts": "2026.09.1"
       },
-      "facts_hash": "d098d918eafa4a29",
+      "facts_hash": "79de48e7d3807c3e",
       "status": "EXECUTED",
       "requested_by": "svc:application",
-      "requested_at": "2026-12-20T17:05:21.596120+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:21.627655+00:00",
-      "executed_at": "2026-12-20T17:05:21.672630+00:00",
+      "requested_at": "2026-12-20T17:40:23.200611+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:23.248204+00:00",
+      "executed_at": "2026-12-20T17:40:23.307170+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-681E20B4",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-B994FABF",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "VISA",
       "op": "visa.execute",
-      "summary": "Submit visa file VISA-ED9B41 (7 docs)",
+      "summary": "Submit visa file VISA-481748 (7 docs)",
       "bound_paths": {
         "visa.mission": "German Embassy Amman",
         "visa.appointment_date": "2026-08-20",
@@ -1506,89 +1506,89 @@
       "facts_hash": "00594bbed8196b2f",
       "status": "EXECUTED",
       "requested_by": "svc:postadmission",
-      "requested_at": "2026-12-20T17:05:21.748520+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:21.788527+00:00",
-      "executed_at": "2026-12-20T17:05:21.840672+00:00",
+      "requested_at": "2026-12-20T17:40:23.378399+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:23.440706+00:00",
+      "executed_at": "2026-12-20T17:40:23.528731+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-57401976",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-3EF4FD8D",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "PAYMENT",
       "op": "payment.execute",
       "summary": "Pay SEMESTER_FEE \u20ac358.00",
       "bound_paths": {
         "payments.prepared": [
           {
-            "prep_id": "4171b5b7",
+            "prep_id": "bc59a92d",
             "purpose": "UNI_ASSIST_FEE",
             "amount": {
               "amount_minor": 7500,
               "currency": "EUR"
             },
             "status": "EXECUTED",
-            "prepared_at": "2026-12-20T17:05:20.755370+00:00"
+            "prepared_at": "2026-12-20T17:40:22.229170+00:00"
           },
           {
-            "prep_id": "ab182f55",
+            "prep_id": "a07f6d79",
             "purpose": "VISA_FEE",
             "amount": {
               "amount_minor": 7500,
               "currency": "EUR"
             },
             "status": "EXECUTED",
-            "prepared_at": "2026-12-20T17:05:21.556443+00:00"
+            "prepared_at": "2026-12-20T17:40:23.136040+00:00"
           },
           {
-            "prep_id": "645e87bb",
+            "prep_id": "9dac2d45",
             "purpose": "SEMESTER_FEE",
             "amount": {
               "amount_minor": 35800,
               "currency": "EUR"
             },
             "status": "PREPARED",
-            "prepared_at": "2026-12-20T17:05:22.074653+00:00"
+            "prepared_at": "2026-12-20T17:40:23.939133+00:00"
           }
         ]
       },
       "bound_policy": {
         "money_facts": "2026.09.1"
       },
-      "facts_hash": "a704b89bb0ad3e3d",
+      "facts_hash": "a3da0dfeec77c8b4",
       "status": "EXECUTED",
       "requested_by": "svc:application",
-      "requested_at": "2026-12-20T17:05:22.130993+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:22.198548+00:00",
-      "executed_at": "2026-12-20T17:05:22.249470+00:00",
+      "requested_at": "2026-12-20T17:40:24.062057+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:24.136404+00:00",
+      "executed_at": "2026-12-20T17:40:24.218736+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
     },
     {
-      "approval_id": "APR-B5C133F6",
-      "case_id": "CASE-8b267f5e42df9db2546d2aefb532b45a",
+      "approval_id": "APR-71E50A35",
+      "case_id": "CASE-361fd9184bf7558e3cb130e3adca9cb5",
       "scope": "ENROLMENT",
       "op": "enrolment.execute",
-      "summary": "Confirm enrolment (M10 M10-BFCB68DE, fee tx 554675d0)",
+      "summary": "Confirm enrolment (M10 M10-BB1BF60A, fee tx 75845afd)",
       "bound_paths": {
         "admission.letter": true,
-        "enrolment.semester_fee_tx": "554675d0",
-        "insurance.m10_receipt": "M10-BFCB68DE"
+        "enrolment.semester_fee_tx": "75845afd",
+        "insurance.m10_receipt": "M10-BB1BF60A"
       },
       "bound_policy": {
         "money_facts": "2026.09.1"
       },
-      "facts_hash": "d22482d03be19a4c",
+      "facts_hash": "0ae15ce098d22b04",
       "status": "EXECUTED",
       "requested_by": "svc:enrolment",
-      "requested_at": "2026-12-20T17:05:22.374399+00:00",
-      "approved_by": "student:STU-A62065EB",
-      "approved_at": "2026-12-20T17:05:22.414669+00:00",
-      "executed_at": "2026-12-20T17:05:22.478024+00:00",
+      "requested_at": "2026-12-20T17:40:24.307816+00:00",
+      "approved_by": "student:STU-98197FFD",
+      "approved_at": "2026-12-20T17:40:24.357937+00:00",
+      "executed_at": "2026-12-20T17:40:24.448322+00:00",
       "invalidated_reason": "",
       "delta": [],
       "origin": ""
@@ -1597,7 +1597,7 @@
   "events": [
     {
       "seq": 1,
-      "ts": "2026-12-20T17:05:20.521370+00:00",
+      "ts": "2026-12-20T17:40:21.996571+00:00",
       "actor": "system",
       "kind": "CREATE",
       "event": "case.created",
@@ -1608,17 +1608,17 @@
     },
     {
       "seq": 2,
-      "ts": "2026-12-20T17:05:20.543525+00:00",
+      "ts": "2026-12-20T17:40:22.008339+00:00",
       "actor": "svc:platform",
       "kind": "PATCH",
       "event": "privacy.consent_updated",
       "summary": "PATCH by svc:platform: privacy.consent_updated (PROSPECT \u2192 PROSPECT)",
       "data": {
-        "mutation_id": "a424dcef",
+        "mutation_id": "60508f52",
         "basis": {
           "narration": {
             "mode": "privacy",
-            "receipt_id": "consent:STU-A62065EB",
+            "receipt_id": "consent:STU-98197FFD",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -1630,18 +1630,18 @@
         },
         "actor detail": ""
       },
-      "mutation_id": "a424dcef",
+      "mutation_id": "60508f52",
       "version": 2
     },
     {
       "seq": 3,
-      "ts": "2026-12-20T17:05:20.548584+00:00",
+      "ts": "2026-12-20T17:40:22.016978+00:00",
       "actor": "svc:eligibility",
       "kind": "PATCH",
       "event": "qualification.done",
       "summary": "PATCH by svc:eligibility: qualification.done (PROSPECT \u2192 QUALIFICATION_ASSESSED)",
       "data": {
-        "mutation_id": "30a3bb7b",
+        "mutation_id": "04ed126c",
         "basis": {
           "engine": "anabin-rules",
           "rule_id": "SY-THAN",
@@ -1655,18 +1655,18 @@
         },
         "actor detail": "QualificationAgent"
       },
-      "mutation_id": "30a3bb7b",
+      "mutation_id": "04ed126c",
       "version": 3
     },
     {
       "seq": 4,
-      "ts": "2026-12-20T17:05:20.560259+00:00",
+      "ts": "2026-12-20T17:40:22.025913+00:00",
       "actor": "svc:eligibility",
       "kind": "PATCH",
       "event": "programmes.discovered",
       "summary": "PATCH by svc:eligibility: programmes.discovered (QUALIFICATION_ASSESSED \u2192 PROGRAMMES_SELECTED)",
       "data": {
-        "mutation_id": "588bbeea",
+        "mutation_id": "518e3863",
         "basis": {
           "engine": "programme-filter",
           "catalogue_version": "programmes.json@bec97959c237",
@@ -1680,48 +1680,48 @@
         },
         "actor detail": "ProgrammeDiscoveryAgent"
       },
-      "mutation_id": "588bbeea",
+      "mutation_id": "518e3863",
       "version": 4
     },
     {
       "seq": 5,
-      "ts": "2026-12-20T17:05:20.561770+00:00",
+      "ts": "2026-12-20T17:40:22.030234+00:00",
       "actor": "svc:eligibility",
       "kind": "PATCH",
       "event": "programmes.selected",
       "summary": "PATCH by svc:eligibility: programmes.selected (PROGRAMMES_SELECTED \u2192 PROGRAMMES_SELECTED)",
       "data": {
-        "mutation_id": "019989e5",
+        "mutation_id": "d502ceae",
         "basis": {},
         "actor detail": ""
       },
-      "mutation_id": "019989e5",
+      "mutation_id": "d502ceae",
       "version": 5
     },
     {
       "seq": 6,
-      "ts": "2026-12-20T17:05:20.564585+00:00",
+      "ts": "2026-12-20T17:40:22.033606+00:00",
       "actor": "svc:eligibility",
       "kind": "PATCH",
       "event": "language.recorded",
       "summary": "PATCH by svc:eligibility: language.recorded (PROGRAMMES_SELECTED \u2192 PROGRAMMES_SELECTED)",
       "data": {
-        "mutation_id": "2e2519a9",
+        "mutation_id": "28a30d22",
         "basis": {},
         "actor detail": ""
       },
-      "mutation_id": "2e2519a9",
+      "mutation_id": "28a30d22",
       "version": 6
     },
     {
       "seq": 7,
-      "ts": "2026-12-20T17:05:20.572196+00:00",
+      "ts": "2026-12-20T17:40:22.039970+00:00",
       "actor": "svc:eligibility",
       "kind": "PATCH",
       "event": "language.assessed",
       "summary": "PATCH by svc:eligibility: language.assessed (PROGRAMMES_SELECTED \u2192 PROGRAMMES_SELECTED)",
       "data": {
-        "mutation_id": "2eddf1e9",
+        "mutation_id": "b685e357",
         "basis": {
           "engine": "language-rules",
           "rules_version": "2026.09.0",
@@ -1740,18 +1740,18 @@
         },
         "actor detail": ""
       },
-      "mutation_id": "2eddf1e9",
+      "mutation_id": "b685e357",
       "version": 7
     },
     {
       "seq": 8,
-      "ts": "2026-12-20T17:05:20.579151+00:00",
+      "ts": "2026-12-20T17:40:22.045922+00:00",
       "actor": "svc:eligibility",
       "kind": "PATCH",
       "event": "route.proposed",
       "summary": "PATCH by svc:eligibility: route.proposed (PROGRAMMES_SELECTED \u2192 PROGRAMMES_SELECTED)",
       "data": {
-        "mutation_id": "57765f6b",
+        "mutation_id": "51203b0d",
         "basis": {
           "engine": "AdmissionRouteEngine",
           "rule_id": "hzb:subject_restricted",
@@ -1764,70 +1764,70 @@
         },
         "actor detail": ""
       },
-      "mutation_id": "57765f6b",
+      "mutation_id": "51203b0d",
       "version": 8
     },
     {
       "seq": 9,
-      "ts": "2026-12-20T17:05:20.611166+00:00",
+      "ts": "2026-12-20T17:40:22.074204+00:00",
       "actor": "svc:eligibility",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:eligibility: approval.requested (PROGRAMMES_SELECTED \u2192 PROGRAMMES_SELECTED)",
       "data": {
-        "mutation_id": "27f0b251",
+        "mutation_id": "e4abb664",
         "basis": {
           "scope": "ROUTE",
           "op": "route.confirm"
         },
         "actor detail": ""
       },
-      "mutation_id": "27f0b251",
+      "mutation_id": "e4abb664",
       "version": 9
     },
     {
       "seq": 10,
-      "ts": "2026-12-20T17:05:20.629607+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:22.098812+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (PROGRAMMES_SELECTED \u2192 PROGRAMMES_SELECTED)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (PROGRAMMES_SELECTED \u2192 PROGRAMMES_SELECTED)",
       "data": {
-        "mutation_id": "ae16f0e8",
+        "mutation_id": "07c1888e",
         "basis": {
-          "approval_id": "APR-D061E3EB"
+          "approval_id": "APR-8DDBC0DD"
         },
         "actor detail": ""
       },
-      "mutation_id": "ae16f0e8",
+      "mutation_id": "07c1888e",
       "version": 10
     },
     {
       "seq": 11,
-      "ts": "2026-12-20T17:05:20.665974+00:00",
+      "ts": "2026-12-20T17:40:22.126924+00:00",
       "actor": "svc:eligibility",
       "kind": "EXECUTE",
       "event": "route.decided",
       "summary": "EXECUTE by svc:eligibility: route.decided (PROGRAMMES_SELECTED \u2192 ADMISSION_ROUTE_DETERMINED)",
       "data": {
-        "mutation_id": "8dc0b0e9",
+        "mutation_id": "0695f01a",
         "basis": {
           "decision": "hzb:subject_restricted"
         },
         "actor detail": "AdmissionRouteEngine"
       },
-      "mutation_id": "8dc0b0e9",
+      "mutation_id": "0695f01a",
       "version": 11
     },
     {
       "seq": 12,
-      "ts": "2026-12-20T17:05:20.679624+00:00",
+      "ts": "2026-12-20T17:40:22.144840+00:00",
       "actor": "svc:documents",
       "kind": "PATCH",
       "event": "documents.collected",
       "summary": "PATCH by svc:documents: documents.collected (ADMISSION_ROUTE_DETERMINED \u2192 DOCUMENTS_COLLECTED)",
       "data": {
-        "mutation_id": "6581d2de",
+        "mutation_id": "1611e9f8",
         "basis": {
           "reader": "none",
           "confidence": 0.0,
@@ -1837,18 +1837,18 @@
         },
         "actor detail": "student"
       },
-      "mutation_id": "6581d2de",
+      "mutation_id": "1611e9f8",
       "version": 12
     },
     {
       "seq": 13,
-      "ts": "2026-12-20T17:05:20.695726+00:00",
+      "ts": "2026-12-20T17:40:22.156853+00:00",
       "actor": "svc:documents",
       "kind": "PATCH",
       "event": "documents.validated",
       "summary": "PATCH by svc:documents: documents.validated (DOCUMENTS_COLLECTED \u2192 DOCUMENTS_VALIDATED)",
       "data": {
-        "mutation_id": "e63476ec",
+        "mutation_id": "08dfa43c",
         "basis": {
           "reader": "none",
           "confidence": 0.0,
@@ -1858,18 +1858,18 @@
         },
         "actor detail": "DocumentQCAgent"
       },
-      "mutation_id": "e63476ec",
+      "mutation_id": "08dfa43c",
       "version": 13
     },
     {
       "seq": 14,
-      "ts": "2026-12-20T17:05:20.712240+00:00",
+      "ts": "2026-12-20T17:40:22.188826+00:00",
       "actor": "svc:documents",
       "kind": "PATCH",
       "event": "translation.done",
       "summary": "PATCH by svc:documents: translation.done (DOCUMENTS_VALIDATED \u2192 TRANSLATIONS_READY)",
       "data": {
-        "mutation_id": "e79ad835",
+        "mutation_id": "14fd5728",
         "basis": {
           "mode": "DISPATCH",
           "reader": "none",
@@ -1880,18 +1880,18 @@
         },
         "actor detail": "TranslatorAgent"
       },
-      "mutation_id": "e79ad835",
+      "mutation_id": "14fd5728",
       "version": 14
     },
     {
       "seq": 15,
-      "ts": "2026-12-20T17:05:20.732193+00:00",
+      "ts": "2026-12-20T17:40:22.202373+00:00",
       "actor": "svc:documents",
       "kind": "PATCH",
       "event": "documents.validated",
       "summary": "PATCH by svc:documents: documents.validated (TRANSLATIONS_READY \u2192 APPLICATION_READY)",
       "data": {
-        "mutation_id": "ca25303b",
+        "mutation_id": "87755080",
         "basis": {
           "reader": "none",
           "confidence": 0.0,
@@ -1901,18 +1901,18 @@
         },
         "actor detail": "DocumentQCAgent"
       },
-      "mutation_id": "ca25303b",
+      "mutation_id": "87755080",
       "version": 15
     },
     {
       "seq": 16,
-      "ts": "2026-12-20T17:05:20.749435+00:00",
+      "ts": "2026-12-20T17:40:22.218976+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "deadlines.cascaded",
       "summary": "PATCH by svc:application: deadlines.cascaded (APPLICATION_READY \u2192 APPLICATION_READY)",
       "data": {
-        "mutation_id": "d3651489",
+        "mutation_id": "fa3c05b8",
         "basis": {
           "narration": {
             "mode": "deadlines",
@@ -1928,73 +1928,73 @@
         },
         "actor detail": ""
       },
-      "mutation_id": "d3651489",
+      "mutation_id": "fa3c05b8",
       "version": 16
     },
     {
       "seq": 17,
-      "ts": "2026-12-20T17:05:20.778797+00:00",
+      "ts": "2026-12-20T17:40:22.241181+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "payment.prepared",
       "summary": "PATCH by svc:application: payment.prepared (APPLICATION_READY \u2192 APPLICATION_READY)",
       "data": {
-        "mutation_id": "2f2ae044",
+        "mutation_id": "9306160c",
         "basis": {},
         "actor detail": ""
       },
-      "mutation_id": "2f2ae044",
+      "mutation_id": "9306160c",
       "version": 17
     },
     {
       "seq": 18,
-      "ts": "2026-12-20T17:05:20.814131+00:00",
+      "ts": "2026-12-20T17:40:22.267551+00:00",
       "actor": "svc:application",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:application: approval.requested (APPLICATION_READY \u2192 APPLICATION_READY)",
       "data": {
-        "mutation_id": "c689ce6b",
+        "mutation_id": "001700f7",
         "basis": {
           "scope": "PAYMENT",
           "op": "payment.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "c689ce6b",
+      "mutation_id": "001700f7",
       "version": 18
     },
     {
       "seq": 19,
-      "ts": "2026-12-20T17:05:20.842719+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:22.301501+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (APPLICATION_READY \u2192 APPLICATION_READY)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (APPLICATION_READY \u2192 APPLICATION_READY)",
       "data": {
-        "mutation_id": "4a973671",
+        "mutation_id": "1b880a11",
         "basis": {
-          "approval_id": "APR-0062EF91"
+          "approval_id": "APR-474E573F"
         },
         "actor detail": ""
       },
-      "mutation_id": "4a973671",
+      "mutation_id": "1b880a11",
       "version": 19
     },
     {
       "seq": 20,
-      "ts": "2026-12-20T17:05:20.877767+00:00",
+      "ts": "2026-12-20T17:40:22.375707+00:00",
       "actor": "svc:application",
       "kind": "EXECUTE",
       "event": "payment.confirmed",
       "summary": "EXECUTE by svc:application: payment.confirmed (APPLICATION_READY \u2192 APPLICATION_READY)",
       "data": {
-        "mutation_id": "1b76e2a3",
+        "mutation_id": "a54fd312",
         "basis": {
-          "prep_id": "4171b5b7",
+          "prep_id": "bc59a92d",
           "narration": {
             "mode": "payment",
-            "receipt_id": "payment:RCPT-FCB99389",
+            "receipt_id": "payment:RCPT-29FF8313",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2006,37 +2006,37 @@
         },
         "actor detail": "PaymentAgent"
       },
-      "mutation_id": "1b76e2a3",
+      "mutation_id": "a54fd312",
       "version": 20
     },
     {
       "seq": 21,
-      "ts": "2026-12-20T17:05:20.892551+00:00",
+      "ts": "2026-12-20T17:40:22.389745+00:00",
       "actor": "svc:documents",
       "kind": "PATCH",
       "event": "application.ready",
       "summary": "PATCH by svc:documents: application.ready (APPLICATION_READY \u2192 APPLICATION_READY)",
       "data": {
-        "mutation_id": "41c7e776",
+        "mutation_id": "4d4a757a",
         "basis": {},
         "actor detail": "CaseManagerAgent"
       },
-      "mutation_id": "41c7e776",
+      "mutation_id": "4d4a757a",
       "version": 21
     },
     {
       "seq": 22,
-      "ts": "2026-12-20T17:05:20.914086+00:00",
+      "ts": "2026-12-20T17:40:22.415888+00:00",
       "actor": "svc:documents",
       "kind": "PATCH",
       "event": "vpd.submitted",
       "summary": "PATCH by svc:documents: vpd.submitted (APPLICATION_READY \u2192 VPD_REQUESTED)",
       "data": {
-        "mutation_id": "11dd9e4a",
+        "mutation_id": "b2d91548",
         "basis": {
           "narration": {
             "mode": "vpd",
-            "receipt_id": "vpd:VPD-16695143",
+            "receipt_id": "vpd:VPD-5E17076A",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2048,57 +2048,57 @@
         },
         "actor detail": "VPDPreparationAgent"
       },
-      "mutation_id": "11dd9e4a",
+      "mutation_id": "b2d91548",
       "version": 22
     },
     {
       "seq": 23,
-      "ts": "2026-12-20T17:05:20.993981+00:00",
+      "ts": "2026-12-20T17:40:22.460914+00:00",
       "actor": "svc:application",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:application: approval.requested (VPD_REQUESTED \u2192 VPD_REQUESTED)",
       "data": {
-        "mutation_id": "139342a0",
+        "mutation_id": "cc1e4a6d",
         "basis": {
           "scope": "SUBMISSION",
           "op": "submission.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "139342a0",
+      "mutation_id": "cc1e4a6d",
       "version": 23
     },
     {
       "seq": 24,
-      "ts": "2026-12-20T17:05:21.030712+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:22.485864+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (VPD_REQUESTED \u2192 VPD_REQUESTED)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (VPD_REQUESTED \u2192 VPD_REQUESTED)",
       "data": {
-        "mutation_id": "085279c1",
+        "mutation_id": "b59d27dd",
         "basis": {
-          "approval_id": "APR-AEECDCCF"
+          "approval_id": "APR-B5FCB941"
         },
         "actor detail": ""
       },
-      "mutation_id": "085279c1",
+      "mutation_id": "b59d27dd",
       "version": 24
     },
     {
       "seq": 25,
-      "ts": "2026-12-20T17:05:21.065795+00:00",
+      "ts": "2026-12-20T17:40:22.528994+00:00",
       "actor": "svc:application",
       "kind": "EXECUTE",
       "event": "uniassist.submitted",
       "summary": "EXECUTE by svc:application: uniassist.submitted (VPD_REQUESTED \u2192 APPLICATION_SUBMITTED)",
       "data": {
-        "mutation_id": "b618828d",
+        "mutation_id": "aae85d7d",
         "basis": {
           "narration": {
             "mode": "uniassist",
-            "receipt_id": "submission:UA-474F7A79",
+            "receipt_id": "submission:UA-1499BADB",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2110,37 +2110,37 @@
         },
         "actor detail": "UniAssistAgent"
       },
-      "mutation_id": "b618828d",
+      "mutation_id": "aae85d7d",
       "version": 25
     },
     {
       "seq": 26,
-      "ts": "2026-12-20T17:05:21.090519+00:00",
+      "ts": "2026-12-20T17:40:22.542334+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "review.started",
       "summary": "PATCH by svc:application: review.started (APPLICATION_SUBMITTED \u2192 UNDER_REVIEW)",
       "data": {
-        "mutation_id": "e74bfec6",
+        "mutation_id": "e16e24fd",
         "basis": {},
         "actor detail": "TrackingAgent"
       },
-      "mutation_id": "e74bfec6",
+      "mutation_id": "e16e24fd",
       "version": 26
     },
     {
       "seq": 27,
-      "ts": "2026-12-20T17:05:21.110853+00:00",
+      "ts": "2026-12-20T17:40:22.569244+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "uniassist.decided",
       "summary": "PATCH by svc:application: uniassist.decided (UNDER_REVIEW \u2192 VPD_RECEIVED)",
       "data": {
-        "mutation_id": "8f0a819d",
+        "mutation_id": "f99d16fb",
         "basis": {
           "narration": {
             "mode": "uniassist",
-            "receipt_id": "submission:UA-474F7A79",
+            "receipt_id": "submission:UA-1499BADB",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2152,72 +2152,72 @@
         },
         "actor detail": "uni-assist"
       },
-      "mutation_id": "8f0a819d",
+      "mutation_id": "f99d16fb",
       "version": 27
     },
     {
       "seq": 28,
-      "ts": "2026-12-20T17:05:21.135394+00:00",
+      "ts": "2026-12-20T17:40:22.593260+00:00",
       "actor": "svc:documents",
       "kind": "PATCH",
       "event": "preflight.reconfirmed",
       "summary": "PATCH by svc:documents: preflight.reconfirmed (VPD_RECEIVED \u2192 VPD_RECEIVED)",
       "data": {
-        "mutation_id": "1cfd6eb0",
+        "mutation_id": "a6c4ee38",
         "basis": {},
         "actor detail": ""
       },
-      "mutation_id": "1cfd6eb0",
+      "mutation_id": "a6c4ee38",
       "version": 28
     },
     {
       "seq": 29,
-      "ts": "2026-12-20T17:05:21.191356+00:00",
+      "ts": "2026-12-20T17:40:22.633938+00:00",
       "actor": "svc:application",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:application: approval.requested (VPD_RECEIVED \u2192 VPD_RECEIVED)",
       "data": {
-        "mutation_id": "c9424534",
+        "mutation_id": "2fc26d94",
         "basis": {
           "scope": "SUBMISSION",
           "op": "submission.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "c9424534",
+      "mutation_id": "2fc26d94",
       "version": 29
     },
     {
       "seq": 30,
-      "ts": "2026-12-20T17:05:21.221911+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:22.698249+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (VPD_RECEIVED \u2192 VPD_RECEIVED)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (VPD_RECEIVED \u2192 VPD_RECEIVED)",
       "data": {
-        "mutation_id": "aa0efb89",
+        "mutation_id": "45c83124",
         "basis": {
-          "approval_id": "APR-8402102F"
+          "approval_id": "APR-F0288D06"
         },
         "actor detail": ""
       },
-      "mutation_id": "aa0efb89",
+      "mutation_id": "45c83124",
       "version": 30
     },
     {
       "seq": 31,
-      "ts": "2026-12-20T17:05:21.265529+00:00",
+      "ts": "2026-12-20T17:40:22.771720+00:00",
       "actor": "svc:application",
       "kind": "EXECUTE",
       "event": "portal.submitted",
       "summary": "EXECUTE by svc:application: portal.submitted (VPD_RECEIVED \u2192 APPLICATION_SUBMITTED)",
       "data": {
-        "mutation_id": "426d43c2",
+        "mutation_id": "3808f465",
         "basis": {
           "narration": {
             "mode": "portal",
-            "receipt_id": "submission:TU -EDDE1C",
+            "receipt_id": "submission:TU -2F6B2D",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2229,22 +2229,22 @@
         },
         "actor detail": "UniversityPortalAgent"
       },
-      "mutation_id": "426d43c2",
+      "mutation_id": "3808f465",
       "version": 31
     },
     {
       "seq": 32,
-      "ts": "2026-12-20T17:05:21.282945+00:00",
+      "ts": "2026-12-20T17:40:22.815654+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "admission.decided",
       "summary": "PATCH by svc:application: admission.decided (APPLICATION_SUBMITTED \u2192 ADMISSION)",
       "data": {
-        "mutation_id": "edb8fe1f",
+        "mutation_id": "5b2d77bf",
         "basis": {
           "narration": {
             "mode": "portal",
-            "receipt_id": "decision:TU -EDDE1C",
+            "receipt_id": "decision:TU -2F6B2D",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2256,18 +2256,18 @@
         },
         "actor detail": "university"
       },
-      "mutation_id": "edb8fe1f",
+      "mutation_id": "5b2d77bf",
       "version": 32
     },
     {
       "seq": 33,
-      "ts": "2026-12-20T17:05:21.311134+00:00",
+      "ts": "2026-12-20T17:40:22.861171+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "deadlines.cascaded",
       "summary": "PATCH by svc:application: deadlines.cascaded (ADMISSION \u2192 ADMISSION)",
       "data": {
-        "mutation_id": "2421fe68",
+        "mutation_id": "d923ba9b",
         "basis": {
           "narration": {
             "mode": "deadlines",
@@ -2283,22 +2283,22 @@
         },
         "actor detail": ""
       },
-      "mutation_id": "2421fe68",
+      "mutation_id": "d923ba9b",
       "version": 33
     },
     {
       "seq": 34,
-      "ts": "2026-12-20T17:05:21.332784+00:00",
+      "ts": "2026-12-20T17:40:22.885061+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "finance.confirmed",
       "summary": "PATCH by svc:postadmission: finance.confirmed (ADMISSION \u2192 FINANCING_READY)",
       "data": {
-        "mutation_id": "fd8d7d14",
+        "mutation_id": "8bdafddd",
         "basis": {
           "narration": {
             "mode": "finance",
-            "receipt_id": "finance:FIN-F0107E",
+            "receipt_id": "finance:FIN-F0ACAE",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2310,33 +2310,33 @@
         },
         "actor detail": "FinanceAgent"
       },
-      "mutation_id": "fd8d7d14",
+      "mutation_id": "8bdafddd",
       "version": 34
     },
     {
       "seq": 35,
-      "ts": "2026-12-20T17:05:21.353116+00:00",
+      "ts": "2026-12-20T17:40:22.911708+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "insurance.confirmed",
       "summary": "PATCH by svc:postadmission: insurance.confirmed (FINANCING_READY \u2192 FINANCING_READY)",
       "data": {
-        "mutation_id": "3dc33c2f",
+        "mutation_id": "611d0029",
         "basis": {},
         "actor detail": "InsuranceAgent"
       },
-      "mutation_id": "3dc33c2f",
+      "mutation_id": "611d0029",
       "version": 35
     },
     {
       "seq": 36,
-      "ts": "2026-12-20T17:05:21.379409+00:00",
+      "ts": "2026-12-20T17:40:22.936848+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "consulate.routed",
       "summary": "PATCH by svc:postadmission: consulate.routed (FINANCING_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "8217bccc",
+        "mutation_id": "a2b99b11",
         "basis": {
           "engine": "consular-table",
           "entry_id": "consular:Jordan",
@@ -2350,53 +2350,53 @@
         },
         "actor detail": "ConsularRoutingAgent"
       },
-      "mutation_id": "8217bccc",
+      "mutation_id": "a2b99b11",
       "version": 36
     },
     {
       "seq": 37,
-      "ts": "2026-12-20T17:05:21.454837+00:00",
+      "ts": "2026-12-20T17:40:23.047632+00:00",
       "actor": "svc:postadmission",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:postadmission: approval.requested (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "dc4dfe0e",
+        "mutation_id": "4d56c285",
         "basis": {
           "scope": "VISA",
           "op": "visa.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "dc4dfe0e",
+      "mutation_id": "4d56c285",
       "version": 37
     },
     {
       "seq": 38,
-      "ts": "2026-12-20T17:05:21.494743+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:23.082397+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (VISA_READY \u2192 VISA_READY)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "7f2d96d7",
+        "mutation_id": "69b06f52",
         "basis": {
-          "approval_id": "APR-569FD0E6"
+          "approval_id": "APR-E18C9A12"
         },
         "actor detail": ""
       },
-      "mutation_id": "7f2d96d7",
+      "mutation_id": "69b06f52",
       "version": 38
     },
     {
       "seq": 39,
-      "ts": "2026-12-20T17:05:21.548729+00:00",
+      "ts": "2026-12-20T17:40:23.134466+00:00",
       "actor": "svc:postadmission",
       "kind": "EXECUTE",
       "event": "visa.appointment_booked",
       "summary": "EXECUTE by svc:postadmission: visa.appointment_booked (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "5ede5097",
+        "mutation_id": "151e0c07",
         "basis": {
           "engine": "visa-checklist",
           "checklist_version": "2026-09-AA",
@@ -2417,73 +2417,73 @@
         },
         "actor detail": "VisaAgent"
       },
-      "mutation_id": "5ede5097",
+      "mutation_id": "151e0c07",
       "version": 39
     },
     {
       "seq": 40,
-      "ts": "2026-12-20T17:05:21.575181+00:00",
+      "ts": "2026-12-20T17:40:23.171113+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "payment.prepared",
       "summary": "PATCH by svc:application: payment.prepared (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "a8d28911",
+        "mutation_id": "70013775",
         "basis": {},
         "actor detail": ""
       },
-      "mutation_id": "a8d28911",
+      "mutation_id": "70013775",
       "version": 40
     },
     {
       "seq": 41,
-      "ts": "2026-12-20T17:05:21.613198+00:00",
+      "ts": "2026-12-20T17:40:23.229107+00:00",
       "actor": "svc:application",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:application: approval.requested (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "5710bff1",
+        "mutation_id": "c7977f03",
         "basis": {
           "scope": "PAYMENT",
           "op": "payment.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "5710bff1",
+      "mutation_id": "c7977f03",
       "version": 41
     },
     {
       "seq": 42,
-      "ts": "2026-12-20T17:05:21.645070+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:23.270222+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (VISA_READY \u2192 VISA_READY)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "d169bc7a",
+        "mutation_id": "a5eae61f",
         "basis": {
-          "approval_id": "APR-315B5977"
+          "approval_id": "APR-41C910B3"
         },
         "actor detail": ""
       },
-      "mutation_id": "d169bc7a",
+      "mutation_id": "a5eae61f",
       "version": 42
     },
     {
       "seq": 43,
-      "ts": "2026-12-20T17:05:21.681871+00:00",
+      "ts": "2026-12-20T17:40:23.320630+00:00",
       "actor": "svc:application",
       "kind": "EXECUTE",
       "event": "payment.confirmed",
       "summary": "EXECUTE by svc:application: payment.confirmed (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "d74b1e20",
+        "mutation_id": "ad40095f",
         "basis": {
-          "prep_id": "ab182f55",
+          "prep_id": "a07f6d79",
           "narration": {
             "mode": "payment",
-            "receipt_id": "payment:RCPT-4BC2D96A",
+            "receipt_id": "payment:RCPT-D09F7BA4",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2495,53 +2495,53 @@
         },
         "actor detail": "PaymentAgent"
       },
-      "mutation_id": "d74b1e20",
+      "mutation_id": "ad40095f",
       "version": 43
     },
     {
       "seq": 44,
-      "ts": "2026-12-20T17:05:21.774133+00:00",
+      "ts": "2026-12-20T17:40:23.417918+00:00",
       "actor": "svc:postadmission",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:postadmission: approval.requested (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "92f33ac3",
+        "mutation_id": "c1299297",
         "basis": {
           "scope": "VISA",
           "op": "visa.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "92f33ac3",
+      "mutation_id": "c1299297",
       "version": 44
     },
     {
       "seq": 45,
-      "ts": "2026-12-20T17:05:21.812549+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:23.484375+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (VISA_READY \u2192 VISA_READY)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (VISA_READY \u2192 VISA_READY)",
       "data": {
-        "mutation_id": "93191fa1",
+        "mutation_id": "e7592c74",
         "basis": {
-          "approval_id": "APR-681E20B4"
+          "approval_id": "APR-B994FABF"
         },
         "actor detail": ""
       },
-      "mutation_id": "93191fa1",
+      "mutation_id": "e7592c74",
       "version": 45
     },
     {
       "seq": 46,
-      "ts": "2026-12-20T17:05:21.857626+00:00",
+      "ts": "2026-12-20T17:40:23.544661+00:00",
       "actor": "svc:postadmission",
       "kind": "EXECUTE",
       "event": "visa.submitted",
       "summary": "EXECUTE by svc:postadmission: visa.submitted (VISA_READY \u2192 VISA_SUBMITTED)",
       "data": {
-        "mutation_id": "cec5d7f5",
+        "mutation_id": "51539e17",
         "basis": {
           "engine": "visa-checklist",
           "checklist_version": "2026-09-AA",
@@ -2560,63 +2560,63 @@
         },
         "actor detail": "VisaAgent"
       },
-      "mutation_id": "cec5d7f5",
+      "mutation_id": "51539e17",
       "version": 46
     },
     {
       "seq": 47,
-      "ts": "2026-12-20T17:05:21.898055+00:00",
+      "ts": "2026-12-20T17:40:23.581810+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "visa.granted",
       "summary": "PATCH by svc:postadmission: visa.granted (VISA_SUBMITTED \u2192 VISA_GRANTED)",
       "data": {
-        "mutation_id": "30fc66aa",
+        "mutation_id": "a076adcd",
         "basis": {},
         "actor detail": "German mission"
       },
-      "mutation_id": "30fc66aa",
+      "mutation_id": "a076adcd",
       "version": 47
     },
     {
       "seq": 48,
-      "ts": "2026-12-20T17:05:21.922646+00:00",
+      "ts": "2026-12-20T17:40:23.633116+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "housing.options",
       "summary": "PATCH by svc:postadmission: housing.options (VISA_GRANTED \u2192 VISA_GRANTED)",
       "data": {
-        "mutation_id": "d709f739",
+        "mutation_id": "092b72ed",
         "basis": {},
         "actor detail": "HousingAgent"
       },
-      "mutation_id": "d709f739",
+      "mutation_id": "092b72ed",
       "version": 48
     },
     {
       "seq": 49,
-      "ts": "2026-12-20T17:05:21.947608+00:00",
+      "ts": "2026-12-20T17:40:23.672501+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "housing.secured",
       "summary": "PATCH by svc:postadmission: housing.secured (VISA_GRANTED \u2192 HOUSING_SECURED)",
       "data": {
-        "mutation_id": "238cdec6",
+        "mutation_id": "42e6f83c",
         "basis": {},
         "actor detail": "HousingAgent"
       },
-      "mutation_id": "238cdec6",
+      "mutation_id": "42e6f83c",
       "version": 49
     },
     {
       "seq": 50,
-      "ts": "2026-12-20T17:05:21.964527+00:00",
+      "ts": "2026-12-20T17:40:23.723655+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "travel.planned",
       "summary": "PATCH by svc:postadmission: travel.planned (HOUSING_SECURED \u2192 TRAVEL)",
       "data": {
-        "mutation_id": "0a0e8f66",
+        "mutation_id": "2e1159aa",
         "basis": {
           "narration": {
             "mode": "travel",
@@ -2632,133 +2632,133 @@
         },
         "actor detail": "TravelAgent"
       },
-      "mutation_id": "0a0e8f66",
+      "mutation_id": "2e1159aa",
       "version": 50
     },
     {
       "seq": 51,
-      "ts": "2026-12-20T17:05:21.989525+00:00",
+      "ts": "2026-12-20T17:40:23.783609+00:00",
       "actor": "svc:postadmission",
       "kind": "PATCH",
       "event": "arrival.confirmed",
       "summary": "PATCH by svc:postadmission: arrival.confirmed (TRAVEL \u2192 ARRIVED)",
       "data": {
-        "mutation_id": "0c7a7b93",
+        "mutation_id": "75c12a69",
         "basis": {},
         "actor detail": "student"
       },
-      "mutation_id": "0c7a7b93",
+      "mutation_id": "75c12a69",
       "version": 51
     },
     {
       "seq": 52,
-      "ts": "2026-12-20T17:05:22.012433+00:00",
+      "ts": "2026-12-20T17:40:23.844058+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "anmeldung.registered",
       "summary": "PATCH by svc:enrolment: anmeldung.registered (ARRIVED \u2192 ANMELDUNG)",
       "data": {
-        "mutation_id": "a5f5bc24",
+        "mutation_id": "aefda8f4",
         "basis": {},
         "actor detail": "AnmeldungAgent"
       },
-      "mutation_id": "a5f5bc24",
+      "mutation_id": "aefda8f4",
       "version": 52
     },
     {
       "seq": 53,
-      "ts": "2026-12-20T17:05:22.046229+00:00",
+      "ts": "2026-12-20T17:40:23.894907+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "permit.applied",
       "summary": "PATCH by svc:enrolment: permit.applied (ANMELDUNG \u2192 ANMELDUNG)",
       "data": {
-        "mutation_id": "fc4b9598",
+        "mutation_id": "569e7000",
         "basis": {},
         "actor detail": "ResidencePermitAgent"
       },
-      "mutation_id": "fc4b9598",
+      "mutation_id": "569e7000",
       "version": 53
     },
     {
       "seq": 54,
-      "ts": "2026-12-20T17:05:22.071750+00:00",
+      "ts": "2026-12-20T17:40:23.935465+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "permit.issued",
       "summary": "PATCH by svc:enrolment: permit.issued (ANMELDUNG \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "c0730ef1",
+        "mutation_id": "c082c7cc",
         "basis": {},
         "actor detail": "ResidencePermitAgent"
       },
-      "mutation_id": "c0730ef1",
+      "mutation_id": "c082c7cc",
       "version": 54
     },
     {
       "seq": 55,
-      "ts": "2026-12-20T17:05:22.107737+00:00",
+      "ts": "2026-12-20T17:40:24.005530+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "payment.prepared",
       "summary": "PATCH by svc:application: payment.prepared (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "dc7256c2",
+        "mutation_id": "f7be7191",
         "basis": {},
         "actor detail": ""
       },
-      "mutation_id": "dc7256c2",
+      "mutation_id": "f7be7191",
       "version": 55
     },
     {
       "seq": 56,
-      "ts": "2026-12-20T17:05:22.179799+00:00",
+      "ts": "2026-12-20T17:40:24.087612+00:00",
       "actor": "svc:application",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:application: approval.requested (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "746d32e8",
+        "mutation_id": "9728bd77",
         "basis": {
           "scope": "PAYMENT",
           "op": "payment.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "746d32e8",
+      "mutation_id": "9728bd77",
       "version": 56
     },
     {
       "seq": 57,
-      "ts": "2026-12-20T17:05:22.213661+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:24.166259+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "9c4a7bba",
+        "mutation_id": "9eece28b",
         "basis": {
-          "approval_id": "APR-57401976"
+          "approval_id": "APR-3EF4FD8D"
         },
         "actor detail": ""
       },
-      "mutation_id": "9c4a7bba",
+      "mutation_id": "9eece28b",
       "version": 57
     },
     {
       "seq": 58,
-      "ts": "2026-12-20T17:05:22.299086+00:00",
+      "ts": "2026-12-20T17:40:24.240514+00:00",
       "actor": "svc:application",
       "kind": "EXECUTE",
       "event": "payment.confirmed",
       "summary": "EXECUTE by svc:application: payment.confirmed (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "be20d1b2",
+        "mutation_id": "e44f8ade",
         "basis": {
-          "prep_id": "645e87bb",
+          "prep_id": "9dac2d45",
           "narration": {
             "mode": "payment",
-            "receipt_id": "payment:RCPT-554675D0",
+            "receipt_id": "payment:RCPT-75845AFD",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2770,87 +2770,87 @@
         },
         "actor detail": "PaymentAgent"
       },
-      "mutation_id": "be20d1b2",
+      "mutation_id": "e44f8ade",
       "version": 58
     },
     {
       "seq": 59,
-      "ts": "2026-12-20T17:05:22.332999+00:00",
+      "ts": "2026-12-20T17:40:24.284241+00:00",
       "actor": "svc:application",
       "kind": "PATCH",
       "event": "payment.semester_fee",
       "summary": "PATCH by svc:application: payment.semester_fee (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "ac025f29",
+        "mutation_id": "a5a4ef53",
         "basis": {},
         "actor detail": "PaymentAgent"
       },
-      "mutation_id": "ac025f29",
+      "mutation_id": "a5a4ef53",
       "version": 59
     },
     {
       "seq": 60,
-      "ts": "2026-12-20T17:05:22.398684+00:00",
+      "ts": "2026-12-20T17:40:24.342957+00:00",
       "actor": "svc:enrolment",
       "kind": "APPROVE",
       "event": "approval.requested",
       "summary": "APPROVE by svc:enrolment: approval.requested (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "3e775482",
+        "mutation_id": "df3d72f3",
         "basis": {
           "scope": "ENROLMENT",
           "op": "enrolment.execute"
         },
         "actor detail": ""
       },
-      "mutation_id": "3e775482",
+      "mutation_id": "df3d72f3",
       "version": 60
     },
     {
       "seq": 61,
-      "ts": "2026-12-20T17:05:22.447127+00:00",
-      "actor": "student:STU-A62065EB",
+      "ts": "2026-12-20T17:40:24.404975+00:00",
+      "actor": "student:STU-98197FFD",
       "kind": "APPROVE",
       "event": "approval.decided",
-      "summary": "APPROVE by student:STU-A62065EB: approval.decided (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
+      "summary": "APPROVE by student:STU-98197FFD: approval.decided (RESIDENCE_PERMIT \u2192 RESIDENCE_PERMIT)",
       "data": {
-        "mutation_id": "a5ccd68c",
+        "mutation_id": "46617e0b",
         "basis": {
-          "approval_id": "APR-B5C133F6"
+          "approval_id": "APR-71E50A35"
         },
         "actor detail": ""
       },
-      "mutation_id": "a5ccd68c",
+      "mutation_id": "46617e0b",
       "version": 61
     },
     {
       "seq": 62,
-      "ts": "2026-12-20T17:05:22.510182+00:00",
+      "ts": "2026-12-20T17:40:24.477377+00:00",
       "actor": "svc:enrolment",
       "kind": "EXECUTE",
       "event": "enrolment.completed",
       "summary": "EXECUTE by svc:enrolment: enrolment.completed (RESIDENCE_PERMIT \u2192 ENROLMENT)",
       "data": {
-        "mutation_id": "8ab719b0",
+        "mutation_id": "765d0841",
         "basis": {},
         "actor detail": "EnrolmentAgent"
       },
-      "mutation_id": "8ab719b0",
+      "mutation_id": "765d0841",
       "version": 62
     },
     {
       "seq": 63,
-      "ts": "2026-12-20T17:05:22.542333+00:00",
+      "ts": "2026-12-20T17:40:24.535381+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "courses.registered",
       "summary": "PATCH by svc:enrolment: courses.registered (ENROLMENT \u2192 COURSE_REGISTRATION)",
       "data": {
-        "mutation_id": "35ac1f44",
+        "mutation_id": "5773640e",
         "basis": {
           "narration": {
             "mode": "courses",
-            "receipt_id": "courses:518536:WiSe 2026/27",
+            "receipt_id": "courses:563006:WiSe 2026/27",
             "reader": "none",
             "confidence": 0.0,
             "needs_human": false,
@@ -2862,18 +2862,18 @@
         },
         "actor detail": "CourseRegistrationAgent"
       },
-      "mutation_id": "35ac1f44",
+      "mutation_id": "5773640e",
       "version": 63
     },
     {
       "seq": 64,
-      "ts": "2026-12-20T17:05:22.577376+00:00",
+      "ts": "2026-12-20T17:40:24.576241+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "orientation.planned",
       "summary": "PATCH by svc:enrolment: orientation.planned (COURSE_REGISTRATION \u2192 ORIENTATION)",
       "data": {
-        "mutation_id": "886b90c3",
+        "mutation_id": "22e2916a",
         "basis": {
           "narration": {
             "mode": "orientation",
@@ -2889,18 +2889,18 @@
         },
         "actor detail": "OrientationAgent"
       },
-      "mutation_id": "886b90c3",
+      "mutation_id": "22e2916a",
       "version": 64
     },
     {
       "seq": 65,
-      "ts": "2026-12-20T17:05:22.616086+00:00",
+      "ts": "2026-12-20T17:40:24.620996+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "services.linked",
       "summary": "PATCH by svc:enrolment: services.linked (ORIENTATION \u2192 ORIENTATION)",
       "data": {
-        "mutation_id": "1d9ae2d7",
+        "mutation_id": "49c5456b",
         "basis": {
           "narration": {
             "mode": "services",
@@ -2916,37 +2916,37 @@
         },
         "actor detail": "StudentServicesAgent"
       },
-      "mutation_id": "1d9ae2d7",
+      "mutation_id": "49c5456b",
       "version": 65
     },
     {
       "seq": 66,
-      "ts": "2026-12-20T17:05:22.665149+00:00",
+      "ts": "2026-12-20T17:40:24.658225+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "firstday.reached",
       "summary": "PATCH by svc:enrolment: firstday.reached (ORIENTATION \u2192 FIRST_DAY)",
       "data": {
-        "mutation_id": "400ef37d",
+        "mutation_id": "4b708182",
         "basis": {},
         "actor detail": "student"
       },
-      "mutation_id": "400ef37d",
+      "mutation_id": "4b708182",
       "version": 66
     },
     {
       "seq": 67,
-      "ts": "2026-12-20T17:05:22.695523+00:00",
+      "ts": "2026-12-20T17:40:24.702293+00:00",
       "actor": "svc:enrolment",
       "kind": "PATCH",
       "event": "study.activated",
       "summary": "PATCH by svc:enrolment: study.activated (FIRST_DAY \u2192 ACTIVE_STUDENT)",
       "data": {
-        "mutation_id": "5a514b3c",
+        "mutation_id": "d4857da0",
         "basis": {},
         "actor detail": "university"
       },
-      "mutation_id": "5a514b3c",
+      "mutation_id": "d4857da0",
       "version": 67
     }
   ],
@@ -2964,6 +2964,6 @@
     "write_policy": "1.0.0"
   },
   "idempotency_keys": [],
-  "created_at": "2026-12-20T17:05:20.521370+00:00",
-  "updated_at": "2026-12-20T17:05:22.695481+00:00"
+  "created_at": "2026-12-20T17:40:21.996571+00:00",
+  "updated_at": "2026-12-20T17:40:24.702272+00:00"
 }

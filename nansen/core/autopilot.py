@@ -203,7 +203,7 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
             return Step("ApplicationService", "submit_portal", {}, "SUBMISSION gate", gate="SUBMISSION", needs_approver=True)
         return Stop(BLOCKED, f"No submission path for route {route}", "STUDIENKOLLEG routes are handled outside the portal flow.", need=["counsellor"])
     if s == "VPD_REQUESTED":
-        if route == "UNI_ASSIST" and case.submissions.ua.get("status") not in ("SUBMITTED", "VPD_ISSUED", "FORWARDED"):
+        if route == "UNI_ASSIST" and case.submissions.ua.status not in ("SUBMITTED", "VPD_ISSUED", "FORWARDED"):
             if not _fee_done(case, "UNI_ASSIST_FEE"):
                 prep = _prep_open(case, "UNI_ASSIST_FEE")
                 if prep is None:
@@ -217,7 +217,7 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
     # 6.1: a refusal reported by the world is a BLOCK, not a wait — never show "waiting" over a letter that already said no
     if case.admission.status == "REJECT":
         return Stop(BLOCKED, "Admission rejected", case.admission.rejection_class or "", need=["counsellor"])
-    if case.submissions.ua.get("status") == "REJECTED_FORMAL":
+    if case.submissions.ua.status == "REJECTED_FORMAL":
         return Stop(BLOCKED, "uni-assist rejected the file on formal grounds", "Documents or deadline; a counsellor must look before anything is resubmitted.", need=["counsellor"])
     if s == "APPLICATION_SUBMITTED":
         if route == "UNI_ASSIST":
@@ -225,7 +225,7 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
         return Stop(EXTERNAL, "Waiting for the university's decision", "Submitted on the portal.", need=["admission.decided"],
                     resume_hint="ApplicationService.record_portal_decision")
     if s in ("PAYMENT_CONFIRMED", "UNDER_REVIEW", "FORWARDED"):
-        if route == "UNI_ASSIST" and case.submissions.ua.get("status") == "SUBMITTED":
+        if route == "UNI_ASSIST" and case.submissions.ua.status == "SUBMITTED":
             return Stop(EXTERNAL, "Waiting for uni-assist", "They check the file and issue the VPD / forward it.", need=["uniassist.decided"],
                         resume_hint="ApplicationService.record_ua_decision")
         return Stop(EXTERNAL, "Waiting for the university's decision", "", need=["admission.decided"], resume_hint="ApplicationService.record_portal_decision")
@@ -233,7 +233,7 @@ def plan(case: ApplicationCase, inputs: dict | None = None, today: str | None = 
         pf = case.documents.preflight
         if not pf.passed or not pf.for_university:
             return Step("DocumentService", "preflight", {"today": today, "for_university": True}, "university-gate preflight")
-        if case.submissions.portal.get("status") in ("SUBMITTED", "CONDITIONAL", "ADMITTED"):
+        if case.submissions.portal.status in ("SUBMITTED", "CONDITIONAL", "ADMITTED"):
             return Stop(EXTERNAL, "Waiting for the university's decision", "", need=["admission.decided"])
         return Step("ApplicationService", "submit_portal", {}, "SUBMISSION gate", gate="SUBMISSION", needs_approver=True)
 

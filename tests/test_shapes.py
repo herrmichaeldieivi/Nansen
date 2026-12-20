@@ -1,4 +1,4 @@
-"""WS4 §2 (S9 / B-06): the typed case shape.
+"""WS4 §2–§3 (S9 / B-06): the typed case shape.
 
 Three obligations, one per section of this file:
 
@@ -34,7 +34,7 @@ def _load(name: str) -> dict:
 
 # ------------------------------------------------------------ 1. inventory
 def test_schema_version_is_declared_in_exactly_two_places():
-    assert SCHEMA_VERSION == 3
+    assert SCHEMA_VERSION == 4
     assert ApplicationCase.model_fields["schema_version"].default == SCHEMA_VERSION
 
 
@@ -58,7 +58,8 @@ def test_every_core_model_is_strict_except_the_ws6_allowlist():
 
 def test_statuses_are_enums_and_fail_closed():
     for name in ("DocumentStatus", "TranslationStatus", "QcStatus", "VpdStatus",
-                 "PreparedStatus", "ExecutedStatus", "FindingSeverity"):
+                 "PreparedStatus", "ExecutedStatus", "FindingSeverity",
+                 "UaStatus", "PortalStatus"):
         assert issubclass(getattr(T, name), Enum), name
     assert T.QcResult().status is T.QcStatus.FAIL          # fail-closed default
     assert T.PreflightResult().passed is None              # not run != failed
@@ -81,13 +82,13 @@ def test_qc_verdict_has_one_spelling():
 
 
 # ------------------------------------------------------------ 2. round-trip
-def test_v1_body_round_trips_through_both_migrations():
+def test_v1_body_round_trips_through_every_migration():
     """load -> upgrade -> validate -> dump == golden. Every historical key the
     v1 writer left behind (qc_status, float money, executed_at, incidental
     `reader`/`v1_batch`/`legacy_note`) either becomes its current spelling or
     is projected away — nothing is silently tolerated on the way in."""
     legacy = _load("v1_case.json")
-    golden = _load("v3_golden.json")
+    golden = _load("golden.json")
 
     upgraded = upgrade(legacy)
     assert upgraded["schema_version"] == SCHEMA_VERSION
@@ -96,7 +97,7 @@ def test_v1_body_round_trips_through_both_migrations():
 
 
 def test_upgrade_is_idempotent_and_current_bodies_pass_through():
-    golden = _load("v3_golden.json")
+    golden = _load("golden.json")
     once = upgrade(_load("v1_case.json"))
     assert upgrade(once) == once                     # a second run changes nothing
     assert upgrade(golden) == golden                 # a current body is untouched
@@ -104,7 +105,7 @@ def test_upgrade_is_idempotent_and_current_bodies_pass_through():
 
 def test_v2_body_upgrades_documents_only():
     """A payments-typed v2 body must run exactly step 2 on documents."""
-    golden = _load("v3_golden.json")
+    golden = _load("golden.json")
     v2 = copy.deepcopy(golden)
     v2["schema_version"] = 2
     v2["documents"]["qc"]["qc_status"] = v2["documents"]["qc"].pop("status")
@@ -115,10 +116,38 @@ def test_v2_body_upgrades_documents_only():
     assert ApplicationCase.model_validate(upgraded).model_dump(mode="json") == golden
 
 
+def test_v3_body_upgrades_submissions_to_typed():
+    """A v3 body carries dict submissions. v3_to_v4 projects them onto the
+    typed channels: known fields survive, incidental legacy keys are dropped,
+    an empty status becomes None (never submitted, not submitted-as-empty)."""
+    golden = _load("golden.json")
+    v3 = copy.deepcopy(golden)
+    v3["schema_version"] = 3
+    v3["submissions"] = {
+        "ua": {"uni_assist_id": "UA-1", "status": "UNDER_REVIEW",
+               "submitted_at": "2026-01-02T10:00:00+00:00",
+               "approval_id": "ap-1", "reader": "legacy-v3-writer"},
+        "portal": {"submission_id": "", "status": ""},
+    }
+
+    upgraded = upgrade(v3)
+    assert upgraded["schema_version"] == SCHEMA_VERSION
+    assert upgraded["submissions"]["ua"] == {
+        "uni_assist_id": "UA-1", "status": "UNDER_REVIEW",
+        "submitted_at": "2026-01-02T10:00:00+00:00", "approval_id": "ap-1"}
+    assert upgraded["submissions"]["portal"]["status"] is None
+    assert "reader" not in upgraded["submissions"]["ua"]
+
+    case = ApplicationCase.model_validate(upgraded)
+    assert case.submissions.ua.status is T.UaStatus.UNDER_REVIEW
+    assert case.submissions.portal.status is None
+    assert case.submissions.ua.uni_assist_id == "UA-1"
+
+
 def test_golden_is_canonical():
     """The golden itself validates and re-dumps identically (no hidden
     coercion, no default that only appears on the second pass)."""
-    golden = _load("v3_golden.json")
+    golden = _load("golden.json")
     assert ApplicationCase.model_validate(golden).model_dump(mode="json") == golden
 
 
@@ -147,6 +176,10 @@ def test_unknown_legacy_keys_are_projected_away_not_fatal():
     {"documents": {"vpd": {"status": "MAYBE"}}},        # unknown VPD status
     {"documents": {"checklist": {"missing": "DegreeCertificate"}}},
     {"documents": {"preflight": {"failures": {"a": 1}}}},
+    {"submissions": "nope"},                           # submissions not an object
+    {"submissions": {"ua": [1]}},                      # channel not an object
+    {"submissions": {"ua": {"status": "MAYBE"}}},      # unknown ua status
+    {"submissions": {"portal": {"status": "MAYBE"}}},  # unknown portal status
 ])
 def test_unrecognised_shapes_are_refused(payload):
     with pytest.raises(CaseShapeError):

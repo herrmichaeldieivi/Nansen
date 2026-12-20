@@ -320,5 +320,5 @@ def test_autopilot_cannot_backdate_preflight_or_cross_deadline():
     assert case['documents']['preflight']['today']=='2026-08-01'
     assert any(f['check']=='deadline_valid' and 'already passed' in f['detail']
                for f in case['documents']['preflight']['failures'])
-    assert not case['submissions']['ua']
+    assert not case['submissions']['ua']['status']
     assert response.json()['stop']['kind']=='BLOCKED'

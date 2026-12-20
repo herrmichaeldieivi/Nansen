@@ -250,6 +250,56 @@ def money(value: Any) -> Money:
     return Money.from_major(value)
 
 
+# ---------------- submissions ----------------
+
+class UaStatus(str, Enum):
+    """uni-assist's answer about the file. Forward-only: a formal rejection is
+    terminal until a counsellor re-submits under a fresh approved execution."""
+
+    SUBMITTED = "SUBMITTED"
+    UNDER_REVIEW = "UNDER_REVIEW"
+    FORWARDED = "FORWARDED"
+    VPD_ISSUED = "VPD_ISSUED"
+    REJECTED_FORMAL = "REJECTED_FORMAL"
+
+
+class PortalStatus(str, Enum):
+    """The university portal's answer about a direct application."""
+
+    SUBMITTED = "SUBMITTED"
+    UNDER_REVIEW = "UNDER_REVIEW"
+    ADMITTED = "ADMITTED"
+    CONDITIONAL = "CONDITIONAL"
+    REJECTED = "REJECTED"
+
+
+class UaSubmission(BaseModel):
+    """One uni-assist submission record.
+
+    Creation needs an approved EXECUTE; the status then evolves forward via
+    recorded outcomes (R-LEDGER); every other field is write-once.
+    ``status = None`` means never submitted (the pre-WS4 shape was `{}`).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    uni_assist_id: str = ""
+    status: UaStatus | None = None
+    submitted_at: str = ""
+    approval_id: str = ""
+
+
+class PortalSubmission(BaseModel):
+    """One direct-portal submission record. Same rules as UaSubmission."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    submission_id: str = ""
+    status: PortalStatus | None = None
+    vpd_used: str = ""
+    approval_id: str = ""
+
+
 # ---------------- documents ----------------
 class DocumentStatus(str, Enum):
     UPLOADED = "UPLOADED"

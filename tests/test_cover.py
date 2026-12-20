@@ -268,7 +268,7 @@ def test_ledger_submission_evolution_rules():
     owner = f"student:{cases.get(cid).student.student_id}"
     out = attempt(cases, cid, {"submissions.ua": {
         "status": "UNDER_REVIEW", "uni_assist_id": "U1"}}, actor="svc:test")  # legit outcome: passes
-    assert out.case.submissions.ua["status"] == "UNDER_REVIEW"
+    assert out.case.submissions.ua.status == "UNDER_REVIEW"
     with pytest.raises(SpineRejected) as e:  # ref rewrite: blocked
         attempt(cases, cid, {"submissions.ua": {
             "status": "UNDER_REVIEW", "uni_assist_id": "U-FORGED"}}, actor="svc:test")
@@ -450,7 +450,7 @@ def test_two_units_one_approval_blocked():
                approvals=[exec_approval("route.confirm")])
     owner = f"student:{cases.get(cid).student.student_id}"
     ap = cases.request_approval(cid, "SUBMISSION", "submission.execute", "submit",
-                                {"submissions.ua": {}}, "svc:test")
+                                {"programmes.selected.programme_id": "p"}, "svc:test")
     cases.approve(cid, ap.approval_id, by=owner)
     with pytest.raises(SpineRejected) as e:
         cases.apply(CaseMutation(

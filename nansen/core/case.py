@@ -19,7 +19,8 @@ from pydantic import BaseModel, Field, field_validator
 
 from .clock import iso_now
 from .lifecycle import STATES as LIFECYCLE_STATES
-from .types import DocumentSetModel, PaymentState, VpdStatus
+from .types import (DocumentSetModel, PaymentState, PortalSubmission,
+                    UaSubmission, VpdStatus)
 
 
 def _uid(prefix: str = "") -> str:
@@ -80,8 +81,11 @@ class DocumentSet(DocumentSetModel):
 
 
 class SubmissionState(Record):
-    ua: dict = Field(default_factory=dict)
-    portal: dict = Field(default_factory=dict)
+    """WS4 §3: both channels are typed; a channel with no submission yet is
+    a model with `status = None`, never a missing key."""
+
+    ua: UaSubmission = Field(default_factory=UaSubmission)
+    portal: PortalSubmission = Field(default_factory=PortalSubmission)
 
 
 class AdmissionState(Record):
@@ -205,7 +209,7 @@ class CaseEvent(BaseModel):
 # ---------------- the aggregate ----------------
 class ApplicationCase(BaseModel):
     case_id: str
-    schema_version: int = 3   # WS4: bumped by core.migrations when a section shape changes
+    schema_version: int = 4   # WS4: bumped by core.migrations when a section shape changes
     student: Student = Field(default_factory=Student)
     university: str = ""
     programme_id: str = ""

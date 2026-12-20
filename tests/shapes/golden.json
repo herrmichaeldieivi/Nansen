@@ -1,6 +1,6 @@
 {
   "case_id": "case-shape-001",
-  "schema_version": 3,
+  "schema_version": 4,
   "student": {
     "student_id": "s-layal",
     "full_name": "Layal Haddad",
@@ -191,8 +191,18 @@
   },
   "deadlines": [],
   "submissions": {
-    "ua": {},
-    "portal": {}
+    "ua": {
+      "uni_assist_id": "",
+      "status": null,
+      "submitted_at": "",
+      "approval_id": ""
+    },
+    "portal": {
+      "submission_id": "",
+      "status": null,
+      "vpd_used": "",
+      "approval_id": ""
+    }
   },
   "payments": {
     "prepared": [

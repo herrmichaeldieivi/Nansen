@@ -17,11 +17,11 @@ from __future__ import annotations
 import logging
 from typing import Any, Callable
 
-from ..types import EUR, _to_minor
+from ..types import EUR, PortalStatus, UaStatus, _to_minor
 
 log = logging.getLogger("nansen.migrations")
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 
 class CaseShapeError(ValueError):
@@ -184,9 +184,65 @@ def v2_to_v3(raw: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+
+
+_SUB_FIELDS = {
+    "ua": ("uni_assist_id", "status", "submitted_at", "approval_id"),
+    "portal": ("submission_id", "status", "vpd_used", "approval_id"),
+}
+
+
+def _submission(raw: Any, channel: str) -> dict[str, Any]:
+    """Project one legacy submission channel onto its typed model.
+
+    Unknown record keys are debug-logged and dropped (v1 writers left
+    incidental metadata behind); an unknown *status* is refused — a status the
+    enum does not know is exactly the silent tolerance WS4 exists to remove.
+    """
+    if raw is None:
+        raw = {}
+    if not isinstance(raw, dict):
+        raise CaseShapeError(
+            f"submissions.{channel} must be an object, got {type(raw).__name__}")
+    fields = _SUB_FIELDS[channel]
+    out = {k: v for k, v in raw.items() if k in fields}
+    unknown = sorted(set(raw) - set(out))
+    if unknown:
+        log.debug("v3_to_v4: dropping unknown submissions.%s keys %s", channel, unknown)
+    status = out.get("status")
+    if status is None or status == "":
+        out["status"] = None       # None = never submitted, not "submitted"
+    else:
+        known = {m.value for m in (UaStatus if channel == "ua" else PortalStatus)}
+        if status not in known:
+            raise CaseShapeError(
+                f"submissions.{channel}.status is not a known status: {status!r}")
+    return out
+
+
+def v3_to_v4(raw: dict[str, Any]) -> dict[str, Any]:
+    """WS4 step 3 — ``submissions`` becomes typed.
+
+    Both channels become models with a nullable status (None = never
+    submitted); legacy record keys are projected away, unknown statuses are
+    refused with ``CaseShapeError`` instead of reaching a strict model.
+    """
+    out = dict(raw)
+    subs = out.get("submissions")
+    if subs is None:
+        subs = {}
+    if not isinstance(subs, dict):
+        raise CaseShapeError(
+            f"submissions must be an object, got {type(subs).__name__}")
+    out["submissions"] = {"ua": _submission(subs.get("ua"), "ua"),
+                          "portal": _submission(subs.get("portal"), "portal")}
+    out["schema_version"] = 4
+    return out
+
 STEPS: list[tuple[int, Callable[[dict[str, Any]], dict[str, Any]]]] = [
     (1, v1_to_v2),
     (2, v2_to_v3),
+    (3, v3_to_v4),
 ]
 
 

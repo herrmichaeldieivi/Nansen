@@ -41,8 +41,8 @@ def _r_enrol_m10(c: ApplicationCase) -> str | None:
 
 
 def _r_submit_gate(c: ApplicationCase) -> str | None:
-    submitted = (c.submissions.ua.get("status") in ("SUBMITTED", *_UA_ADVANCED)
-                 or c.submissions.portal.get("status") in _SUBMITTED)
+    submitted = (c.submissions.ua.status in ("SUBMITTED", *_UA_ADVANCED)
+                 or c.submissions.portal.status in _SUBMITTED)
     if not submitted:
         return None
     if not c.route.confirmed:
@@ -55,7 +55,7 @@ def _r_submit_gate(c: ApplicationCase) -> str | None:
         return "submission requires a passed preflight"
     if c.programmes.selected.get("vpd_required") and c.documents.vpd.status != "ISSUED":
         # portal submission may carry the VPD itself; ua submission without VPD is fine pre-issue
-        if c.submissions.portal.get("status") in _SUBMITTED:
+        if c.submissions.portal.status in _SUBMITTED:
             return "portal submission requires an issued VPD for this programme"
     return None
 
@@ -67,7 +67,7 @@ def _r_route_gate(c: ApplicationCase) -> str | None:
 
 
 def _r_vpd_use(c: ApplicationCase) -> str | None:
-    if c.submissions.portal.get("vpd_used"):
+    if c.submissions.portal.vpd_used:
         vpd = c.documents.vpd
         if vpd.status != "ISSUED":
             return "portal submission references a VPD that was never issued"
@@ -128,7 +128,7 @@ def _r_payment_match(c: ApplicationCase) -> str | None:
 
 
 def _r_fee_before_ua_review(c: ApplicationCase) -> str | None:
-    if c.submissions.ua.get("status") in _UA_ADVANCED:
+    if c.submissions.ua.status in _UA_ADVANCED:
         fees = [e for e in c.payments.executed
                 if e.purpose in ("UNI_ASSIST_FEE", "VPD_FEE")
                 and e.status == "CONFIRMED"]
@@ -149,9 +149,9 @@ def commitment_units(c: ApplicationCase) -> dict[str, int]:
     if c.route.confirmed:
         units["route.confirm"] = 1
     units["payment.execute"] = len(c.payments.executed)
-    if (c.submissions.ua or {}).get("status") in _UA_SUBMITTED:
+    if c.submissions.ua.status in _UA_SUBMITTED:
         units["submission.execute"] += 1
-    if (c.submissions.portal or {}).get("status") in _SUBMITTED:
+    if c.submissions.portal.status in _SUBMITTED:
         units["submission.execute"] += 1
     if c.visa.appointment_date or c.visa.status == "APPOINTMENT_SCHEDULED":
         units["visa.execute"] += 1
@@ -287,10 +287,10 @@ def check_transition(case: ApplicationCase, candidate: ApplicationCase,
     # submission channels: creation needs approved execution; outcomes evolve
     # forward via notes; record fields immutable once set; no backwards moves
     for ch in ("ua", "portal"):
-        old = getattr(case.submissions, ch) or {}
-        new = getattr(candidate.submissions, ch) or {}
-        os_ = old.get("status", "") or ""
-        ns_ = new.get("status", "") or ""
+        old = getattr(case.submissions, ch).model_dump(mode="json")
+        new = getattr(candidate.submissions, ch).model_dump(mode="json")
+        os_ = old.get("status") or ""
+        ns_ = new.get("status") or ""
         if not os_ and ns_ and not exe:
             bad(f"submissions.{ch}.status",
                 f"claiming a submission ({ns_}) requires approved execution, not a recorded note")

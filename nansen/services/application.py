@@ -161,17 +161,19 @@ class ApplicationService(ServiceBase):
         case = self.cases.get(case_id)
         res = self._run("UniAssistAgent", case_id,
                          {"programme": case.programmes.selected, "fee_paid": True,
-                          "uni_assist_id": case.submissions.ua.get("uni_assist_id", ""),
-                          "ua_submitted_at": case.submissions.ua.get("submitted_at", "2026-01-01"),
+                          "uni_assist_id": case.submissions.ua.uni_assist_id,
+                          "ua_submitted_at": case.submissions.ua.submitted_at or "2026-01-01",
                           "simulate_ua_decision": decision})
         if not res.success:  # formal rejection: record, don't advance
             out = self._apply(
                 case_id, "uniassist.rejected",
-                {"submissions.ua": {**case.submissions.ua, "status": "REJECTED_FORMAL"},
+                {"submissions.ua": {**case.submissions.ua.model_dump(mode="json"),
+                                     "status": "REJECTED_FORMAL"},
                  "tickets": [*case.tickets, {"issue": "uni-assist formal rejection",
                                              "severity": "P1"}]}, transient=res.data)
             return {"ok": False, "case": out.case, "error": res.summary}
-        patch = {"submissions.ua": {**case.submissions.ua, "status": res.data["ua_status"]}}
+        patch = {"submissions.ua": {**case.submissions.ua.model_dump(mode="json"),
+                                     "status": res.data["ua_status"]}}
         if res.data["ua_status"] == "VPD_ISSUED":
             from datetime import date as _d, timedelta as _td
             patch["documents.vpd"] = {**case.documents.vpd.model_dump(mode="json"),
@@ -185,7 +187,7 @@ class ApplicationService(ServiceBase):
         case = self.cases.get(case_id)
         res = self._run("UniversityPortalAgent", case_id,
                          {"programme": case.programmes.selected,
-                          "submission_id": case.submissions.portal.get("submission_id", ""),
+                          "submission_id": case.submissions.portal.submission_id,
                           "simulate_portal_decision": decision,
                           "conditions": conditions or [], "reject_reason": reason})
         mapping = {"ADMITTED": "ACCEPT", "CONDITIONAL": "CONDITIONAL", "REJECTED": "REJECT"}
@@ -204,7 +206,8 @@ class ApplicationService(ServiceBase):
         status = mapping.get(res.data["portal_status"], "PENDING")
         out = self._apply(
             case_id, "admission.decided",
-            {"submissions.portal": {**case.submissions.portal, "status": res.data["portal_status"]},
+            {"submissions.portal": {**case.submissions.portal.model_dump(mode="json"),
+                                     "status": res.data["portal_status"]},
              "admission": {"status": status, "conditions": res.data.get("conditions", []),
                            "letter": True,
                            "decided_at": datetime.now(timezone.utc).isoformat(),
@@ -228,8 +231,8 @@ class ApplicationService(ServiceBase):
         order = ["PROSPECT", "PROFILE_CREATED", "QUALIFICATION_ASSESSED"]
         flags = {"qualified": st not in ("PROSPECT",),
                  "route_decided": bool(case.route.confirmed),
-                 "submitted": bool(case.submissions.ua.get("status") or
-                                   case.submissions.portal.get("status")),
+                 "submitted": bool(case.submissions.ua.status or
+                                   case.submissions.portal.status),
                  "under_review": st in ("UNDER_REVIEW", "FORWARDED"),
                  "admitted": case.admission.status in ("ACCEPT", "CONDITIONAL"),
                  "financing_done": case.finance.status == "CONFIRMED",
