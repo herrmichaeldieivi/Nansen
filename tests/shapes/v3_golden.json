@@ -1,0 +1,292 @@
+{
+  "case_id": "case-shape-001",
+  "schema_version": 3,
+  "student": {
+    "student_id": "s-layal",
+    "full_name": "Layal Haddad",
+    "nationality": "SY",
+    "residence_country": "",
+    "birthdate": "2003-05-14",
+    "email": "layal@example.org",
+    "education_country": "SY",
+    "gpa_percent": 82.4
+  },
+  "university": "",
+  "programme_id": "",
+  "status": "DOCUMENTS_VALIDATED",
+  "version": 7,
+  "qualification": {
+    "certificate": {},
+    "hzb_category": "",
+    "pathway": "",
+    "aps_required": false,
+    "date_checked": "",
+    "notes": "",
+    "source": ""
+  },
+  "programmes": {
+    "shortlist": [],
+    "selected": {}
+  },
+  "language": {
+    "status": "",
+    "required": [],
+    "plan": []
+  },
+  "route": {
+    "proposal": null,
+    "confirmed": null,
+    "route": ""
+  },
+  "documents": {
+    "items": [
+      {
+        "document_id": "doc-cert",
+        "application_id": "",
+        "type": "DegreeCertificate",
+        "original_language": "ar",
+        "file_url": "",
+        "checksum": "",
+        "certified": false,
+        "status": "VALIDATED",
+        "needs_translation": true,
+        "upload_date": "",
+        "client_ref": "",
+        "content": "",
+        "translation_id": "",
+        "verification_notes": "",
+        "superseded_at": "",
+        "holder_name": "Layal Haddad",
+        "issuer": "",
+        "issue_date": "",
+        "expiry_date": "",
+        "grade": "82.0%",
+        "pages_seen": null,
+        "pages_expected": null,
+        "pages_missing": false,
+        "has_official_stamp": false,
+        "has_signature": false,
+        "reading": {
+          "proposed": {
+            "grade": "82.4%",
+            "holder_name": "ليال حداد"
+          },
+          "confidence": 0.91,
+          "reader": "stub",
+          "prompt_version": "",
+          "model": "",
+          "at": "",
+          "confirmed": true,
+          "confirmed_by": "student:s-layal",
+          "confirmed_at": "2026-01-03T08:30:00+00:00",
+          "label_mismatch": false,
+          "accepted": {
+            "grade": "82.0%"
+          },
+          "corrections": {
+            "grade": "82.0%"
+          }
+        },
+        "findings": [],
+        "qc_findings": [
+          {
+            "code": "NAME_SCRIPT_DIFFERS",
+            "severity": "WARN",
+            "document_ref": "",
+            "message": "name printed in Arabic script",
+            "evidence": "",
+            "confidence": 0.0
+          }
+        ]
+      },
+      {
+        "document_id": "doc-passport",
+        "application_id": "",
+        "type": "Passport",
+        "original_language": "ar",
+        "file_url": "",
+        "checksum": "",
+        "certified": false,
+        "status": "VALIDATED",
+        "needs_translation": false,
+        "upload_date": "",
+        "client_ref": "",
+        "content": "",
+        "translation_id": "",
+        "verification_notes": "",
+        "superseded_at": "",
+        "holder_name": "",
+        "issuer": "",
+        "issue_date": "",
+        "expiry_date": "",
+        "grade": "",
+        "pages_seen": null,
+        "pages_expected": null,
+        "pages_missing": false,
+        "has_official_stamp": true,
+        "has_signature": false,
+        "reading": null,
+        "findings": [],
+        "qc_findings": []
+      }
+    ],
+    "checklist": {
+      "required": [
+        "DegreeCertificate",
+        "Passport"
+      ],
+      "have": [
+        "DegreeCertificate",
+        "Passport"
+      ],
+      "missing": [],
+      "advisory": [],
+      "held": []
+    },
+    "translations": [
+      {
+        "translation_id": "tr-cert",
+        "document_id": "doc-cert",
+        "type": "DegreeCertificate",
+        "source_lang": "ar",
+        "target_lang": "de",
+        "translator": "Certified-DE-042",
+        "status": "VERIFIED",
+        "certified": true,
+        "completed_at": "",
+        "checked_at": "",
+        "client_ref": "",
+        "findings": []
+      }
+    ],
+    "qc": {
+      "status": "PASS",
+      "issues": [],
+      "checked": 2,
+      "failure_code": "",
+      "reader": "stub",
+      "needs_human": false
+    },
+    "preflight": {
+      "passed": true,
+      "failures": [],
+      "warnings": [
+        {
+          "section": "language",
+          "check": "test_expiry",
+          "detail": "expires after arrival"
+        }
+      ],
+      "checked": 9,
+      "for_university": false,
+      "today": "2026-01-04"
+    },
+    "vpd": {
+      "vpd_id": "VPD-771",
+      "status": "ISSUED",
+      "expiry": "2027-01-02",
+      "submitted_at": "",
+      "note": "uni-assist preliminary review"
+    }
+  },
+  "deadlines": [],
+  "submissions": {
+    "ua": {},
+    "portal": {}
+  },
+  "payments": {
+    "prepared": [
+      {
+        "prep_id": "prep-visa-1",
+        "purpose": "VISA_FEE",
+        "amount": {
+          "amount_minor": 7500,
+          "currency": "EUR"
+        },
+        "status": "PREPARED",
+        "prepared_at": "2026-01-02T10:00:00+00:00"
+      }
+    ],
+    "executed": [
+      {
+        "transaction_id": "tx-9001",
+        "prepared_id": "prep-visa-1",
+        "application_id": "",
+        "purpose": "VISA_FEE",
+        "amount": {
+          "amount_minor": 7500,
+          "currency": "EUR"
+        },
+        "status": "CONFIRMED",
+        "receipt": "RCPT-44",
+        "date": "2026-01-02T10:05:00+00:00",
+        "reason": ""
+      }
+    ],
+    "voice": null
+  },
+  "admission": {
+    "status": "PENDING",
+    "conditions": [],
+    "letter": false,
+    "decided_at": "",
+    "rejection_class": ""
+  },
+  "finance": {
+    "case_id": "",
+    "type": "BLOCKED_ACCOUNT",
+    "status": "PENDING",
+    "amount_required": 0.0,
+    "amount_provided": 0.0,
+    "fact": {}
+  },
+  "visa": {
+    "case_id": "",
+    "mission": "",
+    "status": "NOT_STARTED",
+    "appointment_date": "",
+    "checklist_version": "",
+    "refusal_class": "",
+    "expiry": ""
+  },
+  "insurance": {
+    "provider": "",
+    "policy_start": "",
+    "m10_receipt": ""
+  },
+  "housing": {
+    "options": [],
+    "secured": {}
+  },
+  "travel": {
+    "itinerary": {},
+    "arrival_date": ""
+  },
+  "residence": {
+    "anmeldung": {},
+    "permit": {}
+  },
+  "enrolment": {
+    "matriculation_number": "",
+    "semester": "",
+    "semester_fee_tx": "",
+    "courses": [],
+    "orientation": [],
+    "services": []
+  },
+  "outreach": {
+    "contacts": [],
+    "threads": [],
+    "proposals": {},
+    "rules_version": ""
+  },
+  "consents": {},
+  "tickets": [],
+  "grants": [],
+  "approvals": [],
+  "events": [],
+  "policy_versions": {},
+  "idempotency_keys": [],
+  "created_at": "2026-01-01T09:00:00+00:00",
+  "updated_at": "2026-01-04T12:00:00+00:00"
+}

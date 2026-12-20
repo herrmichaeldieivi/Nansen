@@ -240,7 +240,7 @@ def test_preflight_failure_is_recorded_not_silent():
     owner = f"student:{cases.get(cid).student.student_id}"
     r = DocumentService(cases).preflight(cid, today="2026-04-01")
     assert not r["ok"] and r["preflight"]["failures"]
-    assert cases.get(cid).documents.preflight["passed"] is False  # on the spine
+    assert cases.get(cid).documents.preflight.passed is False  # on the spine
 
 
 def test_consistency_scan_clean_after_saga():

@@ -258,8 +258,8 @@ def test_nobody_but_the_owner_can_confirm_and_only_once():
     harness_for(AGENT, reader=StubReader(script=smart_clerk))
     doc = DocumentService(cases)
     doc.ingest(cid, SYRIA_FILES)
-    cert = next(d for d in cases.get(cid).documents.items if d["type"] == "DegreeCertificate")
-    did = cert["document_id"]
+    cert = next(d for d in cases.get(cid).documents.items if d.type == "DegreeCertificate")
+    did = cert.document_id
 
     # (i) a SERVICE trying to confirm: rejected by the spine, R-AI-ADVISORY
     r = doc.confirm_reading(cid, did, actor="svc:documents")
@@ -277,12 +277,12 @@ def test_nobody_but_the_owner_can_confirm_and_only_once():
     # (iii) the OWNER confirms, correcting the grade the clerk read
     r = doc.confirm_reading(cid, did, actor=owner, accept={"grade": "82.0%", "holder_name": "Layal Haddad"})
     assert r["ok"], r.get("error")
-    d = next(x for x in r["case"].documents.items if x["document_id"] == did)
-    assert d["grade"] == "82.0%" and d["holder_name"] == "Layal Haddad"
-    assert d["reading"]["confirmed"] and d["reading"]["confirmed_by"] == owner
+    d = next(x for x in r["case"].documents.items if x.document_id == did)
+    assert d.grade == "82.0%" and d.holder_name == "Layal Haddad"
+    assert d.reading.confirmed and d.reading.confirmed_by == owner
     # both differ from what the clerk read (82.4%, Arabic-script name): trail records both
-    assert d["reading"]["corrections"] == {"grade": "82.0%", "holder_name": "Layal Haddad"}
-    assert d["reading"]["proposed"]["grade"] == "82.4%"        # the AI's original stays visible
+    assert d.reading.corrections == {"grade": "82.0%", "holder_name": "Layal Haddad"}
+    assert d.reading.proposed["grade"] == "82.4%"        # the AI's original stays visible
     assert r["case"].events[-1].event == "documents.reading_confirmed"
     assert r["case"].events[-1].actor == owner
 
@@ -290,7 +290,7 @@ def test_nobody_but_the_owner_can_confirm_and_only_once():
     r2 = doc.confirm_reading(cid, did, actor=owner)
     assert not r2["ok"] and "write-once" in r2["error"]
     case = cases.get(cid)
-    items = [dict(x) for x in case.documents.items]
+    items = [x.model_dump(mode="json") for x in case.documents.items]
     tgt = next(x for x in items if x["document_id"] == did)
     tgt["reading"] = {**tgt["reading"], "confirmed_by": "svc:documents"}
     with pytest.raises(SpineRejected) as e:
@@ -309,7 +309,7 @@ def test_raw_patch_cannot_copy_ai_value_onto_record():
     DocumentService(cases).ingest(cid, SYRIA_FILES)
     case = cases.get(cid)
     for actor in (f"svc:documents", owner):
-        items = [dict(x) for x in case.documents.items]
+        items = [x.model_dump(mode="json") for x in case.documents.items]
         cert = next(x for x in items if x["type"] == "DegreeCertificate")
         cert["grade"] = cert["reading"]["proposed"]["grade"]     # copy without confirming
         with pytest.raises(SpineRejected) as e:
@@ -325,7 +325,7 @@ def test_reading_cannot_be_born_confirmed_by_a_service():
     harness_for(AGENT, reader=StubReader(script=smart_clerk))
     DocumentService(cases).ingest(cid, SYRIA_FILES)
     case = cases.get(cid)
-    items = [dict(x) for x in case.documents.items]
+    items = [x.model_dump(mode="json") for x in case.documents.items]
     cert = next(x for x in items if x["type"] == "DegreeCertificate")
     cert["reading"] = {**cert["reading"], "confirmed": True, "confirmed_by": "svc:documents",
                        "confirmed_at": "2026-09-06T00:00:00Z"}
@@ -342,7 +342,7 @@ def test_hold_resolution_reingests_and_supersedes_never_deletes():
     harness_for(AGENT, reader=StubReader(script=smart_clerk))
     doc = DocumentService(cases)
     doc.ingest(cid, SYRIA_FILES)
-    held = next(d for d in cases.get(cid).documents.items if d["status"] == "HOLD")
+    held = next(d for d in cases.get(cid).documents.items if d.status == "HOLD")
     # Layal re-scans both pages: the clerk no longer sees a missing page
     fixed = {"name": "thanawiyya-full.pdf", "type": "DegreeCertificate", "language": "ar",
              "content": "الشهادة الثانوية العامة ليال حداد 82.4 دمشق 2020 [page 1 of 2] ... [page 2 of 2] signed"}
@@ -355,13 +355,13 @@ def test_hold_resolution_reingests_and_supersedes_never_deletes():
             ex["has_signature"] = True
         return out
     harness_for(AGENT, reader=StubReader(script=clerk_ok))
-    out = doc.resolve_hold(cid, held["document_id"], actor=owner, replacement=fixed)
+    out = doc.resolve_hold(cid, held.document_id, actor=owner, replacement=fixed)
     assert out["ok"] and out["holds"] == []
     case = cases.get(cid)
-    statuses = {d["document_id"]: d["status"] for d in case.documents.items}
-    assert statuses[held["document_id"]] == "SUPERSEDED"      # history kept
+    statuses = {d.document_id: d.status.value for d in case.documents.items}
+    assert statuses[held.document_id] == "SUPERSEDED"      # history kept
     assert case.status == "DOCUMENTS_COLLECTED"               # now complete
-    assert case.documents.checklist["missing"] == []
+    assert case.documents.checklist.missing == []
 
 
 def test_full_flow_to_application_ready_with_smart_clerk():
@@ -381,20 +381,20 @@ def test_full_flow_to_application_ready_with_smart_clerk():
     out = doc.ingest(cid, SYRIA_FILES)
     assert out["ok"] and cases.get(cid).status == "DOCUMENTS_COLLECTED"
     for d in cases.get(cid).documents.items:
-        if not d.get("reading"):
+        if not d.reading:
             continue
-        take = dict(d["reading"]["proposed"])
-        if d["original_language"] == "ar":   # "confirm name as on passport" — a correction, kept in the trail
+        take = dict(d.reading.proposed)
+        if d.original_language == "ar":   # "confirm name as on passport" — a correction, kept in the trail
             take["holder_name"] = "Layal Haddad"
-        assert doc.confirm_reading(cid, d["document_id"], actor=owner, accept=take)["ok"]
+        assert doc.confirm_reading(cid, d.document_id, actor=owner, accept=take)["ok"]
     assert doc.validate(cid)["ok"]
     assert doc.translate(cid)["ok"]
     assert doc.validate(cid)["ok"]
     assert cases.get(cid).status == "APPLICATION_READY"
     # provenance survives to the end: every doc knows which eyes read it and who agreed
     for d in cases.get(cid).documents.items:
-        if d.get("reading"):
-            assert d["reading"]["reader"] == "stub" and d["reading"]["confirmed_by"] == owner
+        if d.reading:
+            assert d.reading.reader == "stub" and d.reading.confirmed_by == owner
 
 
 def test_cross_script_name_is_not_a_mismatch__exposed_by_4_1_fixed_by_4_2():

@@ -186,6 +186,11 @@ def _r_cover(c: ApplicationCase) -> str | None:
 
 def _js(v) -> str:
     import json
+
+    from pydantic import BaseModel
+
+    if isinstance(v, BaseModel):
+        v = v.model_dump(mode="json")
     return json.dumps(v, sort_keys=True, default=str)
 
 
@@ -474,10 +479,9 @@ def check_ai_advisory(case: ApplicationCase, candidate: ApplicationCase, mut) ->
         out.append({"rule": "R-AI-ADVISORY", "message": reason})
 
     owner = f"student:{case.student.student_id}" if case.student.student_id else None
-    old_docs = {d.get("document_id"): d for d in (case.documents.items or []) if isinstance(d, dict)}
-    for d in candidate.documents.items or []:
-        if not isinstance(d, dict):
-            continue
+    old_docs = {d.document_id: d.model_dump(mode="json")
+                for d in (case.documents.items or [])}
+    for d in (d.model_dump(mode="json") for d in (candidate.documents.items or [])):
         rd = d.get("reading")
         if not isinstance(rd, dict):
             continue

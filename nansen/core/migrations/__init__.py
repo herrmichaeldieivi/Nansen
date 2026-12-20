@@ -14,9 +14,12 @@ round-trip: load → upgrade → validate → dump == golden.
 """
 from __future__ import annotations
 
+import logging
 from typing import Any, Callable
 
 from ..types import EUR, _to_minor
+
+log = logging.getLogger("nansen.migrations")
 
 SCHEMA_VERSION = 3
 
@@ -73,23 +76,64 @@ def v1_to_v2(raw: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _project(obj: dict[str, Any], model: Any, label: str) -> dict[str, Any]:
+    """Keep only keys the live model declares.
+
+    v1 writers left incidental metadata on records (a `reader` here, an
+    `application_id` there). Passing it through would make the strict model
+    reject a perfectly good legacy store, so the migration projects the shape
+    explicitly — the keys that survive are exactly the ones we still read.
+    """
+    known = set(model.model_fields)
+    unknown = sorted(set(obj) - known)
+    if unknown:
+        log.debug("%s: dropping legacy keys %s", label, unknown)
+    return {k: v for k, v in obj.items() if k in known}
+
+
+def _item(d: dict[str, Any]) -> dict[str, Any]:
+    from ..types import DocumentFinding, DocumentItem, DocumentReading
+    out = _project(d, DocumentItem, "documents.items")
+    if isinstance(out.get("reading"), dict):
+        out["reading"] = _project(out["reading"], DocumentReading,
+                                  "documents.items.reading")
+    for key in ("findings", "qc_findings"):
+        entries = out.get(key)
+        if isinstance(entries, list):
+            out[key] = [_project(e, DocumentFinding, f"documents.items.{key}")
+                        if isinstance(e, dict) else e for e in entries]
+    return out
+
+
+def _translation(t: dict[str, Any]) -> dict[str, Any]:
+    from ..types import DocumentFinding, TranslationItem
+    out = _project(t, TranslationItem, "documents.translations")
+    entries = out.get("findings")
+    if isinstance(entries, list):
+        out["findings"] = [_project(e, DocumentFinding, "documents.translations.findings")
+                           if isinstance(e, dict) else e for e in entries]
+    return out
+
+
 def v2_to_v3(raw: dict[str, Any]) -> dict[str, Any]:
     """WS4 step 2 — ``documents`` becomes typed.
 
     ``qc.qc_status`` (v1 spelling) -> ``qc.status``; every sub-record is a
-    known object; unknown keys are dropped only where the v1 writer put them
-    there by accident, otherwise the shape is refused.
+    known object; unknown legacy keys are projected away instead of being
+    passed through to a strict model.
     """
+    from ..types import Checklist, PreflightResult, QcResult, VpdState
+
     out = dict(raw)
     docs = out.get("documents") or {}
     if not isinstance(docs, dict):
         raise CaseShapeError("documents must be an object")
 
-    def objects(key: str) -> list:
+    def objects(key: str, project) -> list:
         value = docs.get(key) or []
         if not isinstance(value, list) or any(not isinstance(v, dict) for v in value):
             raise CaseShapeError(f"documents.{key} must be a list of objects")
-        return [dict(v) for v in value]
+        return [project(dict(v)) for v in value]
 
     def section(key: str) -> dict:
         value = docs.get(key) or {}
@@ -97,12 +141,13 @@ def v2_to_v3(raw: dict[str, Any]) -> dict[str, Any]:
             raise CaseShapeError(f"documents.{key} must be an object")
         return dict(value)
 
-    items = objects("items")
-    translations = objects("translations")
+    items = objects("items", _item)
+    translations = objects("translations", _translation)
 
     qc = section("qc")
     if "qc_status" in qc:
-        qc.setdefault("status", qc.pop("qc_status"))
+        qc["status"] = qc.pop("qc_status")
+    qc = _project(qc, QcResult, "documents.qc")
     if "status" in qc:
         qc["status"] = str(qc["status"]).upper()
 
@@ -117,10 +162,12 @@ def v2_to_v3(raw: dict[str, Any]) -> dict[str, Any]:
             {"section": "", "check": "", "detail": str(e)}
             for e in entries
         ]
+    preflight = _project(preflight, PreflightResult, "documents.preflight")
 
     vpd = section("vpd")
     if "status" in vpd and vpd["status"] not in (None, "", "SUBMITTED", "ISSUED"):
         raise CaseShapeError(f"documents.vpd.status is not a known VPD status: {vpd['status']!r}")
+    vpd = _project(vpd, VpdState, "documents.vpd")
 
     checklist = section("checklist")
     for key in ("required", "have", "missing", "advisory", "held"):
@@ -128,6 +175,7 @@ def v2_to_v3(raw: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(value, list):
             raise CaseShapeError(f"documents.checklist.{key} must be a list")
         checklist[key] = [str(v) for v in value]
+    checklist = _project(checklist, Checklist, "documents.checklist")
 
     out["documents"] = {"items": items, "checklist": checklist,
                         "translations": translations, "qc": qc,

@@ -240,9 +240,9 @@ def test_through_the_spine_layal_passes_a_stranger_does_not():
     case = cases.get(cid)
     assert case.status == "DOCUMENTS_VALIDATED"
     assert case.events[-1].data["basis"]["reader"] == "stub"          # provenance in ink
-    cert = next(d for d in case.documents.items if d["type"] == "DegreeCertificate")
-    assert cert["qc_findings"][0]["code"] == "NAME_SCRIPT_DIFFERS"     # the floor's note stays
-    assert any(f["code"] == "NAME_VARIANT" for f in cert["qc_findings"])
+    cert = next(d for d in case.documents.items if d.type == "DegreeCertificate")
+    assert cert.qc_findings[0].code == "NAME_SCRIPT_DIFFERS"     # the floor's note stays
+    assert any(f.code == "NAME_VARIANT" for f in cert.qc_findings)
 
     # now a genuine stranger's passport lands in the vault: still a FAIL
     cases2 = CaseStore(bus=EventBus())

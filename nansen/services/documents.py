@@ -9,6 +9,14 @@ from ..core.preflight import run_preflight
 from . import ServiceBase
 
 
+def _dump(items) -> list[dict]:
+    """Case records are typed (WS4); agents and check functions read dicts."""
+    from pydantic import BaseModel
+
+    return [i.model_dump(mode="json") if isinstance(i, BaseModel) else dict(i)
+            for i in items]
+
+
 class DocumentService(ServiceBase):
     name = "documents"
 
@@ -17,12 +25,13 @@ class DocumentService(ServiceBase):
         document as `reading` (a proposal). Docs with a BLOCK finding enter as
         HOLD and do not satisfy the checklist until the student resolves them."""
         case = self.cases.get(case_id)
+        prior = _dump(case.documents.items)
         res = self._run("DocumentVaultAgent", case_id,
                          {"files": files, "route": case.route.route or "UNI_ASSIST",
                           "country": case.student.education_country,
                           "profile": {"full_name": case.student.full_name},
-                          "prior_documents": case.documents.items})
-        items = [*case.documents.items, *res.data["documents"]]
+                          "prior_documents": prior})
+        items = [*prior, *res.data["documents"]]
         cl = res.data["checklist"]
         event = "documents.collected" if not (cl["missing"] or cl.get("held")) else "documents.partial"
         reading = res.data.get("reading") or {}
@@ -50,7 +59,7 @@ class DocumentService(ServiceBase):
         method is convenience, not authority.
         """
         case = self.cases.get(case_id)
-        items = [dict(d) if isinstance(d, dict) else d for d in case.documents.items]
+        items = _dump(case.documents.items)
         doc = next((d for d in items if isinstance(d, dict) and d.get("document_id") == document_id), None)
         if doc is None:
             return {"ok": False, "error": f"unknown document {document_id}", "case": case}
@@ -87,7 +96,7 @@ class DocumentService(ServiceBase):
         file goes through the full harnessed intake again; the old one is
         superseded, never deleted (ledger stays honest)."""
         case = self.cases.get(case_id)
-        items = [dict(d) if isinstance(d, dict) else d for d in case.documents.items]
+        items = _dump(case.documents.items)
         doc = next((d for d in items if isinstance(d, dict) and d.get("document_id") == document_id), None)
         if doc is None or doc.get("status") != "HOLD":
             return {"ok": False, "error": f"document {document_id} is not on hold", "case": case}
@@ -109,7 +118,7 @@ class DocumentService(ServiceBase):
         profile = {"full_name": case.student.full_name, "birthdate": case.student.birthdate,
                    "gpa_percent": case.student.gpa_percent}
         res = self._run("DocumentQCAgent", case_id,
-                         {"documents": case.documents.items, "profile": profile})
+                         {"documents": _dump(case.documents.items), "profile": profile})
         if res.status.value == "NEEDS_INPUT":
             return self._err(case_id, res)
         reading = res.data.get("reading") or {}
@@ -134,7 +143,7 @@ class DocumentService(ServiceBase):
         translator, certified?}) ⇒ VERIFY each original↔translation pair (harnessed).
         A rejected pair records `translation.rejected` and does not advance."""
         case = self.cases.get(case_id)
-        payload = {"documents": case.documents.items,
+        payload = {"documents": _dump(case.documents.items),
                    "profile": {"full_name": case.student.full_name}}
         if translations:
             payload["translations"] = translations
@@ -171,9 +180,10 @@ class DocumentService(ServiceBase):
                         "email": case.student.email},
             "hzb_category": case.qualification.hzb_category,
             "programme": case.programmes.selected, "route": case.route.route,
-            "documents": case.documents.items, "translations": case.documents.translations,
+            "documents": _dump(case.documents.items),
+            "translations": _dump(case.documents.translations),
             "fee_paid": any(f.status == "CONFIRMED" for f in fees),
-            "vpd_id": case.documents.vpd.get("vpd_id", ""),
+            "vpd_id": case.documents.vpd.vpd_id,
             "final_deadline": case.programmes.selected.get("international_deadline", ""),
             "language": {"status": case.language.status,
                          "have_test": getattr(case.student, "german_test", None)
@@ -218,7 +228,8 @@ class DocumentService(ServiceBase):
         case = self.cases.get(case_id)
         expiry = (date.today() + timedelta(days=365)).isoformat()
         out = self._apply(case_id, "vpd.received",
-                           {"documents.vpd": {**case.documents.vpd, "status": "ISSUED",
+                           {"documents.vpd": {**case.documents.vpd.model_dump(mode="json"),
+                                              "status": "ISSUED",
                                               "expiry": expiry}},
-                           transient={"vpd_id": case.documents.vpd.get("vpd_id", "")})
+                           transient={"vpd_id": case.documents.vpd.vpd_id})
         return {"ok": True, "case": out.case}

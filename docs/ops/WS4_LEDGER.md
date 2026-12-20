@@ -15,3 +15,28 @@ Conclude the Nansen backend implementation and production readiness cycle by fin
 - Core subsystems: 41 passed, 11 skipped in 3.87s.
 - Full spine suite green (485 passed, 11 skipped, 1 xfailed).
 - Deployed and tracked under `https://github.com/herrmichaeldieivi/Nansen.git`.
+
+---
+
+## WS4 / S9 — Typed case model (B-06)
+
+One section per commit, never mixed with a persistence change. Order: payments → documents → submissions → admission/finance/visa/insurance → route → residence/travel/housing/enrolment → outreach.
+
+### §1 payments (in `fbaa58d`)
+- `amount: float` → `Money {amount_minor, currency}` (integer minor units, EUR-only `Literal`).
+- `PreparedPayment` / `ExecutedPayment` frozen, `R-PAYMENT-MATCH` matches on `prepared_id`.
+- `_jsonable()` normalises models for approval hashes and drift comparison.
+
+### §2 documents (this change)
+- **Models** (`core/types.py`): `DocumentItem`, `DocumentReading`, `DocumentFinding`, `TranslationItem`, `Checklist`, `QcResult`, `PreflightResult`, `PreflightFinding`, `VpdState` — all `extra="forbid"`; `NarrationProvenance` stays open until WS6 (single allowlist entry, enforced by test).
+- **One spelling**: `qc.status` is the only verdict key; `before`-validators still accept the v1 `qc_status` on the way in, and the dump never emits it.
+- **Tri-state preflight**: `passed: bool | None` — `None` = never run (the pre-WS4 `{}` shape), `False` = ran and failed. Collapsing those would turn "not checked" into "checked and bad" and break approval-drift rule 6.1.1 for un-run preflights.
+- **Migration `v2_to_v3`**: `_project`/`_item`/`_translation` keep only keys the live model declares; incidental v1 metadata (`reader`, `v1_batch`, `legacy_note`) is debug-logged and dropped, never passed to a strict model and never silently tolerated on new writes.
+- **Services**: `services/documents.py` gained `_dump()` — agents and check functions still receive dicts; the case state they are checked against is typed. `services/application.py` bound paths updated to `documents.qc.status` / `documents.preflight.passed` / `documents.vpd.status`.
+- **Invariants**: `_js()` dumps `BaseModel` before comparison; `check_ai_advisory` compares `model_dump(mode="json")` copies of document records.
+- **Tests**: dict→attribute conversion across `test_harness_{vault,qc,translator}` (agent output stays dicts — only case records are typed), `test_case`, `test_autopilot`, `test_security_second_pass`.
+- **New**: `tests/test_shapes.py` (21 tests) — strictness inventory, enum/money/QC-spelling contracts, and the migration round-trip `load → upgrade → validate → dump == golden` against `tests/shapes/v1_case.json` → `tests/shapes/v3_golden.json`, plus `CaseShapeError` refusal for every unrecognised shape.
+
+### Verification (§2)
+- Full suite: **507 passed, 11 skipped, 1 xfailed** (baseline at `fbaa58d`: 421 passed / 65 failed).
+- Suite was green before commit; no persistence-layer files touched.

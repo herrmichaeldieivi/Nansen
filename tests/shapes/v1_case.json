@@ -1,0 +1,121 @@
+{
+  "case_id": "case-shape-001",
+  "status": "DOCUMENTS_VALIDATED",
+  "version": 7,
+  "created_at": "2026-01-01T09:00:00+00:00",
+  "updated_at": "2026-01-04T12:00:00+00:00",
+  "student": {
+    "student_id": "s-layal",
+    "full_name": "Layal Haddad",
+    "nationality": "SY",
+    "education_country": "SY",
+    "birthdate": "2003-05-14",
+    "email": "layal@example.org",
+    "gpa_percent": 82.4
+  },
+  "payments": {
+    "prepared": [
+      {
+        "prep_id": "prep-visa-1",
+        "purpose": "VISA_FEE",
+        "amount": 75.0,
+        "status": "PREPARED",
+        "executed_at": "2026-01-02T10:00:00+00:00"
+      }
+    ],
+    "executed": [
+      {
+        "transaction_id": "tx-9001",
+        "prepared_id": "prep-visa-1",
+        "purpose": "VISA_FEE",
+        "amount": 75.0,
+        "status": "CONFIRMED",
+        "receipt": "RCPT-44",
+        "date": "2026-01-02T10:05:00+00:00"
+      }
+    ],
+    "voice": null
+  },
+  "documents": {
+    "items": [
+      {
+        "document_id": "doc-cert",
+        "type": "DegreeCertificate",
+        "original_language": "ar",
+        "status": "VALIDATED",
+        "needs_translation": true,
+        "holder_name": "Layal Haddad",
+        "grade": "82.0%",
+        "reading": {
+          "proposed": {"grade": "82.4%", "holder_name": "ليال حداد"},
+          "confidence": 0.91,
+          "reader": "stub",
+          "confirmed": true,
+          "confirmed_by": "student:s-layal",
+          "confirmed_at": "2026-01-03T08:30:00+00:00",
+          "accepted": {"grade": "82.0%"},
+          "corrections": {"grade": "82.0%"}
+        },
+        "qc_findings": [
+          {
+            "code": "NAME_SCRIPT_DIFFERS",
+            "severity": "WARN",
+            "message": "name printed in Arabic script"
+          }
+        ],
+        "reader": "vault-v1"
+      },
+      {
+        "document_id": "doc-passport",
+        "type": "Passport",
+        "original_language": "ar",
+        "status": "VALIDATED",
+        "has_official_stamp": true
+      }
+    ],
+    "checklist": {
+      "required": ["DegreeCertificate", "Passport"],
+      "have": ["DegreeCertificate", "Passport"],
+      "missing": [],
+      "advisory": [],
+      "held": []
+    },
+    "translations": [
+      {
+        "translation_id": "tr-cert",
+        "document_id": "doc-cert",
+        "type": "DegreeCertificate",
+        "source_lang": "ar",
+        "target_lang": "de",
+        "translator": "Certified-DE-042",
+        "status": "VERIFIED",
+        "certified": true,
+        "findings": [],
+        "legacy_note": "written by the v1 dispatcher"
+      }
+    ],
+    "qc": {
+      "qc_status": "PASS",
+      "issues": [],
+      "checked": 2,
+      "reader": "stub",
+      "v1_batch": "b-77"
+    },
+    "preflight": {
+      "passed": true,
+      "failures": [],
+      "warnings": [
+        {"section": "language", "check": "test_expiry", "detail": "expires after arrival"}
+      ],
+      "checked": 9,
+      "for_university": false,
+      "today": "2026-01-04"
+    },
+    "vpd": {
+      "vpd_id": "VPD-771",
+      "status": "ISSUED",
+      "expiry": "2027-01-02",
+      "note": "uni-assist preliminary review"
+    }
+  }
+}

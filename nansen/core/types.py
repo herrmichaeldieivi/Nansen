@@ -18,7 +18,7 @@ from enum import Enum
 from typing import Annotated, Any, Literal
 
 from pydantic import (BaseModel, BeforeValidator, ConfigDict, Field,
-                      PlainSerializer, field_validator)
+                      PlainSerializer, field_validator, model_validator)
 
 log = logging.getLogger("nansen.types")
 
@@ -129,7 +129,7 @@ class ExecutedStatus(str, Enum):
 class PreparedPayment(BaseModel):
     """An approved-to-pay intent. Not a payment; nothing has moved yet."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     prep_id: str
     purpose: str
@@ -172,7 +172,7 @@ class Narration(BaseModel):
     """The advisory voice attached to a receipt. Never a decision, never confirmed
     except by the owner (R-AI-ADVISORY)."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     mode: str = ""
     receipt_id: str = ""
@@ -238,7 +238,7 @@ class PaymentState(BaseModel):
     """`prepared` is approved-to-pay; `executed` is gateway-confirmed and frozen.
     `voice` is the latest payment's narration (history stays in the ledger)."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     prepared: list[PreparedPaymentField] = Field(default_factory=list)
     executed: list[ExecutedPaymentField] = Field(default_factory=list)
@@ -287,7 +287,7 @@ class FindingSeverity(str, Enum):
 class DocumentFinding(BaseModel):
     """A harness finding raised against one document (or one translation)."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     code: str = ""
     severity: FindingSeverity = FindingSeverity.WARN
@@ -300,7 +300,7 @@ class DocumentFinding(BaseModel):
 class DocumentReading(BaseModel):
     """The AI's proposal for one document. Never fact until the owner confirms."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     proposed: dict[str, Any] = Field(default_factory=dict)
     confidence: float = Field(0.0, ge=0.0, le=1.0)
@@ -323,7 +323,7 @@ class DocumentReading(BaseModel):
 class DocumentItem(BaseModel):
     """One file in the vault. Metadata is fact; `reading` is advisory."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     document_id: str = ""
     application_id: str = ""
@@ -356,11 +356,20 @@ class DocumentItem(BaseModel):
     findings: list[DocumentFinding] = Field(default_factory=list)
     qc_findings: list[DocumentFinding] = Field(default_factory=list)
 
+    @field_validator("*", mode="before")
+    @classmethod
+    def _none_is_empty(cls, v: Any, info) -> Any:
+        # Agents write None for "no document id"; keep the model strict.
+        field = cls.model_fields.get(info.field_name)
+        if v is None and field is not None and field.annotation is str:
+            return ""
+        return v
+
 
 class TranslationItem(BaseModel):
     """A translation pair: original document ↔ certified DE/EN text."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     translation_id: str = ""
     document_id: str = ""
@@ -375,11 +384,20 @@ class TranslationItem(BaseModel):
     client_ref: str = ""
     findings: list[DocumentFinding] = Field(default_factory=list)
 
+    @field_validator("*", mode="before")
+    @classmethod
+    def _none_is_empty(cls, v: Any, info) -> Any:
+        # `_dispatch` writes document_id=None when the source is not a dict.
+        field = cls.model_fields.get(info.field_name)
+        if v is None and field is not None and field.annotation is str:
+            return ""
+        return v
+
 
 class Checklist(BaseModel):
     """What the route + country demand, and what the vault currently holds."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     required: list[str] = Field(default_factory=list)
     have: list[str] = Field(default_factory=list)
@@ -392,7 +410,7 @@ class QcResult(BaseModel):
     """The QC gate's verdict. `status` is the single spelling (v1 wrote
     `qc_status`; the before-validator accepts it and migrations rewrite it)."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     status: QcStatus = QcStatus.FAIL
     issues: list[str] = Field(default_factory=list)
@@ -401,6 +419,15 @@ class QcResult(BaseModel):
     reader: str = "none"
     needs_human: bool = False
 
+    @model_validator(mode="before")
+    @classmethod
+    def _accept_qc_status(cls, v: Any) -> Any:
+        # v1 spelled the verdict `qc_status`; one spelling now (`status`).
+        if isinstance(v, dict) and "qc_status" in v:
+            v = dict(v)
+            v["status"] = v.pop("qc_status")
+        return v
+
     @field_validator("status", mode="before")
     @classmethod
     def _accept_type(cls, v: Any) -> Any:
@@ -408,7 +435,7 @@ class QcResult(BaseModel):
 
 
 class PreflightFinding(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     section: str = ""
     check: str = ""
@@ -418,9 +445,11 @@ class PreflightFinding(BaseModel):
 class PreflightResult(BaseModel):
     """One preflight run: which gate it was for, and what it found."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
-    passed: bool = False
+    # None = never run (v1 stored `{}`); False = ran and failed.
+    # Collapsing those two would turn "not checked" into "checked and bad".
+    passed: bool | None = None
     failures: list[PreflightFinding] = Field(default_factory=list)
     warnings: list[PreflightFinding] = Field(default_factory=list)
     checked: int = 0
@@ -431,7 +460,7 @@ class PreflightResult(BaseModel):
 class VpdState(BaseModel):
     """The uni-assist preliminary review (VPD), if the route needs one."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     vpd_id: str = ""
     status: VpdStatus | None = None
@@ -443,7 +472,7 @@ class VpdState(BaseModel):
 class DocumentSetModel(BaseModel):
     """`documents` — the vault, the checklist, and every gate result."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     items: list[DocumentItem] = Field(default_factory=list)
     checklist: Checklist = Field(default_factory=Checklist)

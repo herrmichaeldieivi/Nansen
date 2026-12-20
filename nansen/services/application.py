@@ -101,8 +101,8 @@ class ApplicationService(ServiceBase):
             return {"ok": False, "error": "uni-assist fee must be executed first"}
         bound = {"route.route": case.route.route,
                  "programmes.selected.programme_id": case.programmes.selected.get("programme_id"),
-                 "documents.qc.qc_status": case.documents.qc.get("qc_status"),
-                 "documents.preflight.passed": case.documents.preflight.get("passed")}
+                 "documents.qc.status": case.documents.qc.status,
+                 "documents.preflight.passed": case.documents.preflight.passed}
 
         def _exec(approval_id: str) -> dict:
             res = self._run("UniAssistAgent", case_id,
@@ -126,18 +126,18 @@ class ApplicationService(ServiceBase):
     def submit_portal(self, case_id: str, approver) -> dict:
         case = self.cases.get(case_id)
         need_vpd = bool(case.programmes.selected.get("vpd_required"))
-        if need_vpd and case.documents.vpd.get("status") != "ISSUED":
+        if need_vpd and case.documents.vpd.status != "ISSUED":
             return {"ok": False, "error": "programme requires an issued VPD first"}
         bound = {"route.route": case.route.route,
                  "programmes.selected.programme_id": case.programmes.selected.get("programme_id"),
-                 "documents.qc.qc_status": case.documents.qc.get("qc_status"),
-                 "documents.preflight.passed": case.documents.preflight.get("passed"),
-                 "documents.vpd.status": case.documents.vpd.get("status", "")}
+                 "documents.qc.status": case.documents.qc.status,
+                 "documents.preflight.passed": case.documents.preflight.passed,
+                 "documents.vpd.status": case.documents.vpd.status}
 
         def _exec(approval_id: str) -> dict:
             res = self._run("UniversityPortalAgent", case_id,
                              {"programme": case.programmes.selected,
-                              "vpd_id": case.documents.vpd.get("vpd_id", ""),
+                              "vpd_id": case.documents.vpd.vpd_id,
                               "programme_needs_vpd": need_vpd,
                               "simulate_portal_decision": "SUBMITTED"})
             if not res.success:
@@ -146,7 +146,7 @@ class ApplicationService(ServiceBase):
                 case_id, "portal.submitted",
                 {"submissions.portal": {"submission_id": res.data["submission_id"],
                                         "status": "SUBMITTED",
-                                        "vpd_used": case.documents.vpd.get("vpd_id", "")
+                                        "vpd_used": case.documents.vpd.vpd_id
                                         if need_vpd else "",
                                         "approval_id": approval_id}}, transient=res.data,
                 kind=MutationKind.EXECUTE, op="submission.execute",
@@ -174,7 +174,8 @@ class ApplicationService(ServiceBase):
         patch = {"submissions.ua": {**case.submissions.ua, "status": res.data["ua_status"]}}
         if res.data["ua_status"] == "VPD_ISSUED":
             from datetime import date as _d, timedelta as _td
-            patch["documents.vpd"] = {**case.documents.vpd, "status": "ISSUED",
+            patch["documents.vpd"] = {**case.documents.vpd.model_dump(mode="json"),
+                                      "status": "ISSUED",
                                       "expiry": (_d.today() + _td(days=365)).isoformat()}
         out = self._apply(case_id, "uniassist.decided", patch, transient=res.data)
         return {"ok": True, "case": out.case, "ua_status": res.data["ua_status"]}

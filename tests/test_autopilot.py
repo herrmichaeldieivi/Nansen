@@ -121,7 +121,7 @@ def test_full_journey_by_stop_cards_reaches_active_student_with_clean_invariants
     svc["ApplicationService"].record_ua_decision(cid, "VPD_ISSUED")                        # the world answers
     r = ap.drive(cid, approver=sign, today="2026-05-01")
     assert r["to"] == "UNDER_REVIEW" and stop_of(r)[0] == EXTERNAL and r["stop"]["need"] == ["admission.decided"]
-    assert cases.get(cid).documents.preflight["for_university"] is True
+    assert cases.get(cid).documents.preflight.for_university is True
     svc["ApplicationService"].record_portal_decision(cid, "CONDITIONAL", ["Enrolment in person by 30 Sept"])
     r = ap.drive(cid, approver=sign)
     assert stop_of(r)[0] == INPUT and r["stop"]["need"] == ["amount_provided"]

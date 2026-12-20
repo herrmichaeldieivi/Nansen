@@ -27,7 +27,7 @@ class OutreachService(ServiceBase):
         prog = case.programmes.selected or {}
         profile = {"full_name": case.student.full_name, "nationality": case.student.nationality, "education_country": case.student.education_country,
                    "hzb_category": case.qualification.hzb_category, "gpa_percent": case.student.gpa_percent,
-                   "language_status": case.language.status, "certificates": [c.get("type") for c in (case.documents.items or []) if isinstance(c, dict) and c.get("type")][:8]}
+                   "language_status": case.language.status, "certificates": [d.type for d in case.documents.items if d.type][:8]}
         return {"contacts": list(case.outreach.contacts), "threads": list(case.outreach.threads), "programme": extra.pop("programme", None) or prog,
                 "profile": profile, **extra}
 

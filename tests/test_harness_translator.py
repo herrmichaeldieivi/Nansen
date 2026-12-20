@@ -240,11 +240,11 @@ def _to_validated(cases):
     doc = DocumentService(cases)
     out = doc.ingest(cid, files)
     for d in cases.get(cid).documents.items:
-        if d.get("reading"):
-            take = dict(d["reading"]["proposed"])
-            if d["original_language"] == "ar":
+        if d.reading:
+            take = dict(d.reading.proposed)
+            if d.original_language == "ar":
                 take["holder_name"] = "Layal Haddad"
-            assert doc.confirm_reading(cid, d["document_id"], actor=owner, accept=take)["ok"]
+            assert doc.confirm_reading(cid, d.document_id, actor=owner, accept=take)["ok"]
     assert doc.validate(cid)["ok"]
     assert cases.get(cid).status == "DOCUMENTS_VALIDATED"
     return cid, owner, doc
@@ -253,14 +253,14 @@ def _to_validated(cases):
 def _uploads(case, cert_text, others_ok=True):
     ups = []
     for d in case.documents.items:
-        if not d.get("needs_translation"):
+        if not d.needs_translation:
             continue
-        if d["type"] == "DegreeCertificate":
-            ups.append({"document_id": d["document_id"], "type": d["type"], "content": cert_text, "translator": "DE-042"})
+        if d.type == "DegreeCertificate":
+            ups.append({"document_id": d.document_id, "type": d.type, "content": cert_text, "translator": "DE-042"})
         elif others_ok:
-            ups.append({"document_id": d["document_id"], "type": d["type"], "translator": "DE-042",
-                        "content": f"Beglaubigte Übersetzung des Dokuments {d['type']}: Layal Haddad — "
-                                   f"{d.get('content', '')} — Richtigkeit und Vollständigkeit bescheinigt, vereidigt"})
+            ups.append({"document_id": d.document_id, "type": d.type, "translator": "DE-042",
+                        "content": f"Beglaubigte Übersetzung des Dokuments {d.type}: Layal Haddad — "
+                                   f"{d.content} — Richtigkeit und Vollständigkeit bescheinigt, vereidigt"})
     return ups
 
 
@@ -278,11 +278,11 @@ def test_spine_rejected_pair_is_recorded_and_case_does_not_advance():
     ev = case.events[-1]
     assert ev.event == "translation.rejected" and ev.data["basis"]["mode"] == "VERIFY"
     assert ev.data["basis"]["reader"] == "stub" and ev.data["basis"]["blocking"]
-    rej = [t for t in case.documents.translations if t["status"] == "REJECTED"]
-    assert len(rej) == 1 and rej[0]["type"] == "DegreeCertificate"
-    assert rej[0]["findings"][0]["code"] == "TRANSLATION_NUMBER_MISMATCH"
-    ok = [t for t in case.documents.translations if t["status"] == "VERIFIED"]
-    assert len(ok) == 1 and ok[0]["type"] == "Transcript"      # the good pair is recorded as verified
+    rej = [t for t in case.documents.translations if t.status == "REJECTED"]
+    assert len(rej) == 1 and rej[0].type == "DegreeCertificate"
+    assert rej[0].findings[0].code == "TRANSLATION_NUMBER_MISMATCH"
+    ok = [t for t in case.documents.translations if t.status == "VERIFIED"]
+    assert len(ok) == 1 and ok[0].type == "Transcript"      # the good pair is recorded as verified
 
 
 def test_spine_verified_pairs_advance_and_preflight_pairs_them():
@@ -293,12 +293,12 @@ def test_spine_verified_pairs_advance_and_preflight_pairs_them():
     assert r["ok"], r.get("error")
     case = cases.get(cid)
     assert case.status == "TRANSLATIONS_READY"
-    assert all(t["status"] == "VERIFIED" for t in case.documents.translations)
+    assert all(t.status == "VERIFIED" for t in case.documents.translations)
     assert case.events[-1].data["basis"]["prompt_version"]       # provenance in ink
     # every translated original now points at its verified translation
     for d in case.documents.items:
-        if d.get("needs_translation"):
-            assert d["status"] == "TRANSLATED" and d["translation_id"]
+        if d.needs_translation:
+            assert d.status == "TRANSLATED" and d.translation_id
     assert doc.validate(cid)["ok"] and cases.get(cid).status == "APPLICATION_READY"
 
 

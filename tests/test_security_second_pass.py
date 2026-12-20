@@ -47,7 +47,7 @@ def test_preflight_does_not_invent_identity_or_language_facts():
     result=DocumentService(store).preflight(case.case_id,today='2026-01-01')
     failed={item['check'] for item in result['preflight']['failures']}
     assert {'dob_present','contact','language_ready'} <= failed
-    assert result['ok'] is False and store.get(case.case_id).documents.preflight['passed'] is False
+    assert result['ok'] is False and store.get(case.case_id).documents.preflight.passed is False
 
 
 def test_api_clock_override_is_not_passed_to_autopilot(monkeypatch):
